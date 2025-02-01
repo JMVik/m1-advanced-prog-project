@@ -8,7 +8,8 @@
 class MenuScene final : public Scene
 {
 public:
-    void Render() override;
+    void Update() override;
+    void Draw() override;
 
     using UP = std::unique_ptr<MenuScene>;
 };

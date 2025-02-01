@@ -12,5 +12,6 @@ SceneManager::SceneManager()
 
 void SceneManager::sceneFrame() const
 {
-    m_currentScene->Render();
+    m_currentScene->Update();
+    m_currentScene->Draw();
 }

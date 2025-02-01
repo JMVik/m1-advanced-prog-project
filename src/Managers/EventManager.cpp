@@ -14,6 +14,8 @@ EventManager::EventManager()
 
 void EventManager::pollEvents()
 {
+    m_mouseButtonDown = false;
+
     SDL_Event event;
     while (SDL_PollEvent(&event))
     {
@@ -22,7 +24,11 @@ void EventManager::pollEvents()
         case SDL_QUIT:
             m_closeAppAsked = true;
             break;
-        default:
+        case SDL_MOUSEBUTTONDOWN:
+            m_mouseButtonDown = true;
+            m_mouseButtonEvent.mouseButton.button = event.button.button == SDL_BUTTON_LEFT ? MouseButton::Left : MouseButton::Unknown;
+            m_mouseButtonEvent.mouseButton.x = event.button.x;
+            m_mouseButtonEvent.mouseButton.y = event.button.y;
             break;
         }
     }
@@ -31,4 +37,16 @@ void EventManager::pollEvents()
 bool EventManager::CloseAppAsked()
 {
     return s_instance->m_closeAppAsked;
+}
+
+bool EventManager::IsMouseButtonDown(Event& event)
+{
+    if (s_instance->m_mouseButtonDown)
+    {
+        event.mouseButton.button = s_instance->m_mouseButtonEvent.mouseButton.button;
+        event.mouseButton.x = s_instance->m_mouseButtonEvent.mouseButton.x;
+        event.mouseButton.y = s_instance->m_mouseButtonEvent.mouseButton.y;
+        return true;
+    }
+    return false;
 }

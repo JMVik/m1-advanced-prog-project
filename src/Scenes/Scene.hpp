@@ -14,7 +14,7 @@ public:
     Scene& operator=(Scene&&) = delete;
 
     virtual void Update(){}
-    virtual void Render(){}
+    virtual void Draw(){}
 
     using UP = std::unique_ptr<Scene>;
 };
