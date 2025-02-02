@@ -1,9 +1,10 @@
-#include "MenuScene.hpp"
+#include "Scenes/MenuScene.hpp"
 
-#include "../Managers/WindowManager.hpp"
-#include "../Managers/EventManager.hpp"
+#include "Managers/WindowManager.hpp"
+#include "Managers/EventManager.hpp"
+#include "Inputs/Mouse.hpp"
 
-#include "../Logs.hpp"
+#include "Logs.hpp"
 
 void MenuScene::Update()
 {
@@ -12,6 +13,14 @@ void MenuScene::Update()
     {
         Log("Mouse pressed @ {} {}", event.mouseButton.x, event.mouseButton.y);
     }
+
+    if (Mouse::IsButtonDown(Mouse::Left))
+    {
+        Log("Mouse left down");
+    }
+
+    const Vector2i mousePos = Mouse::GetPosition();
+    Log("Mouse position: {} {}", mousePos.x, mousePos.y);
 }
 
 void MenuScene::Draw()

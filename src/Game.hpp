@@ -17,7 +17,7 @@ public:
     Game& operator=(const Game&) = delete;
     Game& operator=(Game&&) = delete;
 
-    [[nodiscard]] int Run();
+    [[nodiscard]] int Run() const;
 
 private:
     static bool init();

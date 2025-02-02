@@ -1,0 +1,20 @@
+#ifndef PROJECT_VECTOR2_HPP
+#define PROJECT_VECTOR2_HPP
+
+template<typename T>
+class Vector2
+{
+public:
+    Vector2() = default;
+    Vector2(T x, T y);
+
+    T x{};
+    T y{};
+};
+
+using Vector2i = Vector2<int>;
+using Vector2f = Vector2<float>;
+
+#include "Math/Vector2.inl"
+
+#endif // PROJECT_VECTOR2_HPP

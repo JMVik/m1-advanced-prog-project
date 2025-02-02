@@ -1,17 +1,14 @@
 #ifndef PROJECT_EVENT_HPP
 #define PROJECT_EVENT_HPP
 
-enum class MouseButton
-{
-    Unknown, Left
-};
+#include "Inputs/Mouse.hpp"
 
 class Event
 {
 public:
     struct MouseButtonEvent
     {
-        MouseButton button;
+        Mouse::Button button;
         int x;
         int y;
     };

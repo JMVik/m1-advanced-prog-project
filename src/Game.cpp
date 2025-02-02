@@ -30,7 +30,7 @@ Game::~Game()
     SDL_Quit();
 }
 
-int Game::Run()
+int Game::Run() const
 {
     if (!s_isInit)
     {

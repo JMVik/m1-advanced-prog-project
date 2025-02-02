@@ -18,7 +18,10 @@ FetchContent_MakeAvailable(SDL)
 file(GLOB_RECURSE SOURCES src/*.cpp)
 file(GLOB_RECURSE HEADERS src/*.hpp)
 
-include_directories(${sdl_SOURCE_DIR}/include)
+include_directories(
+    ${sdl_SOURCE_DIR}/include
+    src/
+)
 
 add_executable(${EXEC_NAME} ${SOURCES} ${HEADERS})
 target_link_libraries(${EXEC_NAME} 

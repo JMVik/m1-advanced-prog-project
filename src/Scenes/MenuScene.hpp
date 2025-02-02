@@ -3,7 +3,7 @@
 
 #include <memory>
 
-#include "Scene.hpp"
+#include "Scenes/Scene.hpp"
 
 class MenuScene final : public Scene
 {

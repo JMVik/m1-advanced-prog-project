@@ -1,4 +1,4 @@
-#include "EventManager.hpp"
+#include "Managers/EventManager.hpp"
 
 #include <cassert>
 
@@ -26,7 +26,7 @@ void EventManager::pollEvents()
             break;
         case SDL_MOUSEBUTTONDOWN:
             m_mouseButtonDown = true;
-            m_mouseButtonEvent.mouseButton.button = event.button.button == SDL_BUTTON_LEFT ? MouseButton::Left : MouseButton::Unknown;
+            m_mouseButtonEvent.mouseButton.button = event.button.button == SDL_BUTTON_LEFT ? Mouse::Button::Left : Mouse::Button::NotRecognized;
             m_mouseButtonEvent.mouseButton.x = event.button.x;
             m_mouseButtonEvent.mouseButton.y = event.button.y;
             break;

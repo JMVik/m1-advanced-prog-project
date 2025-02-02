@@ -1,4 +1,4 @@
-#include "WindowManager.hpp"
+#include "Managers/WindowManager.hpp"
 
 #include <cassert>
 

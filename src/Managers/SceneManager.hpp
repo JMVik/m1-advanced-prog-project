@@ -4,7 +4,7 @@
 #include <memory>
 #include <vector>
 
-#include "../Scenes/Scene.hpp"
+#include "Scenes/Scene.hpp"
 
 class SceneManager
 {
@@ -25,6 +25,6 @@ private:
     friend class Game;
 };
 
-#include "SceneManager.inl"
+#include "Managers/SceneManager.inl"
 
 #endif // PROJECT_SCENE_MANAGER_HPP
