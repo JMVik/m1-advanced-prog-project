@@ -19,7 +19,6 @@ private:
     void pollEvents();
 
     static EventManager* s_instance;
-
     bool m_closeAppAsked = false;
     bool m_mouseButtonDown = false;
     Event m_mouseButtonEvent;

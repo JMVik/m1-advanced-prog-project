@@ -18,6 +18,7 @@ Game::Game()
     {
         m_windowManager = std::unique_ptr<WindowManager>(new WindowManager(s_window, s_renderer));
         m_eventManager = std::unique_ptr<EventManager>(new EventManager());
+        m_timeManager = std::unique_ptr<TimeManager>(new TimeManager());
         m_sceneManager = std::unique_ptr<SceneManager>(new SceneManager());
         m_sceneManager->registerScene<MenuScene>();
     }
@@ -40,6 +41,7 @@ int Game::Run() const
 
     while (!EventManager::CloseAppAsked())
     {
+        m_timeManager->startFrame();
         SDL_SetRenderDrawColor(s_renderer, 0, 0, 0, 255);
         SDL_RenderClear(s_renderer);
 
@@ -47,6 +49,7 @@ int Game::Run() const
         m_sceneManager->sceneFrame();
 
         SDL_RenderPresent(s_renderer);
+        m_timeManager->endFrame();
     }
     return 0;
 }

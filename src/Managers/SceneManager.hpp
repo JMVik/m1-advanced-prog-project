@@ -18,7 +18,6 @@ private:
     void sceneFrame() const;
 
     static SceneManager* s_instance;
-
     std::vector<Scene::UP> m_scenes;
     Scene* m_currentScene = nullptr;
 

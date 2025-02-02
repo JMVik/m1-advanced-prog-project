@@ -2,6 +2,7 @@
 
 #include "Managers/WindowManager.hpp"
 #include "Managers/EventManager.hpp"
+#include "Managers/TimeManager.hpp"
 #include "Inputs/Mouse.hpp"
 
 #include "Logs.hpp"
@@ -21,6 +22,8 @@ void MenuScene::Update()
 
     const Vector2i mousePos = Mouse::GetPosition();
     Log("Mouse position: {} {}", mousePos.x, mousePos.y);
+
+    Log("Delta time: {}", TimeManager::GetDeltaTime());
 }
 
 void MenuScene::Draw()
