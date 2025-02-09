@@ -1,10 +1,7 @@
 # Projet programmation avancée
 
 ## Conventions utilisées
-On utilise le style de nommage "camelCase" de manière général.
-### Noms des méthodes
-- Pour les méthodes private, on utilise le style de nommage "camelCase".
-- Pour les méthodes public et protected, on utilise le style de nommage "PascalCase".
+On utilise le style de nommage "snake_case" de manière général.
 
 ### Noms des variables
 - Pour une variable membre d'une classe, on utilise le préfixe `m_`.
