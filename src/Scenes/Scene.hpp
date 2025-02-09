@@ -13,8 +13,8 @@ public:
     Scene& operator=(const Scene&) = delete;
     Scene& operator=(Scene&&) = delete;
 
-    virtual void Update() {}
-    virtual void Draw() {}
+    virtual void update() {}
+    virtual void draw() {}
 
     using UP = std::unique_ptr<Scene>;
 };

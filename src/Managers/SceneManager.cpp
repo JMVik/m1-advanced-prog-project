@@ -8,6 +8,6 @@ Scene* SceneManager::s_current_scene = nullptr;
 void SceneManager::scene_frame()
 {
     assert(s_current_scene != nullptr && "No scene to render");
-    s_current_scene->Update();
-    s_current_scene->Draw();
+    s_current_scene->update();
+    s_current_scene->draw();
 }

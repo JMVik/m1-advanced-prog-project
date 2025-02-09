@@ -6,6 +6,8 @@
 class Mouse
 {
 public:
+    Mouse() = delete;
+
     enum Button
     {
         NotRecognized,

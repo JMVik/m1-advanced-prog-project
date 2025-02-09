@@ -10,13 +10,16 @@ public:
 
     static bool close_app_asked();
     static bool is_mouse_button_down(Event& event);
+    static bool is_mouse_button_up(Event& event);
 
 private:
     static void poll_events();
 
     static bool s_close_app_asked;
     static bool s_mouse_button_down;
-    static Event s_mouse_button_event;
+    static Event::MouseButtonEvent s_mouse_button_down_event;
+    static bool s_mouse_button_up;
+    static Event::MouseButtonEvent s_mouse_button_up_event;
 
     friend class Game;
 };
