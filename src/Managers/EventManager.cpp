@@ -1,19 +1,30 @@
 #include "Managers/EventManager.hpp"
 
-#include <cassert>
-
 #include <SDL.h>
 
 bool EventManager::s_close_app_asked = false;
-bool EventManager::s_mouse_button_down = false;
-Event::MouseButtonEvent EventManager::s_mouse_button_down_event = {};
-bool EventManager::s_mouse_button_up = false;
-Event::MouseButtonEvent EventManager::s_mouse_button_up_event = {};
+EventManager::EventState<Event::MouseButtonEvent> EventManager::s_mouse_button_down = {};
+EventManager::EventState<Event::MouseButtonEvent> EventManager::s_mouse_button_up = {};
+
+Mouse::Button from_sdl_to_mouse_button(const uint8_t button)
+{
+    switch (button)
+    {
+    case SDL_BUTTON_LEFT:
+        return Mouse::Button::Left;
+    case SDL_BUTTON_RIGHT:
+        return Mouse::Button::Right;
+    case SDL_BUTTON_MIDDLE:
+        return Mouse::Button::Middle;
+    default:
+        return Mouse::Button::NotRecognized;
+    }
+}
 
 void EventManager::poll_events()
 {
-    s_mouse_button_down = false;
-    s_mouse_button_up = false;
+    s_mouse_button_down.set(false);
+    s_mouse_button_up.set(false);
 
     SDL_Event event;
     while (SDL_PollEvent(&event))
@@ -24,16 +35,18 @@ void EventManager::poll_events()
             s_close_app_asked = true;
             break;
         case SDL_MOUSEBUTTONDOWN:
-            s_mouse_button_down = true;
-            s_mouse_button_down_event.button = event.button.button == SDL_BUTTON_LEFT ? Mouse::Button::Left : Mouse::Button::NotRecognized;
-            s_mouse_button_down_event.x = event.button.x;
-            s_mouse_button_down_event.y = event.button.y;
+            s_mouse_button_down.set(true, {
+                from_sdl_to_mouse_button(event.button.button),
+                event.button.x,
+                event.button.y
+            });
             break;
         case SDL_MOUSEBUTTONUP:
-            s_mouse_button_up = true;
-            s_mouse_button_up_event.button = event.button.button == SDL_BUTTON_LEFT ? Mouse::Button::Left : Mouse::Button::NotRecognized;
-            s_mouse_button_up_event.x = event.button.x;
-            s_mouse_button_up_event.y = event.button.y;
+            s_mouse_button_up.set(true, {
+                from_sdl_to_mouse_button(event.button.button),
+                event.button.x,
+                event.button.y
+            });
             break;
         }
     }
@@ -46,20 +59,10 @@ bool EventManager::close_app_asked()
 
 bool EventManager::is_mouse_button_down(Event& event)
 {
-    if (s_mouse_button_down)
-    {
-        event.get<Event::MouseButtonEvent>() = s_mouse_button_down_event;
-        return true;
-    }
-    return false;
+    return s_mouse_button_down.get(event);
 }
 
 bool EventManager::is_mouse_button_up(Event& event)
 {
-    if (s_mouse_button_up)
-    {
-        event.get<Event::MouseButtonEvent>() = s_mouse_button_up_event;
-        return true;
-    }
-    return false;
+    return s_mouse_button_up.get(event);
 }
