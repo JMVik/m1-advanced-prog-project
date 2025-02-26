@@ -1,9 +1,13 @@
 #include "Utils/Sdl.hpp"
 
-#include <SDL_ttf.h>
 #include <SDL_image.h>
 
 #include "Utils/Logs.hpp"
+
+#define macro_str(s) #s
+#define macro_xstr(s) macro_str(s)
+#define RES_PATH std::string(macro_xstr(DEF_RES_PATH))
+#define FONT_PATH (RES_PATH + "/fonts/PixelifySans-regular.ttf")
 
 namespace sdl
 {
@@ -40,7 +44,15 @@ namespace sdl
             return false;
         }
 
-        if (IMG_Init(IMG_INIT_PNG) != IMG_INIT_PNG)
+        g_font = TTF_OpenFont(FONT_PATH.c_str(), 24);
+        if (g_font == nullptr)
+        {
+            logs::error("TTF_OpenFont failed: {}", TTF_GetError());
+            return false;
+        }
+
+        constexpr int flags = IMG_INIT_PNG | IMG_INIT_JPG;
+        if (IMG_Init(flags) != flags)
         {
             logs::error("IMG_Init failed: {}", IMG_GetError());
             return false;
@@ -52,11 +64,12 @@ namespace sdl
 
     void quit()
     {
+        IMG_Quit();
+        TTF_CloseFont(g_font);
+        TTF_Quit();
         SDL_DestroyRenderer(g_renderer);
         SDL_DestroyWindow(g_window);
         SDL_Quit();
-        TTF_Quit();
-        IMG_Quit();
         g_is_init = false;
     }
 } // namespace sdl

@@ -13,6 +13,7 @@ public:
     Scene& operator=(const Scene&) = delete;
     Scene& operator=(Scene&&) = delete;
 
+    virtual void init() {}
     virtual void update() {}
     virtual void draw() {}
 

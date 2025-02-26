@@ -5,9 +5,29 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY $<1:${CMAKE_BINARY_DIR}>)
 set(EXEC_NAME ${PROJECT_NAME})
 
+set(RES_PATH ${CMAKE_CURRENT_SOURCE_DIR}/res)
+add_definitions("-DDEF_RES_PATH=${RES_PATH}")
+
 include(FetchContent)
 
-set(SDL2IMAGE_AVIF OFF CACHE BOOL "" FORCE)
+# SDL2_image config
+set(SDL2IMAGE_JPG ON CACHE BOOL "Support loading JPEG images")
+set(SDL2IMAGE_PNG ON CACHE BOOL "Support loading PNG images")
+set(SDL2IMAGE_AVIF OFF CACHE BOOL "Support loading AVIF images")
+set(SDL2IMAGE_BMP OFF CACHE BOOL "Support loading BMP images")
+set(SDL2IMAGE_GIF OFF CACHE BOOL "Support loading GIF images")
+set(SDL2IMAGE_JXL OFF CACHE BOOL "Support loading JXL images")
+set(SDL2IMAGE_LBM OFF CACHE BOOL "Support loading LBM images")
+set(SDL2IMAGE_PCX OFF CACHE BOOL "Support loading PCX images")
+set(SDL2IMAGE_PNM OFF CACHE BOOL "Support loading PNM images")
+set(SDL2IMAGE_QOI OFF CACHE BOOL "Support loading QOI images")
+set(SDL2IMAGE_SVG OFF CACHE BOOL "Support loading SVG images")
+set(SDL2IMAGE_TGA OFF CACHE BOOL "Support loading TGA images")
+set(SDL2IMAGE_TIF OFF CACHE BOOL "Support loading TIFF images")
+set(SDL2IMAGE_WEBP OFF CACHE BOOL "Support loading WEBP images")
+set(SDL2IMAGE_XCF OFF CACHE BOOL "Support loading XCF images")
+set(SDL2IMAGE_XPM OFF CACHE BOOL "Support loading XPM images")
+set(SDL2IMAGE_XV OFF CACHE BOOL "Support loading XV images")
 
 FetchContent_Declare(
     SDL2
