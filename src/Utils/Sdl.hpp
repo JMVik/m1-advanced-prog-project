@@ -3,7 +3,7 @@
 
 #include <SDL.h>
 
-namespace sdl_graphics
+namespace sdl
 {
     inline SDL_Renderer* g_renderer;
     inline SDL_Window* g_window;
@@ -11,6 +11,6 @@ namespace sdl_graphics
     bool init();
     void quit();
 
-} // namespace sdl_graphics
+} // namespace sdl
 
 #endif // PROJECT_SDL_GRAPHICS_HPP

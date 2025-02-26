@@ -3,7 +3,7 @@
 #include "Event.hpp"
 #include "Managers/EventManager.hpp"
 #include "Utils/Logs.hpp"
-#include "Utils/SdlGraphics.hpp"
+#include "Utils/Sdl.hpp"
 
 void MenuScene::update()
 {
@@ -23,6 +23,6 @@ void MenuScene::update()
 void MenuScene::draw()
 {
     constexpr SDL_Rect square_rect{ 50, 50, 100, 100 };
-    SDL_SetRenderDrawColor(sdl_graphics::g_renderer, 255, 0, 0, 255);
-    SDL_RenderFillRect(sdl_graphics::g_renderer, &square_rect);
+    SDL_SetRenderDrawColor(sdl::g_renderer, 255, 0, 0, 255);
+    SDL_RenderFillRect(sdl::g_renderer, &square_rect);
 }

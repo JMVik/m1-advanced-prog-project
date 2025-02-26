@@ -1,8 +1,11 @@
-#include "Utils/SdlGraphics.hpp"
+#include "Utils/Sdl.hpp"
+
+#include <SDL_ttf.h>
+#include <SDL_image.h>
 
 #include "Utils/Logs.hpp"
 
-namespace sdl_graphics
+namespace sdl
 {
     bool g_is_init = false;
 
@@ -17,7 +20,7 @@ namespace sdl_graphics
             return false;
         }
 
-        g_window = SDL_CreateWindow("Project", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1280, 720, 0);
+        g_window = SDL_CreateWindow("Konkr", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1280, 720, 0);
         if (g_window == nullptr)
         {
             logs::error("SDL_CreateWindow failed: {}", SDL_GetError());
@@ -31,6 +34,18 @@ namespace sdl_graphics
             return false;
         }
 
+        if (TTF_Init() < 0)
+        {
+            logs::error("TTF_Init failed: {}", TTF_GetError());
+            return false;
+        }
+
+        if (IMG_Init(IMG_INIT_PNG) != IMG_INIT_PNG)
+        {
+            logs::error("IMG_Init failed: {}", IMG_GetError());
+            return false;
+        }
+
         g_is_init = true;
         return true;
     }
@@ -40,6 +55,8 @@ namespace sdl_graphics
         SDL_DestroyRenderer(g_renderer);
         SDL_DestroyWindow(g_window);
         SDL_Quit();
+        TTF_Quit();
+        IMG_Quit();
         g_is_init = false;
     }
-} // namespace sdl_graphics
+} // namespace sdl

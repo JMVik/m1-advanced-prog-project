@@ -1,6 +1,6 @@
 #include "Game.hpp"
 
-#include "Utils/SdlGraphics.hpp"
+#include "Utils/Sdl.hpp"
 #include "Managers/EventManager.hpp"
 #include "Managers/SceneManager.hpp"
 #include "Managers/TimeManager.hpp"
@@ -9,12 +9,12 @@
 
 Game::Game()
 {
-    m_is_init = sdl_graphics::init();
+    m_is_init = sdl::init();
 }
 
 Game::~Game()
 {
-    sdl_graphics::quit();
+    sdl::quit();
 }
 
 int Game::run() const
