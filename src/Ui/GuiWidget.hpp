@@ -9,6 +9,10 @@ class GuiWidget
 {
 public:
     GuiWidget() = default;
+    GuiWidget(const GuiWidget&) = delete;
+    GuiWidget& operator=(const GuiWidget&) = delete;
+    GuiWidget(const GuiWidget&&) = delete;
+    GuiWidget& operator=(const GuiWidget&&) = delete;
     virtual ~GuiWidget() = default;
 
     void set_position(const Vector2i& position) { m_position = position; }

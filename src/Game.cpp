@@ -5,11 +5,13 @@
 #include "Managers/SceneManager.hpp"
 #include "Managers/TimeManager.hpp"
 #include "Managers/WindowManager.hpp"
+#include "Managers/SpriteManager.hpp"
 #include "Scenes/MenuScene.hpp"
 
 Game::Game()
 {
     m_is_init = sdl::init();
+    SpriteManager::load_sprites();
 }
 
 Game::~Game()

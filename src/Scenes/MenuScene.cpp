@@ -2,6 +2,7 @@
 
 #include "Event.hpp"
 #include "Managers/EventManager.hpp"
+#include "Managers/SpriteManager.hpp"
 #include "Utils/Logs.hpp"
 #include "Utils/Sdl.hpp"
 
@@ -28,9 +29,12 @@ void MenuScene::update()
 
 void MenuScene::draw()
 {
-    constexpr SDL_Rect square_rect{ 50, 50, 100, 100 };
+    SDL_Rect square_rect{ 50, 50, 100, 100 };
     SDL_SetRenderDrawColor(sdl::g_renderer, 255, 0, 0, 255);
     SDL_RenderFillRect(sdl::g_renderer, &square_rect);
 
     m_text->draw();
+    const Texture::SP texture = SpriteManager::get_sprite(0);
+    square_rect = { 200, 200, texture->get_size().x, texture->get_size().y };
+    SDL_RenderCopy(sdl::g_renderer, texture->get(), nullptr, &square_rect);
 }

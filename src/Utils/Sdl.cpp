@@ -8,6 +8,7 @@
 #define macro_xstr(s) macro_str(s)
 #define RES_PATH std::string(macro_xstr(DEF_RES_PATH))
 #define FONT_PATH (RES_PATH + "/fonts/PixelifySans-regular.ttf")
+#define HEX_TILE_PATH (RES_PATH + "/imgs/hex_tiles.png")
 
 namespace sdl
 {
@@ -61,12 +62,20 @@ namespace sdl
             return false;
         }
 
+        g_texture = IMG_LoadTexture(g_renderer, HEX_TILE_PATH.c_str());
+        if (g_texture == nullptr)
+        {
+            logs::error("IMG_LoadTexture failed: {}", IMG_GetError());
+            return false;
+        }
+
         g_is_init = true;
         return true;
     }
 
     void quit()
     {
+        SDL_DestroyTexture(g_texture);
         IMG_Quit();
         TTF_CloseFont(g_font);
         TTF_Quit();

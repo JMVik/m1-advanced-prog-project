@@ -9,6 +9,7 @@ namespace sdl
     inline SDL_Renderer* g_renderer;
     inline SDL_Window* g_window;
     inline TTF_Font* g_font;
+    inline SDL_Texture* g_texture;
 
     bool init();
     void quit();
