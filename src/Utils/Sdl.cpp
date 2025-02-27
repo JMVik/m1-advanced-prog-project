@@ -1,8 +1,8 @@
 #include "Utils/Sdl.hpp"
 
-#include <SDL_image.h>
-
 #include "Utils/Logs.hpp"
+
+#include <SDL_image.h>
 
 #define macro_str(s) #s
 #define macro_xstr(s) macro_str(s)
@@ -11,7 +11,10 @@
 
 namespace sdl
 {
-    bool g_is_init = false;
+    namespace
+    {
+        bool g_is_init = false;
+    }
 
     bool init()
     {

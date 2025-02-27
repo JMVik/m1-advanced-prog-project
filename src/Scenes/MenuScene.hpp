@@ -2,7 +2,7 @@
 #define PROJECT_MENU_SCENE_HPP
 
 #include "Scenes/Scene.hpp"
-#include "Utils/Sdl.hpp"
+#include "Ui/GuiText.hpp"
 
 class MenuScene final : public Scene
 {
@@ -12,8 +12,7 @@ public:
     void draw() override;
 
 private:
-    SDL_Texture* m_texture = nullptr;
-    SDL_Rect m_dest_rect{};
+    GuiText::SP m_text;
 };
 
 #endif // PROJECT_MENU_SCENE_HPP
