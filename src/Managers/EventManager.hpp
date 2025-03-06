@@ -1,19 +1,23 @@
 #ifndef PROJECT_EVENT_MANAGER_HPP
 #define PROJECT_EVENT_MANAGER_HPP
 
+#include <memory>
+
 #include "Event.hpp"
 
 class EventManager
 {
 public:
-    EventManager() = delete;
-
     static bool close_app_asked();
     static bool is_mouse_button_down(Event& event);
     static bool is_mouse_button_up(Event& event);
 
+    using UP = std::unique_ptr<EventManager>;
+
 private:
-    static void poll_events();
+    EventManager();
+
+    void poll_events();
 
     template<class EventType>
     class EventState
@@ -27,10 +31,11 @@ private:
         EventType m_event = {};
     };
 
-    static bool s_close_app_asked;
-    static EventState<Event::MouseButtonEvent> s_mouse_button_down;
-    static EventState<Event::MouseButtonEvent> s_mouse_button_up;
+    bool m_close_app_asked = false;
+    EventState<Event::MouseButtonEvent> m_mouse_button_down{};
+    EventState<Event::MouseButtonEvent> m_mouse_button_up{};
 
+    static EventManager* s_instance;
     friend class Game;
 };
 

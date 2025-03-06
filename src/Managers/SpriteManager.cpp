@@ -2,8 +2,6 @@
 
 #include "Utils/Logs.hpp"
 
-std::array<Texture::SP, 41> SpriteManager::m_sprites = {};
-
 namespace
 {
     SDL_Texture* get_area_texture(const SDL_Rect rect, SDL_Texture* source)
@@ -21,6 +19,13 @@ namespace
     }
 }
 
+SpriteManager* SpriteManager::s_instance = nullptr;
+
+SpriteManager::SpriteManager()
+{
+    s_instance = this;
+}
+
 void SpriteManager::load_sprites()
 {
     SDL_Rect rect = { 0, 0, 32, 48 };
@@ -34,4 +39,9 @@ void SpriteManager::load_sprites()
             rect.y += 48;
         }
     }
+}
+
+Texture::SP SpriteManager::get_sprite(const int index)
+{
+    return s_instance->m_sprites[index];
 }

@@ -1,21 +1,22 @@
 #include "Game.hpp"
 
 #include "Utils/Sdl.hpp"
-#include "Managers/EventManager.hpp"
-#include "Managers/SceneManager.hpp"
-#include "Managers/TimeManager.hpp"
-#include "Managers/WindowManager.hpp"
-#include "Managers/SpriteManager.hpp"
 #include "Scenes/MenuScene.hpp"
 
 Game::Game()
 {
     m_is_init = sdl::init();
-    SpriteManager::load_sprites();
+    m_window_manager = std::unique_ptr<WindowManager>(new WindowManager);
+    m_scene_manager = std::unique_ptr<SceneManager>(new SceneManager);
+    m_time_manager = std::unique_ptr<TimeManager>(new TimeManager);
+    m_event_manager = std::unique_ptr<EventManager>(new EventManager);
+    m_sprite_manager = std::unique_ptr<SpriteManager>(new SpriteManager);
+    m_sprite_manager->load_sprites();
 }
 
 Game::~Game()
 {
+    m_sprite_manager.reset();
     sdl::quit();
 }
 
@@ -24,18 +25,18 @@ int Game::run() const
     if (!m_is_init)
         return -1;
 
-    SceneManager::register_scene<MenuScene>();
+    m_scene_manager->register_scene<MenuScene>();
 
     while (!EventManager::close_app_asked())
     {
-        TimeManager::start_frame();
-        WindowManager::clear();
+        m_time_manager->start_frame();
+        m_window_manager->clear();
 
-        EventManager::poll_events();
-        SceneManager::scene_frame();
+        m_event_manager->poll_events();
+        m_scene_manager->scene_frame();
 
-        WindowManager::display();
-        TimeManager::end_frame();
+        m_window_manager->display();
+        m_time_manager->end_frame();
     }
 
     return 0;

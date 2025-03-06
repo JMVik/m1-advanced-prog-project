@@ -6,17 +6,20 @@
 class TimeManager
 {
 public:
-    TimeManager() = delete;
-
     static float get_delta_time();
 
+    using UP = std::unique_ptr<TimeManager>;
+
 private:
-    static float s_delta_time;
-    static std::chrono::steady_clock::time_point s_start_time;
+    TimeManager();
 
-    static void start_frame();
-    static void end_frame();
+    float m_delta_time{};
+    std::chrono::steady_clock::time_point m_start_time{};
 
+    void start_frame();
+    void end_frame();
+
+    static TimeManager* s_instance;
     friend class Game;
 };
 

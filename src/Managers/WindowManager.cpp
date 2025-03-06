@@ -2,6 +2,13 @@
 
 #include "Utils/Sdl.hpp"
 
+WindowManager* WindowManager::s_instance = nullptr;
+
+WindowManager::WindowManager()
+{
+    s_instance = this;
+}
+
 void WindowManager::clear()
 {
     SDL_SetRenderDrawColor(sdl::g_renderer, 0, 0, 0, 255);

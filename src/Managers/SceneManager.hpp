@@ -9,15 +9,18 @@
 class SceneManager
 {
 public:
-    SceneManager() = delete;
+    using UP = std::unique_ptr<SceneManager>;
 
 private:
-    template<class T> requires(std::derived_from<T, Scene>) static void register_scene();
-    static void scene_frame();
+    SceneManager();
 
-    static std::vector<Scene::UP> s_scenes;
-    static Scene* s_current_scene;
+    template<class T> requires(std::derived_from<T, Scene>) void register_scene();
+    void scene_frame() const;
 
+    std::vector<Scene::UP> s_scenes;
+    Scene* m_current_scene = nullptr;
+
+    static SceneManager* s_instance;
     friend class Game;
 };
 

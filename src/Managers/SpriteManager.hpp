@@ -8,15 +8,18 @@
 class SpriteManager
 {
 public:
-    SpriteManager() = delete;
+    static Texture::SP get_sprite(int index);
 
-    static Texture::SP get_sprite(const int index) { return m_sprites[index]; }
+    using UP = std::unique_ptr<SpriteManager>;
 
 private:
-    static void load_sprites();
+    SpriteManager();
 
-    static std::array<Texture::SP, 41> m_sprites;
+    void load_sprites();
 
+    std::array<Texture::SP, 41> m_sprites{};
+
+    static SpriteManager* s_instance;
     friend class Game;
 };
 
