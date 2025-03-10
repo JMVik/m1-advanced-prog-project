@@ -10,6 +10,16 @@ void MenuScene::init()
 {
     m_text = std::make_shared<GuiText>("Bonjour");
     m_text->set_position({ 100, 100 });
+    constexpr int N = 5;
+    for (int q = -N; q <= N; q++)
+    {
+        const int r1 = std::max(-N, -q - N);
+        const int r2 = std::min(N, -q + N);
+        for (int r = r1; r <= r2; r++)
+        {
+            m_map.insert(Hex(q, r, -q - r));
+        }
+    }
 }
 
 void MenuScene::update()
@@ -29,12 +39,16 @@ void MenuScene::update()
 
 void MenuScene::draw()
 {
-    SDL_Rect square_rect{ 50, 50, 100, 100 };
-    SDL_SetRenderDrawColor(sdl::g_renderer, 255, 0, 0, 255);
-    SDL_RenderFillRect(sdl::g_renderer, &square_rect);
+    //constexpr SDL_Rect square_rect{ 50, 50, 100, 100 };
+    //SDL_SetRenderDrawColor(sdl::g_renderer, 255, 0, 0, 255);
+    //SDL_RenderFillRect(sdl::g_renderer, &square_rect);
 
-    m_text->draw();
-    const Texture::SP texture = SpriteManager::get_sprite(0);
-    square_rect = { 200, 200, texture->get_size().x, texture->get_size().y };
-    SDL_RenderCopy(sdl::g_renderer, texture->get(), nullptr, &square_rect);
+    //m_text->draw();
+    //SpriteManager::get_sprite(0)->draw({ 200, 200 });
+
+    for (const Hex& hex : m_map)
+    {
+        const Orientation& M = layout_pointy_hex.orientation();
+        Vector2f pixel = M.forward() * layout_pointy_hex.size();
+    }
 }

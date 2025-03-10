@@ -1,0 +1,21 @@
+#ifndef PROJECT_VECTOR3_HPP
+#define PROJECT_VECTOR3_HPP
+
+template<typename T>
+class Vector3
+{
+public:
+    Vector3() = default;
+    Vector3(T x, T y, T z);
+
+    T x{};
+    T y{};
+    T z{};
+};
+
+using Vector3i = Vector3<int>;
+using Vector3f = Vector3<float>;
+
+#include "Math/Vector3.inl"
+
+#endif // PROJECT_VECTOR3_HPP

@@ -73,7 +73,7 @@ file(GLOB_RECURSE SOURCES src/*.cpp)
 file(GLOB_RECURSE HEADERS src/*.hpp)
 
 include_directories(
-    ${sdl_SOURCE_DIR}/include
+    ${SDL2_SOURCE_DIR}/include
     src/
 )
 
