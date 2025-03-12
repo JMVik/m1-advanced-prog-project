@@ -28,7 +28,7 @@ public:
 
     bool operator==(const Hex& other) const
     {
-        return q() == other.q() && r() == other.r() && s() == other.s();
+        return m_position == other.m_position;
     }
 
 private:

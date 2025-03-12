@@ -10,6 +10,7 @@ void MenuScene::init()
 {
     m_text = std::make_shared<GuiText>("Bonjour");
     m_text->set_position({ 100, 100 });
+
     constexpr int N = 5;
     for (int q = -N; q <= N; q++)
     {
