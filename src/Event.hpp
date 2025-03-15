@@ -2,24 +2,39 @@
 #define PROJECT_EVENT_HPP
 
 #include "Inputs/Mouse.hpp"
+#include "Inputs/Keyboard.hpp"
 
 #include <variant>
 
 class Event
 {
 public:
-    struct MouseButtonEvent
+    struct MouseButton
     {
         Mouse::Button button;
         int x;
         int y;
     };
 
+    struct MouseWheel
+    {
+        int vertical_delta;
+        int horizontal_delta;
+    };
+
+    struct KeyPressed
+    {
+        Keyboard::Key key;
+    };
+
     template<typename T> T& get();
+    template<typename T> void reset();
 
 private:
     std::variant<
-        MouseButtonEvent
+        MouseButton,
+        MouseWheel,
+        KeyPressed
     > m_data;
 
     template <typename T, typename... Ts>

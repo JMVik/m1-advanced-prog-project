@@ -10,6 +10,8 @@ public:
 
     T x{};
     T y{};
+
+    Vector2 operator+(const Vector2& other) const;
 };
 
 using Vector2i = Vector2<int>;

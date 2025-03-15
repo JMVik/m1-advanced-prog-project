@@ -55,7 +55,7 @@ private:
 
 const Orientation layout_pointy {
     Mat2f{ static_cast<float>(std::numbers::sqrt3), static_cast<float>(std::numbers::sqrt3) / 2.0f, 0.0f, 3.0f / 2.0f },
-    Mat2f{ static_cast<float>(std::numbers::sqrt3) / 3.0f, -1.0f / 3.0f, 0.0f, 2.0f / 3.0f},
+    Mat2f{ static_cast<float>(std::numbers::sqrt3) / 3.0f, -1.0f / 3.0f, 0.0f, 2.0f / 3.0f },
     0.5f
 };
 
@@ -75,8 +75,8 @@ private:
     Orientation m_orientation;
     Vector2f m_size;
     Vector2f m_origin;
-};
+};  
 
-const Layout layout_pointy_hex{ layout_pointy, Vector2f(10.0f, 10.0f), Vector2f(0.0f, 0.0f) };
+const Layout layout_pointy_hex{ layout_pointy, Vector2f(50.0f, 50.0f), Vector2f(500.0f, 200.0f) };
 
 #endif // PROJECT_HEX_HPP

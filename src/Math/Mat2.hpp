@@ -1,8 +1,8 @@
 #ifndef PROJECT_MAT2_HPP
 #define PROJECT_MAT2_HPP
 
-#include "Math/Vector2.hpp"
 #include <array>
+#include "Math/Vector2.hpp"
 
 template<typename T>
 class Mat2
