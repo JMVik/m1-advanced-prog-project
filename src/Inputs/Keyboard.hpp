@@ -1,6 +1,8 @@
 #ifndef PROJECT_KEYBOARD_HPP
 #define PROJECT_KEYBOARD_HPP
 
+#include <string>
+
 class Keyboard
 {
 public:
@@ -40,6 +42,10 @@ public:
         Up,
         Down,
     };
+
+    static bool is_key_pressed(Key key);
 };
+
+std::string key_to_string(Keyboard::Key key);
 
 #endif // PROJECT_KEYBOARD_HPP

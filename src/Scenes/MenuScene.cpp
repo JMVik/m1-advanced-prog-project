@@ -3,8 +3,10 @@
 #include "Event.hpp"
 #include "Managers/EventManager.hpp"
 #include "Managers/SpriteManager.hpp"
+#include "Managers/TimeManager.hpp"
 #include "Utils/Logs.hpp"
 #include "Utils/Sdl.hpp"
+#include "Utils/Utils.hpp"
 
 void MenuScene::init()
 {
@@ -25,7 +27,14 @@ void MenuScene::init()
 
 void MenuScene::update()
 {
-
+    if (Keyboard::is_key_pressed(Keyboard::Key::Left))
+        m_map_offset.x -= 200 * TimeManager::get_delta_time();
+    if (Keyboard::is_key_pressed(Keyboard::Key::Right))
+        m_map_offset.x += 200 * TimeManager::get_delta_time();
+    if (Keyboard::is_key_pressed(Keyboard::Key::Up))
+        m_map_offset.y -= 200 * TimeManager::get_delta_time();
+    if (Keyboard::is_key_pressed(Keyboard::Key::Down))
+        m_map_offset.y += 200 * TimeManager::get_delta_time();
 }
 
 void MenuScene::draw()
@@ -71,14 +80,7 @@ void MenuScene::on_mouse_button_up(const Event::MouseButton& event)
 
 void MenuScene::on_key_pressed(const Event::KeyboardButton& event)
 {
-    if (event.key == Keyboard::Key::Left)
-        m_map_offset.x -= 10;
-    if (event.key == Keyboard::Key::Right)
-        m_map_offset.x += 10;
-    if (event.key == Keyboard::Key::Up)
-        m_map_offset.y -= 10;
-    if (event.key == Keyboard::Key::Down)
-        m_map_offset.y += 10;
+    logs::message("Key pressed: {}", utils::keyboard_key_to_string(event.key));
 }
 
 void MenuScene::on_mouse_wheel(const Event::MouseWheel& event)
