@@ -71,16 +71,10 @@ void MenuScene::draw()
     {
         const int q = hex.q();
         const int r = hex.r();
-        const int s = hex.s();
-        const Vector2f base_pixel = Vector2f {
+        const Vector2f pixel = (Vector2f {
             size.x * (std::numbers::sqrt3_v<float> * static_cast<float>(q) + std::numbers::sqrt3_v<float> / 2.0f * static_cast<float>(r)),
             size.y * (3.0f / 2.0f * static_cast<float>(r))
-        } + layout_pointy_hex.origin();
-
-        const Vector2f pixel {
-            base_pixel.x * m_map_scale + m_map_offset.x,
-            base_pixel.y * m_map_scale + m_map_offset.y
-        };
+        } + layout_pointy_hex.origin()) * m_map_scale + m_map_offset;
 
         for (int i = 0; i < 6; i++)
         {
