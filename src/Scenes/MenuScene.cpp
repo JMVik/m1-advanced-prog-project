@@ -25,46 +25,11 @@ void MenuScene::init()
 
 void MenuScene::update()
 {
-    Event event;
-    if (EventManager::is_mouse_button_down(event))
-    {
-        const Event::MouseButton& mouse_event = event.get<Event::MouseButton>();
-        logs::message("Mouse pressed @ {} {}", mouse_event.x, mouse_event.y);
-    }
-    if (EventManager::is_mouse_button_up(event))
-    {
-        const Event::MouseButton& mouse_event = event.get<Event::MouseButton>();
-        logs::message("Mouse released @ {} {}", mouse_event.x, mouse_event.y);
-    }
 
-    if (EventManager::is_key_pressed(event, Keyboard::Key::Left))
-        m_map_offset.x -= 10;
-    if (EventManager::is_key_pressed(event, Keyboard::Key::Right))
-        m_map_offset.x += 10;
-    if (EventManager::is_key_pressed(event, Keyboard::Key::Up))
-        m_map_offset.y -= 10;
-    if (EventManager::is_key_pressed(event, Keyboard::Key::Down))
-        m_map_offset.y += 10;
-
-    if (EventManager::mouse_wheel_scrolled(event))
-    {
-        const Event::MouseWheel& mouse_wheel = event.get<Event::MouseWheel>();
-        if (mouse_wheel.vertical_delta > 0)
-            m_map_scale = std::min(m_map_scale + 0.1f, 2.0f);
-        else if (mouse_wheel.vertical_delta < 0)
-            m_map_scale = std::max(m_map_scale - 0.1f, 0.5f);
-    }
 }
 
 void MenuScene::draw()
 {
-    //constexpr SDL_Rect square_rect{ 50, 50, 100, 100 };
-    //SDL_SetRenderDrawColor(sdl::g_renderer, 255, 0, 0, 255);
-    //SDL_RenderFillRect(sdl::g_renderer, &square_rect);
-
-    //m_text->draw();
-    //SpriteManager::get_sprite(0)->draw({ 200, 200 });
-
     const Vector2f& size = layout_pointy_hex.size();
     std::vector<Vector2f> corners(6);
     for (const Hex& hex : m_map)
@@ -92,4 +57,34 @@ void MenuScene::draw()
             SDL_RenderDrawLine(sdl::g_renderer, static_cast<int>(corners[i].x), static_cast<int>(corners[i].y), static_cast<int>(corners[j].x), static_cast<int>(corners[j].y));
         }
     }
+}
+
+void MenuScene::on_mouse_button_down(const Event::MouseButton& event)
+{
+    logs::message("Mouse pressed @ {} {}", event.x, event.y);
+}
+
+void MenuScene::on_mouse_button_up(const Event::MouseButton& event)
+{
+    logs::message("Mouse released @ {} {}", event.x, event.y);
+}
+
+void MenuScene::on_key_pressed(const Event::KeyboardButton& event)
+{
+    if (event.key == Keyboard::Key::Left)
+        m_map_offset.x -= 10;
+    if (event.key == Keyboard::Key::Right)
+        m_map_offset.x += 10;
+    if (event.key == Keyboard::Key::Up)
+        m_map_offset.y -= 10;
+    if (event.key == Keyboard::Key::Down)
+        m_map_offset.y += 10;
+}
+
+void MenuScene::on_mouse_wheel(const Event::MouseWheel& event)
+{
+    if (event.vertical_delta > 0)
+        m_map_scale = std::min(m_map_scale + 0.1f, 2.0f);
+    else if (event.vertical_delta < 0)
+        m_map_scale = std::max(m_map_scale - 0.1f, 0.5f);
 }

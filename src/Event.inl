@@ -1,5 +1,12 @@
 template<typename T>
-T& Event::get()
+Event::Event(const T& data)
+    : m_data(data)
+{
+    static_assert(is_event_subtype<T>, "T is not a valid type for Event");
+}
+
+template<typename T>
+const T& Event::get() const
 {
     static_assert(is_event_subtype<T>, "T is not a valid type for Event");
     return std::get<T>(m_data);

@@ -9,9 +9,19 @@
 class Event
 {
 public:
+    Event() = default;
+    template<typename T> explicit Event(const T& data);
+
+    enum class State : std::uint8_t
+    {
+        Pressed,
+        Released
+    };
+
     struct MouseButton
     {
         Mouse::Button button;
+        State state;
         int x;
         int y;
     };
@@ -22,19 +32,21 @@ public:
         int horizontal_delta;
     };
 
-    struct KeyPressed
+    struct KeyboardButton
     {
         Keyboard::Key key;
+        State state;
     };
 
-    template<typename T> T& get();
+    template<typename T> [[nodiscard]] constexpr bool is() const { return std::holds_alternative<T>(m_data); }
+    template<typename T> const T& get() const;
     template<typename T> void reset();
 
 private:
     std::variant<
         MouseButton,
         MouseWheel,
-        KeyPressed
+        KeyboardButton
     > m_data;
 
     template <typename T, typename... Ts>

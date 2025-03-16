@@ -2,6 +2,7 @@
 
 #include <SDL.h>
 
+#include "SceneManager.hpp"
 #include "Utils/Logs.hpp"
 
 namespace
@@ -100,11 +101,6 @@ EventManager::EventManager()
 
 void EventManager::poll_events()
 {
-    m_mouse_button_down.set(false);
-    m_mouse_button_up.set(false);
-    m_mouse_wheel.set(false);
-    m_key_pressed.set(false);
-
     SDL_Event event;
     while (SDL_PollEvent(&event))
     {
@@ -114,28 +110,47 @@ void EventManager::poll_events()
             m_close_app_asked = true;
             break;
         case SDL_MOUSEBUTTONDOWN:
-            m_mouse_button_down.set(true, {
-                .button = from_sdl_to_mouse_button(event.button.button),
-                .x = event.button.x,
-                .y = event.button.y
+            SceneManager::dispatch_event(Event {
+                Event::MouseButton {
+                    .button = from_sdl_to_mouse_button(event.button.button),
+                    .state = Event::State::Pressed,
+                    .x = event.button.x,
+                    .y = event.button.y
+                }
             });
             break;
         case SDL_MOUSEBUTTONUP:
-            m_mouse_button_up.set(true, { 
-                .button = from_sdl_to_mouse_button(event.button.button),
-                .x = event.button.x,
-                .y = event.button.y
+            SceneManager::dispatch_event(Event{
+                Event::MouseButton {
+                    .button = from_sdl_to_mouse_button(event.button.button),
+                    .state = Event::State::Released,
+                    .x = event.button.x,
+                    .y = event.button.y
+                }
             });
             break;
         case SDL_MOUSEWHEEL:
-            m_mouse_wheel.set(true, { 
-                .vertical_delta = event.wheel.y,
-                .horizontal_delta = event.wheel.x
+            SceneManager::dispatch_event(Event {
+                Event::MouseWheel {
+                    .vertical_delta = event.wheel.y,
+                    .horizontal_delta = event.wheel.x
+                }
             });
             break;
         case SDL_KEYDOWN:
-            m_key_pressed.set(true, { 
-                .key = from_sdl_to_keyboard_key(event.key.keysym.sym)
+            SceneManager::dispatch_event(Event {
+                Event::KeyboardButton {
+                    .key = from_sdl_to_keyboard_key(event.key.keysym.sym),
+                    .state = Event::State::Pressed
+                }
+            });
+            break;
+        case SDL_KEYUP:
+            SceneManager::dispatch_event(Event {
+                Event::KeyboardButton {
+                    .key = from_sdl_to_keyboard_key(event.key.keysym.sym),
+                    .state = Event::State::Released
+                }
             });
             break;
         }
@@ -145,32 +160,4 @@ void EventManager::poll_events()
 bool EventManager::close_app_asked()
 {
     return s_instance->m_close_app_asked;
-}
-
-bool EventManager::is_mouse_button_down(Event& event)
-{
-    return s_instance->m_mouse_button_down.get(event);
-}
-
-bool EventManager::is_mouse_button_up(Event& event)
-{
-    return s_instance->m_mouse_button_up.get(event);
-}
-
-bool EventManager::mouse_wheel_scrolled(Event& event)
-{
-    return s_instance->m_mouse_wheel.get(event);
-}
-
-bool EventManager::is_key_pressed(Event& event, const Keyboard::Key key)
-{
-    if (Event e; s_instance->m_key_pressed.get(e))
-    {
-        if (e.get<Event::KeyPressed>().key == key)
-        {
-            event = e;
-            return true;
-        }
-    }
-    return false;
 }
