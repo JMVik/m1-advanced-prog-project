@@ -2,11 +2,14 @@
 #define PROJECT_WINDOW_MANAGER_HPP
 
 #include <memory>
+#include <string>
 
 class WindowManager
 {
 public:
     using UP = std::unique_ptr<WindowManager>;
+
+    static void change_title(const std::string& title);
 
 private:
     WindowManager();

@@ -27,10 +27,18 @@ int Game::run() const
 
     m_scene_manager->register_scene<MenuScene>();
 
+    float time{};
     while (!EventManager::close_app_asked())
     {
         m_time_manager->start_frame();
         m_window_manager->clear();
+
+        time += TimeManager::get_delta_time();
+        if (time > 1.0f)
+        {
+            time = 0.0f;
+            WindowManager::change_title(std::format("Konkr | {} fps", static_cast<int>(1.0f / TimeManager::get_delta_time())));
+        }
 
         m_event_manager->poll_events();
         m_scene_manager->scene_frame();

@@ -3,36 +3,29 @@
 
 #include "Math/Math.hpp"
 #include <numbers>
-#include <cassert>
+#include <vector>
 
 class Hex
 {
 public:
-    Hex(const int q, const int r, const int s)
-        : m_position(q, r, s)
-    {
-        assert(q + r + s == 0 && "Coordinates q+r+s must be equal to 0.");
-    }
+    Hex(int q, int r, int s);
 
     [[nodiscard]] int q() const { return m_position.x; }
     [[nodiscard]] int r() const { return m_position.y; }
     [[nodiscard]] int s() const { return m_position.z; }
 
+    void draw(const Vector2f& map_offset, float map_scale);
+
     struct Hash
     {
-        size_t operator()(const Hex& hex) const
-        {
-            return std::hash<int>{}(hex.q()) ^ std::hash<int>{}(hex.r()) ^ std::hash<int>{}(hex.s());
-        }
+        size_t operator()(const Hex& hex) const;
     };
 
-    bool operator==(const Hex& other) const
-    {
-        return m_position == other.m_position;
-    }
+    bool operator==(const Hex& other) const;
 
 private:
     Vector3i m_position;
+    std::vector<Vector2f> corners{6};
 };
 
 class Orientation
@@ -62,7 +55,6 @@ const Orientation layout_pointy {
 class Layout
 {
 public:
-
     Layout(const Orientation& orientation, const Vector2f& size, const Vector2f& origin)
         : m_orientation(orientation), m_size(size), m_origin(origin)
     {

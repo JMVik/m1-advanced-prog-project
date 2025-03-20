@@ -21,7 +21,7 @@ public:
 
 private:
     GuiText::SP m_text;
-    std::unordered_set<Hex, Hex::Hash> m_map;
+    std::vector<Hex> m_map;
     Vector2f m_map_offset{};
     float m_map_scale{1.0f};
 };

@@ -4,6 +4,11 @@
 
 WindowManager* WindowManager::s_instance = nullptr;
 
+void WindowManager::change_title(const std::string& title)
+{
+    SDL_SetWindowTitle(sdl::g_window, title.c_str());
+}
+
 WindowManager::WindowManager()
 {
     s_instance = this;

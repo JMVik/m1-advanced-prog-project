@@ -5,7 +5,6 @@
 #include "Managers/SpriteManager.hpp"
 #include "Managers/TimeManager.hpp"
 #include "Utils/Logs.hpp"
-#include "Utils/Sdl.hpp"
 #include "Utils/Utils.hpp"
 
 void MenuScene::init()
@@ -13,58 +12,37 @@ void MenuScene::init()
     m_text = std::make_shared<GuiText>("Bonjour");
     m_text->set_position({ 100, 100 });
 
-    constexpr int N = 1;
+    m_map.reserve(64);
+    constexpr int N = 5;
     for (int q = -N; q <= N; q++)
     {
         const int r1 = std::max(-N, -q - N);
         const int r2 = std::min(N, -q + N);
         for (int r = r1; r <= r2; r++)
         {
-            m_map.insert(Hex(q, r, -q - r));
+            m_map.emplace_back(q, r, -q - r);
         }
     }
 }
 
 void MenuScene::update()
 {
+    const float delta_time = TimeManager::get_delta_time();
     if (Keyboard::is_key_pressed(Keyboard::Key::Left))
-        m_map_offset.x -= 200 * TimeManager::get_delta_time();
+        m_map_offset.x -= 200 * delta_time;
     if (Keyboard::is_key_pressed(Keyboard::Key::Right))
-        m_map_offset.x += 200 * TimeManager::get_delta_time();
+        m_map_offset.x += 200 * delta_time;
     if (Keyboard::is_key_pressed(Keyboard::Key::Up))
-        m_map_offset.y -= 200 * TimeManager::get_delta_time();
+        m_map_offset.y -= 200 * delta_time;
     if (Keyboard::is_key_pressed(Keyboard::Key::Down))
-        m_map_offset.y += 200 * TimeManager::get_delta_time();
+        m_map_offset.y += 200 * delta_time;
 }
 
 void MenuScene::draw()
 {
-    const Vector2f& size = layout_pointy_hex.size();
-    std::vector<Vector2f> corners(6);
-    for (const Hex& hex : m_map)
+    for (Hex& hex : m_map)
     {
-        const int q = hex.q();
-        const int r = hex.r();
-        const Vector2f pixel = (Vector2f {
-            size.x * (std::numbers::sqrt3_v<float> * static_cast<float>(q) + std::numbers::sqrt3_v<float> / 2.0f * static_cast<float>(r)),
-            size.y * (3.0f / 2.0f * static_cast<float>(r))
-        } + layout_pointy_hex.origin()) * m_map_scale + m_map_offset;
-
-        for (int i = 0; i < 6; i++)
-        {
-            const float angle = 2.0f * std::numbers::pi_v<float> * (static_cast<float>(i) + 0.5f) / 6.0f;
-            corners[i] = {
-                pixel.x + size.x * m_map_scale * std::cos(angle),
-                pixel.y + size.y * m_map_scale * std::sin(angle)
-            };
-        }
-
-        for (int i = 0; i < 6; i++)
-        {
-            const int j = (i + 1) % 6;
-            SDL_SetRenderDrawColor(sdl::g_renderer, 255, 0, 0, 0);
-            SDL_RenderDrawLine(sdl::g_renderer, static_cast<int>(corners[i].x), static_cast<int>(corners[i].y), static_cast<int>(corners[j].x), static_cast<int>(corners[j].y));
-        }
+        hex.draw(m_map_offset, m_map_scale);
     }
 }
 
