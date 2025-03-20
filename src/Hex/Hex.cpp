@@ -1,4 +1,4 @@
-#include "Hex.hpp"
+#include "Hex/Hex.hpp"
 
 #include <cassert>
 #include <cmath>
@@ -18,6 +18,9 @@ void Hex::draw(const Vector2f& map_offset, const float map_scale)
     size.x * (std::numbers::sqrt3_v<float> * static_cast<float>(q()) + std::numbers::sqrt3_v<float> / 2.0f * static_cast<float>(r())),
     size.y * (3.0f / 2.0f * static_cast<float>(r()))
     } + layout_pointy_hex.origin()) * map_scale + map_offset;
+
+    SDL_SetRenderDrawColor(sdl::g_renderer, 255, 255, 0, 0);
+    SDL_RenderDrawPoint(sdl::g_renderer, static_cast<int>(pixel.x), static_cast<int>(pixel.y));
 
     for (int i = 0; i < 6; i++)
     {

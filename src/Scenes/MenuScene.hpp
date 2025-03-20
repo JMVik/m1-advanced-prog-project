@@ -3,9 +3,7 @@
 
 #include "Scenes/Scene.hpp"
 #include "Ui/GuiText.hpp"
-#include "Hex/Hex.hpp"
-
-#include <unordered_set>
+#include "Hex/Map.hpp"
 
 class MenuScene final : public Scene
 {
@@ -21,9 +19,7 @@ public:
 
 private:
     GuiText::SP m_text;
-    std::vector<Hex> m_map;
-    Vector2f m_map_offset{};
-    float m_map_scale{1.0f};
+    Map m_map{ 64 };
 };
 
 #endif // PROJECT_MENU_SCENE_HPP
