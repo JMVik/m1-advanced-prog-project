@@ -11,6 +11,10 @@ class Texture
 public:
     explicit Texture(SDL_Texture* texture);
     ~Texture();
+    Texture(const Texture&) = delete;
+    Texture& operator=(const Texture&) = delete;
+    Texture(Texture&&) = delete;
+    Texture& operator=(Texture&&) = delete;
 
     [[nodiscard]] const Vector2i& get_size() const { return m_size; }
     void draw(const Vector2i& position) const;

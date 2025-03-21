@@ -2,6 +2,7 @@
 
 #include <cassert>
 #include <cmath>
+#include <numbers>
 
 #include "Utils/Sdl.hpp"
 
@@ -9,6 +10,7 @@ Hex::Hex(const int q, const int r, const int s)
     : m_position(q, r, s)
 {
     assert(q + r + s == 0 && "Coordinates q+r+s must be equal to 0.");
+    m_text = std::make_shared<GuiText>(std::to_string(q) + "," + std::to_string(r) + "," + std::to_string(s));
 }
 
 void Hex::draw(const Vector2f& map_offset, const float map_scale)
@@ -37,6 +39,10 @@ void Hex::draw(const Vector2f& map_offset, const float map_scale)
         SDL_SetRenderDrawColor(sdl::g_renderer, 255, 0, 0, 0);
         SDL_RenderDrawLine(sdl::g_renderer, static_cast<int>(corners[i].x), static_cast<int>(corners[i].y), static_cast<int>(corners[j].x), static_cast<int>(corners[j].y));
     }
+
+    const Vector2i& text_size = m_text->get_size();
+    m_text->set_position(Vector2i{ static_cast<int>(pixel.x) - text_size.x / 2, static_cast<int>(pixel.y) - text_size.y / 2 });
+    m_text->draw();
 }
 
 size_t Hex::Hash::operator()(const Hex& hex) const
