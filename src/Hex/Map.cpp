@@ -29,10 +29,6 @@ void Map::update()
         m_map_offset.y -= 200 * delta_time;
     if (Keyboard::is_key_pressed(Keyboard::Key::Down))
         m_map_offset.y += 200 * delta_time;
-    if (Keyboard::is_key_pressed(Keyboard::Key::Z))
-        m_map_scale = std::min(2.0f, m_map_scale + 0.1f * delta_time * 10);
-    if (Keyboard::is_key_pressed(Keyboard::Key::W))
-        m_map_scale = std::max(0.5f, m_map_scale - 0.1f * delta_time * 10);
 }
 
 void Map::draw()
@@ -41,4 +37,12 @@ void Map::draw()
     {
         hex.draw(m_map_offset, m_map_scale);
     }
+}
+
+void Map::on_mouse_wheel(const Event::MouseWheel& event)
+{
+    if (event.vertical_delta > 0)
+        m_map_scale = std::min(2.0f, m_map_scale + 0.1f);
+    else
+        m_map_scale = std::max(0.5f, m_map_scale - 0.1f);
 }

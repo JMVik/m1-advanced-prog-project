@@ -19,7 +19,7 @@ public:
 
 private:
     GuiText::SP m_text;
-    Map m_map{ 64 };
+    Map::SP m_map;
 };
 
 #endif // PROJECT_MENU_SCENE_HPP
