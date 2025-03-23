@@ -1,5 +1,17 @@
 #include "Scenes/Scene.hpp"
 
+void Scene::update()
+{
+    for (const SceneObject::SP& scene_object : m_scene_objects)
+        scene_object->update();
+}
+
+void Scene::draw()
+{
+    for (const SceneObject::SP& scene_object : m_scene_objects)
+        scene_object->draw();
+}
+
 void Scene::on_key_pressed(const Event::KeyboardButton& event)
 {
     for (const SceneObject::SP& scene_object : m_scene_objects)
@@ -22,6 +34,12 @@ void Scene::on_mouse_button_up(const Event::MouseButton& event)
 {
     for (const SceneObject::SP& scene_object : m_scene_objects)
         scene_object->on_mouse_button_up(event);
+}
+
+void Scene::on_mouse_move(const Event::MouseMove& event)
+{
+    for (const SceneObject::SP& scene_object : m_scene_objects)
+        scene_object->on_mouse_move(event);
 }
 
 void Scene::on_mouse_wheel(const Event::MouseWheel& event)

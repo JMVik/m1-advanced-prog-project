@@ -15,10 +15,13 @@ public:
     SceneObject& operator=(const SceneObject&) = delete;
     SceneObject& operator=(SceneObject&&) = delete;
 
+    virtual void update() {}
+    virtual void draw() {}
     virtual void on_key_pressed(const Event::KeyboardButton&) {}
     virtual void on_key_released(const Event::KeyboardButton&) {}
     virtual void on_mouse_button_down(const Event::MouseButton&) {}
     virtual void on_mouse_button_up(const Event::MouseButton&) {}
+    virtual void on_mouse_move(const Event::MouseMove&) {}
     virtual void on_mouse_wheel(const Event::MouseWheel&) {}
 
     using SP = std::shared_ptr<SceneObject>;

@@ -15,12 +15,13 @@ void MenuScene::init()
 
 void MenuScene::update()
 {
-    m_map->update();
+    Scene::update();
 }
 
 void MenuScene::draw()
 {
-    m_map->draw();
+    Scene::draw();
+    m_text->draw();
 }
 
 void MenuScene::on_mouse_button_down(const Event::MouseButton& event)

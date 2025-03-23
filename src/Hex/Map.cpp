@@ -2,6 +2,7 @@
 
 #include "Inputs/Keyboard.hpp"
 #include "Managers/TimeManager.hpp"
+#include "Utils/Logs.hpp"
 
 Map::Map(const int hex_number)
 {
@@ -12,9 +13,7 @@ Map::Map(const int hex_number)
         const int r1 = std::max(-N, -q - N);
         const int r2 = std::min(N, -q + N);
         for (int r = r1; r <= r2; r++)
-        {
             m_map.emplace_back(q, r, -q - r);
-        }
     }
 }
 
@@ -34,9 +33,7 @@ void Map::update()
 void Map::draw()
 {
     for (Hex& hex : m_map)
-    {
         hex.draw(m_map_offset, m_map_scale);
-    }
 }
 
 void Map::on_mouse_wheel(const Event::MouseWheel& event)
@@ -45,4 +42,9 @@ void Map::on_mouse_wheel(const Event::MouseWheel& event)
         m_map_scale = std::min(2.0f, m_map_scale + 0.1f);
     else
         m_map_scale = std::max(0.5f, m_map_scale - 0.1f);
+}
+
+void Map::on_mouse_move(const Event::MouseMove& event)
+{
+    
 }

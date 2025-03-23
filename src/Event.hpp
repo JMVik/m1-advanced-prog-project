@@ -32,6 +32,12 @@ public:
         int horizontal_delta;
     };
 
+    struct MouseMove
+    {
+        int x;
+        int y;
+    };
+
     struct KeyboardButton
     {
         Keyboard::Key key;
@@ -46,6 +52,7 @@ private:
     std::variant<
         MouseButton,
         MouseWheel,
+        MouseMove,
         KeyboardButton
     > m_data;
 

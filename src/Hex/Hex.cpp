@@ -41,7 +41,7 @@ void Hex::draw(const Vector2f& map_offset, const float map_scale)
     }
 
     const Vector2i& text_size = m_text->get_size();
-    m_text->set_position(Vector2i{ static_cast<int>(pixel.x) - text_size.x / 2, static_cast<int>(pixel.y) - text_size.y / 2 });
+    m_text->set_position({ static_cast<int>(pixel.x) - text_size.x / 2, static_cast<int>(pixel.y) - text_size.y / 2 });
     m_text->draw();
 }
 

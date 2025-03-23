@@ -48,6 +48,14 @@ void EventManager::poll_events()
                 }
             });
             break;
+        case SDL_MOUSEMOTION:
+            SceneManager::dispatch_event(Event {
+                Event::MouseMove {
+                    .x = event.motion.x,
+                    .y = event.motion.y
+                }
+            });
+            break;
         case SDL_KEYDOWN:
             SceneManager::dispatch_event(Event {
                 Event::KeyboardButton {

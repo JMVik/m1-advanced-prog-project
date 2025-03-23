@@ -31,4 +31,6 @@ void SceneManager::dispatch_event(const Event& event)
     }
     else if (event.is<Event::MouseWheel>())
         s_instance->m_current_scene->on_mouse_wheel(event.get<Event::MouseWheel>());
+    else if (event.is<Event::MouseMove>())
+        s_instance->m_current_scene->on_mouse_move(event.get<Event::MouseMove>());
 }
