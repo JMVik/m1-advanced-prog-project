@@ -1,6 +1,6 @@
 template<typename T>
-Event::Event(const T& data)
-    : m_data(data)
+Event::Event(T data)
+    : m_data(std::move(data))
 {
     static_assert(is_event_subtype<T>, "T is not a valid type for Event");
 }

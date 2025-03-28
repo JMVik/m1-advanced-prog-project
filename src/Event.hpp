@@ -10,7 +10,7 @@ class Event
 {
 public:
     Event() = default;
-    template<typename T> explicit Event(const T& data);
+    template<typename T> explicit Event(T data);
 
     enum class State : std::uint8_t
     {

@@ -5,7 +5,6 @@
 #include <vector>
 
 #include "Scenes/Scene.hpp"
-#include "Managers/EventManager.hpp"
 
 class SceneManager
 {

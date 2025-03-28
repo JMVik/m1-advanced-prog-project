@@ -26,7 +26,7 @@ bool sdl::init()
         return false;
     }
 
-    g_window = SDL_CreateWindow("Konkr", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1280, 720, 0);
+    g_window = SDL_CreateWindow("Konkr", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1280, 720, SDL_WINDOW_RESIZABLE);
     if (g_window == nullptr)
     {
         logs::error("SDL_CreateWindow failed: {}", SDL_GetError());

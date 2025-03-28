@@ -7,6 +7,7 @@ set(EXEC_NAME ${PROJECT_NAME})
 
 set(RES_PATH ${CMAKE_CURRENT_SOURCE_DIR}/res)
 add_definitions("-DDEF_RES_PATH=${RES_PATH}")
+add_definitions("-DSDL_MAIN_HANDLED")
 
 include(FetchContent)
 

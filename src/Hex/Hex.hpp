@@ -17,12 +17,12 @@ public:
 
     void draw(const Vector2f& map_offset, float map_scale);
 
+    bool operator==(const Hex& other) const;
+
     struct Hash
     {
         size_t operator()(const Hex& hex) const;
     };
-
-    bool operator==(const Hex& other) const;
 
 private:
     Vector3i m_position;

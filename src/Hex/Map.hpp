@@ -18,7 +18,7 @@ public:
 
     void on_mouse_wheel(const Event::MouseWheel& event) override;
     void on_mouse_move(const Event::MouseMove& event) override;
-    void on_mouse_button_down(const Event::MouseButton &) override;
+    void on_mouse_button_down(const Event::MouseButton&) override;
 
     using SP = std::shared_ptr<Map>;
 
