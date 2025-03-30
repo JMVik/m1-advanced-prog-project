@@ -1,16 +1,13 @@
 #include "Scenes/MenuScene.hpp"
 
 #include "Event.hpp"
-#include "Managers/EventManager.hpp"
+#include "Managers/SceneManager.hpp"
 #include "Utils/Logs.hpp"
 #include "Utils/Utils.hpp"
 
 void MenuScene::init()
 {
-    m_text = std::make_shared<GuiText>("Bonjour");
-    m_text->set_position({ 100, 100 });
-    m_map = std::make_shared<Map>(64);
-    add_scene_object(m_map);
+
 }
 
 void MenuScene::update()
@@ -21,7 +18,6 @@ void MenuScene::update()
 void MenuScene::draw()
 {
     Scene::draw();
-    m_text->draw();
 }
 
 void MenuScene::on_mouse_button_down(const Event::MouseButton& event)
@@ -40,6 +36,10 @@ void MenuScene::on_key_pressed(const Event::KeyboardButton& event)
 {
     Scene::on_key_pressed(event);
     logs::message("Key pressed: {}", utils::keyboard_key_to_string(event.key));
+    if (event.key == Keyboard::Key::G)
+    {
+        SceneManager::change_scene(1);
+    }
 }
 
 void MenuScene::on_mouse_wheel(const Event::MouseWheel& event)

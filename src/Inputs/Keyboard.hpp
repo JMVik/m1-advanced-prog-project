@@ -46,6 +46,4 @@ public:
     static bool is_key_pressed(Key key);
 };
 
-std::string key_to_string(Keyboard::Key key);
-
 #endif // PROJECT_KEYBOARD_HPP

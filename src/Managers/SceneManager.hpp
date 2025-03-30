@@ -9,6 +9,8 @@
 class SceneManager
 {
 public:
+    static void change_scene(int scene_index);
+
     using UP = std::unique_ptr<SceneManager>;
 
 private:

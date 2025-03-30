@@ -1,6 +1,17 @@
 #include "Managers/SceneManager.hpp"
 
+#include <cassert>
+
+#include "Utils/Logs.hpp"
+
 SceneManager* SceneManager::s_instance = nullptr;
+
+void SceneManager::change_scene(const int scene_index)
+{
+    assert(s_instance->s_scenes.size() > static_cast<size_t>(scene_index) && "Scene index must be in range of registered scenes");
+    s_instance->m_current_scene = s_instance->s_scenes[scene_index].get();
+    logs::message("Changing scene to {}", scene_index);
+}
 
 SceneManager::SceneManager()
 {
