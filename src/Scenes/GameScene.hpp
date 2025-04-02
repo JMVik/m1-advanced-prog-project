@@ -3,6 +3,7 @@
 
 #include "Scenes/Scene.hpp"
 #include "Hex/Map.hpp"
+#include "Managers/GameManager.hpp"
 #include "Ui/GuiText.hpp"
 
 class GameScene : public Scene
@@ -20,6 +21,7 @@ public:
 private:
     GuiText::SP m_text;
     Map::SP m_map;
+    GameManager::SP m_game_manager;
 };
 
 #endif // PROJECT_GAME_SCENE_HPP
