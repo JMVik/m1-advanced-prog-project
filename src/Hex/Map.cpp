@@ -85,6 +85,13 @@ void Map::on_mouse_button_down(const Event::MouseButton& event) {
     }
 }
 
+std::optional<Hex> Map::get_selected_hex() {
+    if (m_selected_hex.has_value()) {
+        return m_map[m_selected_hex.value()];
+    }
+    return std::nullopt;
+}
+
 std::optional<size_t> Map::pixel_to_hex(int x, int y) const {
     Vector2f point{static_cast<float>(x), static_cast<float>(y)};
     point = Vector2f{

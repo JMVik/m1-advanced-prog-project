@@ -14,6 +14,7 @@ void GameScene::init()
     add_scene_object(m_map);
     m_game_manager = std::make_shared<GameManager>();
     m_game_manager->set_map(m_map);
+    add_scene_object(m_game_manager);
 }
 
 void GameScene::update()

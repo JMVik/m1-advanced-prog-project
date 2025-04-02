@@ -20,6 +20,8 @@ public:
     void on_mouse_move(const Event::MouseMove& event) override;
     void on_mouse_button_down(const Event::MouseButton&) override;
 
+    std::optional<Hex> get_selected_hex();
+
     using SP = std::shared_ptr<Map>;
 
 private:

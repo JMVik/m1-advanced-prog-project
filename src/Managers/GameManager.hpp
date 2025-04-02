@@ -7,11 +7,11 @@
 class GameManager : public SceneObject
 {
 public:
-  explicit GameManager() = default;
-
   void update() override;
+  void on_key_pressed(const Event::KeyboardButton& event) override;
 
-  void set_map(const std::shared_ptr<Map> &map);
+  void set_map(Map::SP map);
+  [[nodiscard]] bool has_selected_hex() const;
 
   using SP = std::shared_ptr<GameManager>;
 
