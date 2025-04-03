@@ -72,6 +72,19 @@ void EventManager::poll_events()
                 }
             });
             break;
+        case SDL_WINDOWEVENT:
+            switch (event.window.event)
+            {
+            case SDL_WINDOWEVENT_RESIZED:
+                SceneManager::dispatch_event(Event {
+                    Event::WindowResize {
+                        .width = event.window.data1,
+                        .height = event.window.data2
+                    }
+                });
+            break;
+            }
+        break;
         }
     }
 }

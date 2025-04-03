@@ -12,7 +12,9 @@ public:
     T y{};
 
     Vector2 operator+(const Vector2& other) const;
+    Vector2 operator-(const Vector2& other) const;
     Vector2 operator*(T factor) const;
+    Vector2 operator/(T factor) const;
 };
 
 using Vector2i = Vector2<int>;

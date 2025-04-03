@@ -26,6 +26,7 @@ public:
     virtual void on_key_pressed(const Event::KeyboardButton& event);
     virtual void on_key_released(const Event::KeyboardButton& event);
     virtual void on_mouse_wheel(const Event::MouseWheel& event);
+    virtual void on_window_resize(const Event::WindowResize& event);
 
     using UP = std::unique_ptr<Scene>;
 

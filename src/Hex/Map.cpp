@@ -5,6 +5,7 @@
 #include "Inputs/Keyboard.hpp"
 #include "Managers/TimeManager.hpp"
 #include "Utils/Logs.hpp"
+#include "Utils/Sdl.hpp"
 
 Map::Map(const int hex_number)
 {
@@ -34,8 +35,8 @@ void Map::update()
 
 void Map::draw()
 {
-    for (Hex& hex : m_map)
-        hex.draw(m_map_offset, m_map_scale);
+    for (const Hex& hex : m_map)
+        draw_hex(hex);
 }
 
 void Map::on_mouse_wheel(const Event::MouseWheel& event)
@@ -50,13 +51,13 @@ void Map::on_mouse_move(const Event::MouseMove& event)
 {
     m_hovered_hex = pixel_to_hex(event.x, event.y);
 
-    if (m_hovered_hex.has_value())
-    {
-        logs::message("Hexagone survolé: {},{},{}",
-            m_map[m_hovered_hex.value()].q(),
-            m_map[m_hovered_hex.value()].r(),
-            m_map[m_hovered_hex.value()].s());
-    }
+    //if (m_hovered_hex.has_value())
+    //{
+    //    logs::message("Hexagone survolé: {},{},{}",
+    //        m_map[m_hovered_hex.value()].q(),
+    //        m_map[m_hovered_hex.value()].r(),
+    //        m_map[m_hovered_hex.value()].s());
+    //}
 }
 
 void Map::on_mouse_button_down(const Event::MouseButton& event) {
@@ -85,38 +86,70 @@ void Map::on_mouse_button_down(const Event::MouseButton& event) {
     }
 }
 
-std::optional<Hex> Map::get_selected_hex() {
-    if (m_selected_hex.has_value()) {
-        return m_map[m_selected_hex.value()];
+void Map::on_key_pressed(const Event::KeyboardButton& event)
+{
+    if (event.key == Keyboard::Key::R)
+    {
+        m_map_offset = { 0.0f, 0.0f };
+        m_map_scale = 1.0f;
     }
+}
+
+void Map::on_window_resize(const Event::WindowResize& event)
+{
+    m_map_origin.x = static_cast<float>(event.width) / 2.0f;
+    m_map_origin.y = static_cast<float>(event.height) / 2.0f;
+}
+
+std::optional<Hex> Map::get_selected_hex() {
+    if (m_selected_hex.has_value())  
+        return m_map[m_selected_hex.value()];
     return std::nullopt;
 }
 
-std::optional<size_t> Map::pixel_to_hex(int x, int y) const {
-    Vector2f point{static_cast<float>(x), static_cast<float>(y)};
-    point = Vector2f{
-        (point.x - m_map_offset.x) / m_map_scale,
-        (point.y - m_map_offset.y) / m_map_scale
+void Map::draw_hex(const Hex& hex) const
+{
+    const Vector2f pixel = (Vector2f {
+        HEX_SIZE * (std::numbers::sqrt3_v<float> * static_cast<float>(hex.q()) + std::numbers::sqrt3_v<float> / 2.0f * static_cast<float>(hex.r())),
+        HEX_SIZE * (3.0f / 2.0f * static_cast<float>(hex.r()))
+    } + m_map_origin) * m_map_scale + m_map_offset;
+
+    std::array<Vector2f, 6> corners{};
+    for (int i = 0; i < 6; i++)
+    {
+        const float angle = 2.0f * std::numbers::pi_v<float> * (static_cast<float>(i) + 0.5f) / 6.0f;
+        corners[i].x = pixel.x + HEX_SIZE * m_map_scale * std::cos(angle);
+        corners[i].y = pixel.y + HEX_SIZE * m_map_scale * std::sin(angle);
+    }
+
+    for (int i = 0; i < 6; i++)
+    {
+        const int j = (i + 1) % 6;
+        SDL_SetRenderDrawColor(sdl::g_renderer, 255, 0, 0, 0);
+        SDL_RenderDrawLine(sdl::g_renderer, static_cast<int>(corners[i].x), static_cast<int>(corners[i].y), static_cast<int>(corners[j].x), static_cast<int>(corners[j].y));
+    }
+}
+
+std::optional<size_t> Map::pixel_to_hex(const int x, const int y) const
+{
+    const Vector2f point {
+        (static_cast<float>(x) - m_map_offset.x) / m_map_scale,
+        (static_cast<float>(y) - m_map_offset.y) / m_map_scale
     };
 
-    const Vector2f& size = layout_pointy_hex.size();
-    const Vector2f& origin = layout_pointy_hex.origin();
-    Vector2f pt = {
-        (point.x - origin.x) / size.x,
-        (point.y - origin.y) / size.y
-    };
+    const Vector2f pt = (point - m_map_origin) / HEX_SIZE;
 
-    float q = (std::numbers::sqrt3_v<float> / 3.0f) * pt.x - (1.0f / 3.0f) * pt.y;
-    float r = (2.0f / 3.0f) * pt.y;
-    float s = -q - r;
+    const float q = (std::numbers::sqrt3_v<float> / 3.0f) * pt.x - (1.0f / 3.0f) * pt.y;
+    const float r = (2.0f / 3.0f) * pt.y;
+    const float s = -q - r;
 
     float q_rounded = std::round(q);
     float r_rounded = std::round(r);
     float s_rounded = std::round(s);
 
-    float q_diff = std::abs(q_rounded - q);
-    float r_diff = std::abs(r_rounded - r);
-    float s_diff = std::abs(s_rounded - s);
+    const float q_diff = std::abs(q_rounded - q);
+    const float r_diff = std::abs(r_rounded - r);
+    const float s_diff = std::abs(s_rounded - s);
 
     if (q_diff > r_diff && q_diff > s_diff)
         q_rounded = -r_rounded - s_rounded;

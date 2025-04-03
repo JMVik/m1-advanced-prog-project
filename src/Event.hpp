@@ -44,6 +44,12 @@ public:
         State state;
     };
 
+    struct WindowResize
+    {
+        int width;
+        int height;
+    };
+
     template<typename T> [[nodiscard]] constexpr bool is() const { return std::holds_alternative<T>(m_data); }
     template<typename T> const T& get() const;
     template<typename T> void reset();
@@ -53,7 +59,8 @@ private:
         MouseButton,
         MouseWheel,
         MouseMove,
-        KeyboardButton
+        KeyboardButton,
+        WindowResize
     > m_data;
 
     template <typename T, typename... Ts>

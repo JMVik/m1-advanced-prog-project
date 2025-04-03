@@ -29,6 +29,7 @@ int Game::run() const
 
     m_scene_manager->register_scene<MenuScene>();
     m_scene_manager->register_scene<GameScene>();
+    SceneManager::change_scene(0);
 
     Timer timer { 1.0f, []
     {

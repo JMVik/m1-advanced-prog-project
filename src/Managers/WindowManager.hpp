@@ -4,12 +4,15 @@
 #include <memory>
 #include <string>
 
+#include "Math/Math.hpp"
+
 class WindowManager
 {
 public:
     using UP = std::unique_ptr<WindowManager>;
 
     static void change_title(const std::string& title);
+    static Vector2i get_size();
 
 private:
     WindowManager();
