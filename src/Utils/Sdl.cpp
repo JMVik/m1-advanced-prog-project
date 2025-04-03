@@ -4,11 +4,7 @@
 
 #include <SDL_image.h>
 
-#define macro_str(s) #s
-#define macro_xstr(s) macro_str(s)
-#define RES_PATH std::string(macro_xstr(DEF_RES_PATH))
-#define FONT_PATH (RES_PATH + "/fonts/PixelifySans-regular.ttf")
-#define HEX_TILE_PATH (RES_PATH + "/imgs/hex_tiles.png")
+#include "Utils/Constants.hpp"
 
 namespace
 {

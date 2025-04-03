@@ -7,17 +7,9 @@
 #include "Utils/Logs.hpp"
 #include "Utils/Sdl.hpp"
 
-Map::Map(const int hex_number)
+Map::Map(std::vector<HexTile> map)
+    : m_map(std::move(map))
 {
-    m_map.reserve(hex_number);
-    constexpr int N = 5;
-    for (int q = -N; q <= N; q++)
-    {
-        const int r1 = std::max(-N, -q - N);
-        const int r2 = std::min(N, -q + N);
-        for (int r = r1; r <= r2; r++)
-            m_map.emplace_back(q, r, -q - r);
-    }
 }
 
 void Map::update()
@@ -35,7 +27,7 @@ void Map::update()
 
 void Map::draw()
 {
-    for (const Hex& hex : m_map)
+    for (const HexTile& hex : m_map)
         draw_hex(hex);
 }
 
@@ -101,13 +93,13 @@ void Map::on_window_resize(const Event::WindowResize& event)
     m_map_origin.y = static_cast<float>(event.height) / 2.0f;
 }
 
-std::optional<Hex> Map::get_selected_hex() {
+std::optional<HexTile> Map::get_selected_hex() {
     if (m_selected_hex.has_value())  
         return m_map[m_selected_hex.value()];
     return std::nullopt;
 }
 
-void Map::draw_hex(const Hex& hex) const
+void Map::draw_hex(const HexTile& hex) const
 {
     const Vector2f pixel = (Vector2f {
         HEX_SIZE * (std::numbers::sqrt3_v<float> * static_cast<float>(hex.q()) + std::numbers::sqrt3_v<float> / 2.0f * static_cast<float>(hex.r())),
@@ -128,6 +120,10 @@ void Map::draw_hex(const Hex& hex) const
         SDL_SetRenderDrawColor(sdl::g_renderer, 255, 0, 0, 0);
         SDL_RenderDrawLine(sdl::g_renderer, static_cast<int>(corners[i].x), static_cast<int>(corners[i].y), static_cast<int>(corners[j].x), static_cast<int>(corners[j].y));
     }
+
+    const Vector2i text_position = { static_cast<int>(pixel.x) - hex.get_text()->get_size().x / 2, static_cast<int>(pixel.y) - hex.get_text()->get_size().y / 2 };
+    hex.get_text()->set_position(text_position);
+    hex.get_text()->draw();
 }
 
 std::optional<size_t> Map::pixel_to_hex(const int x, const int y) const

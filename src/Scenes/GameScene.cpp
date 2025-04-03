@@ -5,12 +5,14 @@
 #include "Managers/SceneManager.hpp"
 #include "Utils/Logs.hpp"
 #include "Utils/Utils.hpp"
+#include "IO/MapReader.hpp"
+#include "Utils/Constants.hpp"
 
 void GameScene::init()
 {
     m_text = std::make_shared<GuiText>("Bonjour");
     m_text->set_position({ 100, 100 });
-    m_map = std::make_shared<Map>(64);
+    m_map = std::make_shared<Map>(map_reader::read_map(HEX_MAP1_PATH));
     add_scene_object(m_map);
     m_game_manager = std::make_shared<GameManager>();
     m_game_manager->set_map(m_map);

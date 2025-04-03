@@ -4,13 +4,13 @@
 #include <optional>
 #include <vector>
 
-#include "Hex/Hex.hpp"
+#include "Hex/HexTile.hpp"
 #include "Scenes/SceneObject.hpp"
 
 class Map final : public SceneObject
 {
 public:
-    explicit Map(int hex_number);
+    explicit Map(std::vector<HexTile> map);
 
     void update() override;
     void draw() override;
@@ -21,18 +21,18 @@ public:
     void on_key_pressed(const Event::KeyboardButton& event) override;
     void on_window_resize(const Event::WindowResize& event) override;
 
-    std::optional<Hex> get_selected_hex();
+    std::optional<HexTile> get_selected_hex();
 
     using SP = std::shared_ptr<Map>;
 
 private:
-    void draw_hex(const Hex& hex) const;
+    void draw_hex(const HexTile& hex) const;
     std::optional<size_t> pixel_to_hex(int x, int y) const;
 
     Vector2f m_map_offset{};
     Vector2f m_map_origin{};
     float m_map_scale{ 1.0f };
-    std::vector<Hex> m_map;
+    std::vector<HexTile> m_map;
 
     std::optional<size_t> m_hovered_hex;
     std::optional<size_t> m_selected_hex;
