@@ -29,6 +29,8 @@ namespace
           { SpriteName::Tower1,            {.x = 0  , .y = 728, .w = 47 , .h = 84 } },
           { SpriteName::CityHall1,         {.x = 52 , .y = 731, .w = 74 , .h = 75 } },
           { SpriteName::Tile2,             {.x = 4  , .y = 146, .w = 120, .h = 140} },
+          { SpriteName::Tower2,            {.x = 128, .y = 728, .w = 47 , .h = 84 } },
+          { SpriteName::CityHall2,         {.x = 180, .y = 731, .w = 74 , .h = 75 } },
           { SpriteName::Tile3,             {.x = 4  , .y = 291, .w = 120, .h = 140} },
     };
 }

@@ -28,10 +28,16 @@ HexTile::HexTile(const int q, const int r, const int s, const HexType type, cons
     switch (decoration)
     {
     case HexDecoration::Tower:
-        m_sprite_decoration = SpriteName::Tower1;
+        if (player == 1)
+            m_sprite_decoration = SpriteName::Tower1;
+        else if (player == 2)
+            m_sprite_decoration = SpriteName::Tower2;
         break;
     case HexDecoration::Castle:
-        m_sprite_decoration = SpriteName::CityHall1;
+        if (player == 1)
+            m_sprite_decoration = SpriteName::CityHall1;
+        else if (player == 2)
+            m_sprite_decoration = SpriteName::CityHall2;
         break;
     }
 }

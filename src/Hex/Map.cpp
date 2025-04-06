@@ -120,8 +120,8 @@ void Map::draw_hex(const HexTile& hex) const
 
     const Texture::SP& sprite_decoration = SpriteManager::get_sprite(hex.get_sprite_decoration());
     const Vector2f decoration_size = sprite_decoration->get_size().to<float>();
-    const Vector2i decoration_top_left = center_pixel - decoration_size / 2.0f;
-    sprite_decoration->draw(decoration_top_left, decoration_size);
+    const Vector2i decoration_top_left = (center_pixel - decoration_size / 2.0f).to<int>();
+    sprite_decoration->draw(decoration_top_left, sprite_decoration->get_size());
 }
 
 std::optional<size_t> Map::pixel_to_hex(const int x, const int y) const

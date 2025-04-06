@@ -13,7 +13,7 @@ public:
     T y{};
 
     template<typename U> [[nodiscard]] Vector2<U> to() const;
-    template<typename U> operator Vector2<U>() const;
+    template<typename U> explicit operator Vector2<U>() const;
 
     Vector2 operator+(const Vector2& other) const;
     Vector2 operator-(const Vector2& other) const;

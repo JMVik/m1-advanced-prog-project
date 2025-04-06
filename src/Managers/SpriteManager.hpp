@@ -14,6 +14,8 @@ enum class SpriteName : std::uint8_t
     Tower1,
     CityHall1,
     Tile2,
+    Tower2,
+    CityHall2,
     Tile3,
     None,
 };
