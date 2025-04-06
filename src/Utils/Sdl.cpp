@@ -79,7 +79,6 @@ void sdl::quit()
     g_is_init = false;
 }
 
-
 Keyboard::Key sdl::from_sdl_to_keyboard_key(const SDL_Scancode key)
 {
     switch (key)

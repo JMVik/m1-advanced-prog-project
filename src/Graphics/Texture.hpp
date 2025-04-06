@@ -17,6 +17,7 @@ public:
     Texture& operator=(Texture&&) = delete;
 
     [[nodiscard]] const Vector2i& get_size() const { return m_size; }
+    void draw(const Vector2i& position, const Vector2i& size) const;
     void draw(const Vector2i& position) const;
 
     using SP = std::shared_ptr<Texture>;

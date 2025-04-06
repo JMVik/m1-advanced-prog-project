@@ -31,21 +31,21 @@ namespace
         return HexType::Unknown;
     }
 
-    HexState string_to_hex_state(const std::string& state_str)
+    HexDecoration string_to_hex_state(const std::string& state_str)
     {
         if (state_str == "V")
-            return HexState::Villager;
+            return HexDecoration::Villager;
         if (state_str == "C")
-            return HexState::Castle;
+            return HexDecoration::Castle;
         if (state_str == "T")
-            return HexState::Tower;
-        return HexState::None;
+            return HexDecoration::Tower;
+        return HexDecoration::None;
     }
 }
 
-std::vector<HexTile> map_reader::read_map(const std::string& file_path)
+std::set<HexTile, HexTile::Comparator> map_reader::read_map(const std::string& file_path)
 {
-    std::vector<HexTile> map;
+    std::set<HexTile, HexTile::Comparator> map;
 
     std::ifstream file{ file_path };
     if (!file.is_open())
@@ -63,18 +63,18 @@ std::vector<HexTile> map_reader::read_map(const std::string& file_path)
             logs::error("Invalid map line: {}", line);
             return {};
         }
-        int q = std::stoi(tokens[0]);
-        int r = std::stoi(tokens[1]);
-        int s = std::stoi(tokens[2]);
-        int player = std::stoi(tokens[3]);
-        HexType type = string_to_hex_type(tokens[4]);
-        HexState state = string_to_hex_state(tokens[5]);
+        const int q = std::stoi(tokens[0]);
+        const int r = std::stoi(tokens[1]);
+        const int s = std::stoi(tokens[2]);
+        const int player = std::stoi(tokens[3]);
+        const HexType type = string_to_hex_type(tokens[4]);
+        const HexDecoration state = string_to_hex_state(tokens[5]);
         if (q + r + s != 0)
         {
             logs::error("Invalid hex coordinates: {}, {}, {}", q, r, s);
             return {};
         }
-        map.emplace_back(q, r, s, type, state, player);
+        map.insert(HexTile(q, r, s, type, state, player));
     }
     return map;
 }

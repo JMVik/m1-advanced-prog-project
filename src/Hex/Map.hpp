@@ -2,7 +2,7 @@
 #define PROJECT_MAP_HPP
 
 #include <optional>
-#include <vector>
+#include <set>
 
 #include "Hex/HexTile.hpp"
 #include "Scenes/SceneObject.hpp"
@@ -10,7 +10,7 @@
 class Map final : public SceneObject
 {
 public:
-    explicit Map(std::vector<HexTile> map);
+    explicit Map(std::set<HexTile, HexTile::Comparator> map);
 
     void update() override;
     void draw() override;
@@ -32,12 +32,12 @@ private:
     Vector2f m_map_offset{};
     Vector2f m_map_origin{};
     float m_map_scale{ 1.0f };
-    std::vector<HexTile> m_map;
+    std::set<HexTile, HexTile::Comparator> m_map;
 
     std::optional<size_t> m_hovered_hex;
     std::optional<size_t> m_selected_hex;
 
-    static constexpr float HEX_SIZE = 25.0f;
+    static constexpr float HEX_SIZE = 50.0f;
 };
 
 #endif // PROJECT_MAP_HPP

@@ -3,11 +3,12 @@
 #include <numbers>
 
 #include "Inputs/Keyboard.hpp"
+#include "Managers/SpriteManager.hpp"
 #include "Managers/TimeManager.hpp"
+#include "Managers/WindowManager.hpp"
 #include "Utils/Logs.hpp"
-#include "Utils/Sdl.hpp"
 
-Map::Map(std::vector<HexTile> map)
+Map::Map(std::set<HexTile, HexTile::Comparator> map)
     : m_map(std::move(map))
 {
 }
@@ -16,13 +17,13 @@ void Map::update()
 {
     const float delta_time = TimeManager::get_delta_time();
     if (Keyboard::is_key_pressed(Keyboard::Key::Left))
-        m_map_offset.x -= 200 * delta_time;
+        m_map_offset.x -= 500 * delta_time;
     if (Keyboard::is_key_pressed(Keyboard::Key::Right))
-        m_map_offset.x += 200 * delta_time;
+        m_map_offset.x += 500 * delta_time;
     if (Keyboard::is_key_pressed(Keyboard::Key::Up))
-        m_map_offset.y -= 200 * delta_time;
+        m_map_offset.y -= 500 * delta_time;
     if (Keyboard::is_key_pressed(Keyboard::Key::Down))
-        m_map_offset.y += 200 * delta_time;
+        m_map_offset.y += 500 * delta_time;
 }
 
 void Map::draw()
@@ -42,28 +43,21 @@ void Map::on_mouse_wheel(const Event::MouseWheel& event)
 void Map::on_mouse_move(const Event::MouseMove& event)
 {
     m_hovered_hex = pixel_to_hex(event.x, event.y);
-
-    //if (m_hovered_hex.has_value())
-    //{
-    //    logs::message("Hexagone survolé: {},{},{}",
-    //        m_map[m_hovered_hex.value()].q(),
-    //        m_map[m_hovered_hex.value()].r(),
-    //        m_map[m_hovered_hex.value()].s());
-    //}
 }
 
 void Map::on_mouse_button_down(const Event::MouseButton& event) {
-    if (event.button == Mouse::Button::Left && event.state == Event::State::Pressed)
+    if (event.button == Mouse::Button::Left)
     {
-        try {
+        try 
+        {
             m_selected_hex = pixel_to_hex(event.x, event.y);
 
             if (m_selected_hex.has_value())
             {
-                logs::message("Hexagone sélectionné: {},{},{}",
-                    m_map[m_selected_hex.value()].q(),
-                    m_map[m_selected_hex.value()].r(),
-                    m_map[m_selected_hex.value()].s());
+                //logs::message("Hexagone sélectionné: {},{},{}",
+                //    m_map[m_selected_hex.value()].q(),
+                //    m_map[m_selected_hex.value()].r(),
+                //    m_map[m_selected_hex.value()].s());
             }
             else
             {
@@ -71,7 +65,8 @@ void Map::on_mouse_button_down(const Event::MouseButton& event) {
                 logs::message("Aucun hexagone sélectionné");
             }
         }
-        catch (const std::exception& e) {
+        catch (const std::exception& e) 
+        {
             logs::error("Exception lors de la sélection d'un hexagone: {}", e.what());
             m_selected_hex = std::nullopt;
         }
@@ -94,36 +89,39 @@ void Map::on_window_resize(const Event::WindowResize& event)
 }
 
 std::optional<HexTile> Map::get_selected_hex() {
-    if (m_selected_hex.has_value())  
-        return m_map[m_selected_hex.value()];
+    //if (m_selected_hex.has_value())  
+    //    return m_map[m_selected_hex.value()];
     return std::nullopt;
 }
 
 void Map::draw_hex(const HexTile& hex) const
 {
-    const Vector2f pixel = (Vector2f {
-        HEX_SIZE * (std::numbers::sqrt3_v<float> * static_cast<float>(hex.q()) + std::numbers::sqrt3_v<float> / 2.0f * static_cast<float>(hex.r())),
-        HEX_SIZE * (3.0f / 2.0f * static_cast<float>(hex.r()))
-    } + m_map_origin) * m_map_scale + m_map_offset;
+    static constexpr float f0 = std::numbers::sqrt3_v<float>;
+    static constexpr float f1 = std::numbers::sqrt3_v<float> / 2.0f;
+    static constexpr float f2 = 0.0f;
+    static constexpr float f3 = 3.0f / 2.0f;
+    const Vector2f center_pixel {
+        ((f0 * static_cast<float>(hex.q()) + f1 * static_cast<float>(hex.r())) * HEX_SIZE + m_map_origin.x),
+        ((f2 * static_cast<float>(hex.q()) + f3 * static_cast<float>(hex.r())) * HEX_SIZE + m_map_origin.y)
+    };
+    const Vector2i pixel_top_left {
+        center_pixel.x - (std::numbers::sqrt3_v<float> * HEX_SIZE / 2.0f),
+        center_pixel.y - HEX_SIZE
+    };
+    const Vector2i size {
+        std::ceil(std::numbers::sqrt3_v<float> * HEX_SIZE) + 1.0f,
+        std::ceil(2 * HEX_SIZE) + 1.0f
+    };
+    const Texture::SP& sprite_tile = SpriteManager::get_sprite(hex.get_sprite_tile());
+    sprite_tile->draw(pixel_top_left, size);
 
-    std::array<Vector2f, 6> corners{};
-    for (int i = 0; i < 6; i++)
-    {
-        const float angle = 2.0f * std::numbers::pi_v<float> * (static_cast<float>(i) + 0.5f) / 6.0f;
-        corners[i].x = pixel.x + HEX_SIZE * m_map_scale * std::cos(angle);
-        corners[i].y = pixel.y + HEX_SIZE * m_map_scale * std::sin(angle);
-    }
+    if (hex.get_decoration() == HexDecoration::None || hex.get_sprite_decoration() == SpriteName::None)
+        return;
 
-    for (int i = 0; i < 6; i++)
-    {
-        const int j = (i + 1) % 6;
-        SDL_SetRenderDrawColor(sdl::g_renderer, 255, 0, 0, 0);
-        SDL_RenderDrawLine(sdl::g_renderer, static_cast<int>(corners[i].x), static_cast<int>(corners[i].y), static_cast<int>(corners[j].x), static_cast<int>(corners[j].y));
-    }
-
-    const Vector2i text_position = { static_cast<int>(pixel.x) - hex.get_text()->get_size().x / 2, static_cast<int>(pixel.y) - hex.get_text()->get_size().y / 2 };
-    hex.get_text()->set_position(text_position);
-    hex.get_text()->draw();
+    const Texture::SP& sprite_decoration = SpriteManager::get_sprite(hex.get_sprite_decoration());
+    const Vector2f decoration_size = sprite_decoration->get_size().to<float>();
+    const Vector2i decoration_top_left = center_pixel - decoration_size / 2.0f;
+    sprite_decoration->draw(decoration_top_left, decoration_size);
 }
 
 std::optional<size_t> Map::pixel_to_hex(const int x, const int y) const
@@ -154,15 +152,15 @@ std::optional<size_t> Map::pixel_to_hex(const int x, const int y) const
     else
         s_rounded = -q_rounded - r_rounded;
 
-    for (size_t i = 0; i < m_map.size(); i++)
-    {
-        if (m_map[i].q() == static_cast<int>(q_rounded) &&
-            m_map[i].r() == static_cast<int>(r_rounded) &&
-            m_map[i].s() == static_cast<int>(s_rounded))
-        {
-            return i;
-        }
-    }
+    //for (size_t i = 0; i < m_map.size(); i++)
+    //{
+    //    if (m_map[i].q() == static_cast<int>(q_rounded) &&
+    //        m_map[i].r() == static_cast<int>(r_rounded) &&
+    //        m_map[i].s() == static_cast<int>(s_rounded))
+    //    {
+    //        return i;
+    //    }
+    //}
 
     return std::nullopt;
 }
