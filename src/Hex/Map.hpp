@@ -3,9 +3,11 @@
 
 #include <optional>
 #include <set>
+#include <unordered_map>
 
 #include "Hex/HexTile.hpp"
 #include "Scenes/SceneObject.hpp"
+#include "Managers/SpriteManager.hpp"
 
 class Map final : public SceneObject
 {
@@ -27,6 +29,9 @@ public:
 
 private:
     void draw_hex(const HexTile& hex) const;
+    [[nodiscard]] Vector2f get_hex_center_pixel(const HexTile& hex) const;
+    void draw_hex_background(const HexTile& hex, const Vector2f& center_pixel) const;
+    void draw_hex_foreground(const HexTile& hex, const Vector2f& center_pixel) const;
     std::optional<size_t> pixel_to_hex(int x, int y) const;
 
     Vector2f m_map_offset{};
@@ -37,7 +42,8 @@ private:
     std::optional<size_t> m_hovered_hex;
     std::optional<size_t> m_selected_hex;
 
-    static constexpr float HEX_SIZE = 50.0f;
+    float HEX_SIZE = 50.0f;
+    static const std::unordered_map<SpriteName, float> m_sprite_margin;
 };
 
 #endif // PROJECT_MAP_HPP

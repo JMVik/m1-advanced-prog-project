@@ -17,6 +17,8 @@ enum class HexDecoration : std::uint8_t
 {
     None,
     Villager,
+    Soldier,
+    Knight,
     Castle,
     Tower
 };

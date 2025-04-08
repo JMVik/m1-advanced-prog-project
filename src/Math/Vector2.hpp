@@ -20,6 +20,7 @@ public:
     Vector2 operator*(T factor) const;
     Vector2 operator/(T factor) const;
     Vector2 operator-(T factor) const;
+    Vector2& operator*=(T factor);
 };
 
 using Vector2i = Vector2<int>;

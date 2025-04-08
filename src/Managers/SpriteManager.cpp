@@ -23,15 +23,18 @@ namespace
 
     const std::unordered_map<SpriteName, SDL_Rect> sprite_rects
     {
-          { SpriteName::Tile1,             {.x = 4  , .y = 3  , .w = 120, .h = 140} },
+          { SpriteName::Tile1,             {.x = 4  , .y = 2  , .w = 120, .h = 140} },
           { SpriteName::Tile1_Decoration1, {.x = 132, .y = 2  , .w = 120, .h = 140} },
           { SpriteName::Tile1_Decoration2, {.x = 260, .y = 2  , .w = 120, .h = 140} },
-          { SpriteName::Tower1,            {.x = 0  , .y = 728, .w = 47 , .h = 84 } },
-          { SpriteName::CityHall1,         {.x = 52 , .y = 731, .w = 74 , .h = 75 } },
+          { SpriteName::Tower1,            {.x = 0  , .y = 720, .w = 64 , .h = 112} },
+          { SpriteName::CityHall1,         {.x = 64 , .y = 720, .w = 96 , .h = 96 } },
           { SpriteName::Tile2,             {.x = 4  , .y = 146, .w = 120, .h = 140} },
-          { SpriteName::Tower2,            {.x = 128, .y = 728, .w = 47 , .h = 84 } },
-          { SpriteName::CityHall2,         {.x = 180, .y = 731, .w = 74 , .h = 75 } },
-          { SpriteName::Tile3,             {.x = 4  , .y = 291, .w = 120, .h = 140} },
+          { SpriteName::Tower2,            {.x = 160, .y = 720, .w = 64 , .h = 112} },
+          { SpriteName::CityHall2,         {.x = 224, .y = 720, .w = 96 , .h = 96 } },
+          { SpriteName::Tile3,             {.x = 4  , .y = 290, .w = 120, .h = 140} },
+          { SpriteName::Villager,          {.x = 0  , .y = 912, .w = 80 , .h = 80 } },
+          { SpriteName::Soldier,           {.x = 96 , .y = 912, .w = 80 , .h = 80 } },
+          { SpriteName::Knight,            {.x = 192, .y = 912, .w = 80 , .h = 80 } },
     };
 }
 

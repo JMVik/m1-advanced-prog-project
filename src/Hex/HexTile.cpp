@@ -39,6 +39,9 @@ HexTile::HexTile(const int q, const int r, const int s, const HexType type, cons
         else if (player == 2)
             m_sprite_decoration = SpriteName::CityHall2;
         break;
+    case HexDecoration::Villager:
+        m_sprite_decoration = SpriteName::Villager;
+        break;
     }
 }
 

@@ -1,12 +1,23 @@
 #include "Hex/Map.hpp"
 
+#include <algorithm>
 #include <numbers>
 
 #include "Inputs/Keyboard.hpp"
-#include "Managers/SpriteManager.hpp"
 #include "Managers/TimeManager.hpp"
 #include "Managers/WindowManager.hpp"
 #include "Utils/Logs.hpp"
+
+const std::unordered_map<SpriteName, float> Map::m_sprite_margin = 
+{
+    { SpriteName::Tower1,    1.5f },
+    { SpriteName::Tower2,    1.5f },
+    { SpriteName::CityHall1, 1.5f },
+    { SpriteName::CityHall2, 1.5f },
+    { SpriteName::Villager,  1.0f },
+    { SpriteName::Knight,    1.0f },
+    { SpriteName::Soldier,   1.0f }
+};
 
 Map::Map(std::set<HexTile, HexTile::Comparator> map)
     : m_map(std::move(map))
@@ -80,6 +91,15 @@ void Map::on_key_pressed(const Event::KeyboardButton& event)
         m_map_offset = { 0.0f, 0.0f };
         m_map_scale = 1.0f;
     }
+    if (event.key == Keyboard::Key::A)
+    {
+        HEX_SIZE += 5.0f;
+    }
+    if (event.key == Keyboard::Key::Z)
+    {
+        HEX_SIZE -= 5.0f;
+        HEX_SIZE = std::max(HEX_SIZE, 5.0f);
+    }
 }
 
 void Map::on_window_resize(const Event::WindowResize& event)
@@ -96,16 +116,30 @@ std::optional<HexTile> Map::get_selected_hex() {
 
 void Map::draw_hex(const HexTile& hex) const
 {
+    const Vector2f center_pixel = get_hex_center_pixel(hex);
+    draw_hex_background(hex, center_pixel);
+
+    if (hex.get_decoration() == HexDecoration::None || hex.get_sprite_decoration() == SpriteName::None)
+        return;
+    draw_hex_foreground(hex, center_pixel);
+}
+
+Vector2f Map::get_hex_center_pixel(const HexTile& hex) const
+{
     static constexpr float f0 = std::numbers::sqrt3_v<float>;
     static constexpr float f1 = std::numbers::sqrt3_v<float> / 2.0f;
     static constexpr float f2 = 0.0f;
     static constexpr float f3 = 3.0f / 2.0f;
-    const Vector2f center_pixel {
-        ((f0 * static_cast<float>(hex.q()) + f1 * static_cast<float>(hex.r())) * HEX_SIZE + m_map_origin.x),
-        ((f2 * static_cast<float>(hex.q()) + f3 * static_cast<float>(hex.r())) * HEX_SIZE + m_map_origin.y)
+    return {
+        ((f0 * static_cast<float>(hex.q()) + f1 * static_cast<float>(hex.r())) * HEX_SIZE + m_map_origin.x - m_map_offset.x),
+        ((f2 * static_cast<float>(hex.q()) + f3 * static_cast<float>(hex.r())) * HEX_SIZE + m_map_origin.y - m_map_offset.y)
     };
+}
+
+void Map::draw_hex_background(const HexTile& hex, const Vector2f& center_pixel) const
+{
     const Vector2i pixel_top_left {
-        center_pixel.x - (std::numbers::sqrt3_v<float> * HEX_SIZE / 2.0f),
+        center_pixel.x - std::numbers::sqrt3_v<float> * HEX_SIZE / 2.0f,
         center_pixel.y - HEX_SIZE
     };
     const Vector2i size {
@@ -114,14 +148,20 @@ void Map::draw_hex(const HexTile& hex) const
     };
     const Texture::SP& sprite_tile = SpriteManager::get_sprite(hex.get_sprite_tile());
     sprite_tile->draw(pixel_top_left, size);
+}
 
-    if (hex.get_decoration() == HexDecoration::None || hex.get_sprite_decoration() == SpriteName::None)
-        return;
-
+void Map::draw_hex_foreground(const HexTile& hex, const Vector2f& center_pixel) const
+{
     const Texture::SP& sprite_decoration = SpriteManager::get_sprite(hex.get_sprite_decoration());
-    const Vector2f decoration_size = sprite_decoration->get_size().to<float>();
+    Vector2f decoration_size = sprite_decoration->get_size().to<float>();
+    const float factor = m_sprite_margin.at(hex.get_sprite_decoration());
+
+    const Vector2f max_size{ std::numbers::sqrt3_v<float> * HEX_SIZE * factor, HEX_SIZE * factor };
+    const float scale = std::min(max_size.x / decoration_size.x, max_size.y / decoration_size.y);
+    decoration_size *= scale;
+
     const Vector2i decoration_top_left = (center_pixel - decoration_size / 2.0f).to<int>();
-    sprite_decoration->draw(decoration_top_left, sprite_decoration->get_size());
+    sprite_decoration->draw(decoration_top_left, decoration_size.to<int>());
 }
 
 std::optional<size_t> Map::pixel_to_hex(const int x, const int y) const
