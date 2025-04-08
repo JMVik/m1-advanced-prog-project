@@ -2,7 +2,6 @@
 #define PROJECT_MENU_SCENE_HPP
 
 #include "Scenes/Scene.hpp"
-#include "Ui/GuiText.hpp"
 
 class MenuScene final : public Scene
 {
@@ -11,8 +10,10 @@ public:
     void update() override;
     void draw() override;
 
-private:
-    GuiText::SP m_text;
+    void on_mouse_button_down(const Event::MouseButton& event) override;
+    void on_mouse_button_up(const Event::MouseButton& event) override;
+    void on_key_pressed(const Event::KeyboardButton& event) override;
+    void on_mouse_wheel(const Event::MouseWheel& event) override;
 };
 
 #endif // PROJECT_MENU_SCENE_HPP

@@ -7,11 +7,11 @@ bool Mouse::is_button_down(const Button button)
     const Uint32 state = SDL_GetMouseState(nullptr, nullptr);
     switch (button)
     {
-    case Button::Left:
+    case Left:
         return state & SDL_BUTTON(SDL_BUTTON_LEFT);
-    case Button::Right:
+    case Right:
         return state & SDL_BUTTON(SDL_BUTTON_RIGHT);
-    case Button::Middle:
+    case Middle:
         return state & SDL_BUTTON(SDL_BUTTON_MIDDLE);
     }
     return false;

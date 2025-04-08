@@ -4,6 +4,18 @@
 
 WindowManager* WindowManager::s_instance = nullptr;
 
+void WindowManager::change_title(const std::string& title)
+{
+    SDL_SetWindowTitle(sdl::g_window, title.c_str());
+}
+
+Vector2i WindowManager::get_size()
+{
+    int width, height;
+    SDL_GetWindowSize(sdl::g_window, &width, &height);
+    return { width, height };
+}
+
 WindowManager::WindowManager()
 {
     s_instance = this;

@@ -1,24 +1,7 @@
 #include "Managers/EventManager.hpp"
 
-#include <SDL.h>
-
-namespace
-{
-    Mouse::Button from_sdl_to_mouse_button(const uint8_t button)
-    {
-        switch (button)
-        {
-        case SDL_BUTTON_LEFT:
-            return Mouse::Button::Left;
-        case SDL_BUTTON_RIGHT:
-            return Mouse::Button::Right;
-        case SDL_BUTTON_MIDDLE:
-            return Mouse::Button::Middle;
-        default:
-            return Mouse::Button::NotRecognized;
-        }
-    }
-}
+#include "SceneManager.hpp"
+#include "Utils/Sdl.hpp"
 
 EventManager* EventManager::s_instance = nullptr;
 
@@ -29,9 +12,6 @@ EventManager::EventManager()
 
 void EventManager::poll_events()
 {
-    m_mouse_button_down.set(false);
-    m_mouse_button_up.set(false);
-
     SDL_Event event;
     while (SDL_PollEvent(&event))
     {
@@ -41,19 +21,70 @@ void EventManager::poll_events()
             m_close_app_asked = true;
             break;
         case SDL_MOUSEBUTTONDOWN:
-            m_mouse_button_down.set(true, {
-                .button= from_sdl_to_mouse_button(event.button.button),
-                .x= event.button.x,
-                .y= event.button.y
+            SceneManager::dispatch_event(Event {
+                Event::MouseButton {
+                    .button = sdl::from_sdl_to_mouse_button(event.button.button),
+                    .state = Event::State::Pressed,
+                    .x = event.button.x,
+                    .y = event.button.y
+                }
             });
             break;
         case SDL_MOUSEBUTTONUP:
-            m_mouse_button_up.set(true, { 
-                .button= from_sdl_to_mouse_button(event.button.button),
-                .x= event.button.x,
-                .y= event.button.y
+            SceneManager::dispatch_event(Event{
+                Event::MouseButton {
+                    .button = sdl::from_sdl_to_mouse_button(event.button.button),
+                    .state = Event::State::Released,
+                    .x = event.button.x,
+                    .y = event.button.y
+                }
             });
             break;
+        case SDL_MOUSEWHEEL:
+            SceneManager::dispatch_event(Event {
+                Event::MouseWheel {
+                    .vertical_delta = event.wheel.y,
+                    .horizontal_delta = event.wheel.x
+                }
+            });
+            break;
+        case SDL_MOUSEMOTION:
+            SceneManager::dispatch_event(Event {
+                Event::MouseMove {
+                    .x = event.motion.x,
+                    .y = event.motion.y
+                }
+            });
+            break;
+        case SDL_KEYDOWN:
+            SceneManager::dispatch_event(Event {
+                Event::KeyboardButton {
+                    .key = sdl::from_sdl_to_keyboard_key(event.key.keysym.scancode),
+                    .state = Event::State::Pressed
+                }
+            });
+            break;
+        case SDL_KEYUP:
+            SceneManager::dispatch_event(Event {
+                Event::KeyboardButton {
+                    .key = sdl::from_sdl_to_keyboard_key(event.key.keysym.scancode),
+                    .state = Event::State::Released
+                }
+            });
+            break;
+        case SDL_WINDOWEVENT:
+            switch (event.window.event)
+            {
+            case SDL_WINDOWEVENT_RESIZED:
+                SceneManager::dispatch_event(Event {
+                    Event::WindowResize {
+                        .width = event.window.data1,
+                        .height = event.window.data2
+                    }
+                });
+            break;
+            }
+        break;
         }
     }
 }
@@ -61,14 +92,4 @@ void EventManager::poll_events()
 bool EventManager::close_app_asked()
 {
     return s_instance->m_close_app_asked;
-}
-
-bool EventManager::is_mouse_button_down(Event& event)
-{
-    return s_instance->m_mouse_button_down.get(event);
-}
-
-bool EventManager::is_mouse_button_up(Event& event)
-{
-    return s_instance->m_mouse_button_up.get(event);
 }

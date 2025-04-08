@@ -9,14 +9,16 @@ class GuiWidget
 {
 public:
     GuiWidget() = default;
+    virtual ~GuiWidget() = default;
     GuiWidget(const GuiWidget&) = delete;
     GuiWidget& operator=(const GuiWidget&) = delete;
     GuiWidget(const GuiWidget&&) = delete;
     GuiWidget& operator=(const GuiWidget&&) = delete;
-    virtual ~GuiWidget() = default;
 
-    void set_position(const Vector2i& position) { m_position = position; }
-    void set_size(const Vector2i& size) { m_size = size; }
+    virtual void set_position(const Vector2i& position) { m_position = position; }
+    virtual void set_size(const Vector2i& size) { m_size = size; }
+    [[nodiscard]] virtual const Vector2i& get_position() const { return m_position; }
+    [[nodiscard]] virtual const Vector2i& get_size() const { return m_size; }
 
     virtual void draw() = 0;
 

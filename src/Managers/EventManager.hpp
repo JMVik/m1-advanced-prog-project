@@ -3,14 +3,10 @@
 
 #include <memory>
 
-#include "Event.hpp"
-
 class EventManager
 {
 public:
     static bool close_app_asked();
-    static bool is_mouse_button_down(Event& event);
-    static bool is_mouse_button_up(Event& event);
 
     using UP = std::unique_ptr<EventManager>;
 
@@ -19,26 +15,10 @@ private:
 
     void poll_events();
 
-    template<class EventType>
-    class EventState
-    {
-    public:
-        void set(bool state, const EventType& event = {});
-        [[nodiscard]] bool get(Event& event) const;
-
-    private:
-        bool m_state = false;
-        EventType m_event = {};
-    };
-
     bool m_close_app_asked = false;
-    EventState<Event::MouseButtonEvent> m_mouse_button_down{};
-    EventState<Event::MouseButtonEvent> m_mouse_button_up{};
 
     static EventManager* s_instance;
     friend class Game;
 };
-
-#include "Managers/EventManager.inl"
 
 #endif // PROJECT_EVENT_MANAGER_HPP

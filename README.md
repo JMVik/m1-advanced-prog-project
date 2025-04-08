@@ -24,3 +24,11 @@ cmake ..
 cmake --build .
 ./ProgAvancee
 ```
+
+## Map format
+q;r;s;num_joueur;type;occupation
+
+- (q, r, s) : coordonnées cubiques de la case 
+- num_joueur : 0 si pas de joueur, sinon 1 ou 2
+- type : D=Décoration, T=Terrain
+- occupation : V=Villageois, A=Archer, K=Chevalier, T=Tour, C=Chateau

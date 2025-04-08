@@ -1,14 +1,15 @@
 #ifndef PROJECT_MOUSE_HPP
 #define PROJECT_MOUSE_HPP
 
-#include "Math/Vector2.hpp"
+#include <cstdint>
+#include "Math/Math.hpp"
 
 class Mouse
 {
 public:
     Mouse() = delete;
 
-    enum Button
+    enum Button : std::uint8_t
     {
         NotRecognized,
         Left,

@@ -11,9 +11,14 @@ class Texture
 public:
     explicit Texture(SDL_Texture* texture);
     ~Texture();
+    Texture(const Texture&) = delete;
+    Texture& operator=(const Texture&) = delete;
+    Texture(Texture&&) = delete;
+    Texture& operator=(Texture&&) = delete;
 
     [[nodiscard]] const Vector2i& get_size() const { return m_size; }
-    [[nodiscard]] SDL_Texture* get() const { return m_texture; }
+    void draw(const Vector2i& position, const Vector2i& size) const;
+    void draw(const Vector2i& position) const;
 
     using SP = std::shared_ptr<Texture>;
 

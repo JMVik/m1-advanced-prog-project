@@ -1,40 +1,49 @@
 #include "Scenes/MenuScene.hpp"
 
 #include "Event.hpp"
-#include "Managers/EventManager.hpp"
-#include "Managers/SpriteManager.hpp"
+#include "Managers/SceneManager.hpp"
 #include "Utils/Logs.hpp"
-#include "Utils/Sdl.hpp"
+#include "Utils/Utils.hpp"
 
 void MenuScene::init()
 {
-    m_text = std::make_shared<GuiText>("Bonjour");
-    m_text->set_position({ 100, 100 });
+
 }
 
 void MenuScene::update()
 {
-    Event event;
-    if (EventManager::is_mouse_button_down(event))
-    {
-        const Event::MouseButtonEvent& mouse_event = event.get<Event::MouseButtonEvent>();
-        logs::message("Mouse pressed @ {} {}", mouse_event.x, mouse_event.y);
-    }
-    if (EventManager::is_mouse_button_up(event))
-    {
-        const Event::MouseButtonEvent& mouse_event = event.get<Event::MouseButtonEvent>();
-        logs::message("Mouse released @ {} {}", mouse_event.x, mouse_event.y);
-    }
+    Scene::update();
 }
 
 void MenuScene::draw()
 {
-    SDL_Rect square_rect{ 50, 50, 100, 100 };
-    SDL_SetRenderDrawColor(sdl::g_renderer, 255, 0, 0, 255);
-    SDL_RenderFillRect(sdl::g_renderer, &square_rect);
+    Scene::draw();
+}
 
-    m_text->draw();
-    const Texture::SP texture = SpriteManager::get_sprite(0);
-    square_rect = { 200, 200, texture->get_size().x, texture->get_size().y };
-    SDL_RenderCopy(sdl::g_renderer, texture->get(), nullptr, &square_rect);
+void MenuScene::on_mouse_button_down(const Event::MouseButton& event)
+{
+    Scene::on_mouse_button_down(event);
+    logs::message("Mouse pressed: {} {}", event.x, event.y);
+}
+
+void MenuScene::on_mouse_button_up(const Event::MouseButton& event)
+{
+    Scene::on_mouse_button_up(event);
+    logs::message("Mouse released: {} {}", event.x, event.y);
+}
+
+void MenuScene::on_key_pressed(const Event::KeyboardButton& event)
+{
+    Scene::on_key_pressed(event);
+    logs::message("Key pressed: {}", utils::keyboard_key_to_string(event.key));
+    if (event.key == Keyboard::Key::G)
+    {
+        SceneManager::change_scene(1);
+    }
+}
+
+void MenuScene::on_mouse_wheel(const Event::MouseWheel& event)
+{
+    Scene::on_mouse_wheel(event);
+    logs::message("Mouse wheel: {}", event.vertical_delta);
 }

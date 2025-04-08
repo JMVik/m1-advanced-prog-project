@@ -2,24 +2,65 @@
 #define PROJECT_EVENT_HPP
 
 #include "Inputs/Mouse.hpp"
+#include "Inputs/Keyboard.hpp"
 
 #include <variant>
 
 class Event
 {
 public:
-    struct MouseButtonEvent
+    Event() = default;
+    template<typename T> explicit Event(T data);
+
+    enum class State : std::uint8_t
+    {
+        Pressed,
+        Released
+    };
+
+    struct MouseButton
     {
         Mouse::Button button;
+        State state;
         int x;
         int y;
     };
 
-    template<typename T> T& get();
+    struct MouseWheel
+    {
+        int vertical_delta;
+        int horizontal_delta;
+    };
+
+    struct MouseMove
+    {
+        int x;
+        int y;
+    };
+
+    struct KeyboardButton
+    {
+        Keyboard::Key key;
+        State state;
+    };
+
+    struct WindowResize
+    {
+        int width;
+        int height;
+    };
+
+    template<typename T> [[nodiscard]] constexpr bool is() const { return std::holds_alternative<T>(m_data); }
+    template<typename T> const T& get() const;
+    template<typename T> void reset();
 
 private:
     std::variant<
-        MouseButtonEvent
+        MouseButton,
+        MouseWheel,
+        MouseMove,
+        KeyboardButton,
+        WindowResize
     > m_data;
 
     template <typename T, typename... Ts>
