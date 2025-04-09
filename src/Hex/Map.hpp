@@ -2,17 +2,17 @@
 #define PROJECT_MAP_HPP
 
 #include <optional>
-#include <set>
 #include <unordered_map>
 
-#include "Hex/HexTile.hpp"
+#include "Hex/HexContainer.hpp"
 #include "Scenes/SceneObject.hpp"
 #include "Managers/SpriteManager.hpp"
+#include "Graphics/Color.hpp"
 
 class Map final : public SceneObject
 {
 public:
-    explicit Map(std::set<HexTile, HexTile::Comparator> map);
+    explicit Map(HexContainer map);
 
     void update() override;
     void draw() override;
@@ -23,7 +23,7 @@ public:
     void on_key_pressed(const Event::KeyboardButton& event) override;
     void on_window_resize(const Event::WindowResize& event) override;
 
-    std::optional<HexTile> get_selected_hex();
+    std::optional<HexTile::REF> get_selected_hex() const;
 
     using SP = std::shared_ptr<Map>;
 
@@ -33,20 +33,21 @@ private:
     [[nodiscard]] Vector2f get_hex_center_pixel(const HexTile& hex) const;
     void draw_hex_background(const HexTile& hex, const Vector2f& center_pixel) const;
     void draw_hex_foreground(const HexTile& hex, const Vector2f& center_pixel) const;
-    std::optional<size_t> pixel_to_hex(int x, int y) const;
+
+    [[nodiscard]] std::optional<HexTile::REF> pixel_to_hex(int x, int y);
 
     Vector2f m_map_offset{};
     Vector2f m_map_origin{};
     float m_hex_size{ INITIAL_HEX_SIZE };
-    std::set<HexTile, HexTile::Comparator> m_map;
+    HexContainer m_map;
+    std::optional<HexTile::REF> m_hovered_hex;
+    std::optional<HexTile::REF> m_selected_hex;
 
-    std::optional<size_t> m_hovered_hex;
-    std::optional<size_t> m_selected_hex;
-
-    static const std::unordered_map<SpriteName, float> m_sprite_margin;
+    static const std::unordered_map<SpriteName, float> s_sprite_margin;
     static constexpr float INITIAL_HEX_SIZE = 50.0f;
-    static constexpr float MAX_HEX_SIZE = 200.0f;
-    static constexpr float MIN_HEX_SIZE = 5.0f;
+    static constexpr float MAX_HEX_SIZE = 150.0f;
+    static constexpr float MIN_HEX_SIZE = 10.0f;
+    static constexpr Color BACKGROUND_COLOR { 99, 197, 207, 255 };
 };
 
 #endif // PROJECT_MAP_HPP

@@ -8,7 +8,7 @@
 #include "Managers/WindowManager.hpp"
 #include "Utils/Logs.hpp"
 
-const std::unordered_map<SpriteName, float> Map::m_sprite_margin = 
+const std::unordered_map<SpriteName, float> Map::s_sprite_margin = 
 {
     { SpriteName::Tower1,    1.5f },
     { SpriteName::Tower2,    1.5f },
@@ -19,7 +19,7 @@ const std::unordered_map<SpriteName, float> Map::m_sprite_margin =
     { SpriteName::Soldier,   1.0f }
 };
 
-Map::Map(std::set<HexTile, HexTile::Comparator> map)
+Map::Map(HexContainer map)
     : m_map(std::move(map))
 {
 }
@@ -61,33 +61,17 @@ void Map::on_mouse_wheel(const Event::MouseWheel& event)
 void Map::on_mouse_move(const Event::MouseMove& event)
 {
     m_hovered_hex = pixel_to_hex(event.x, event.y);
+    if (m_hovered_hex.has_value())
+    {
+        const HexTile& hex = m_hovered_hex.value().get();
+        logs::message("Hexagone survolé: {},{},{}", hex.q(), hex.r(), hex.s());
+    }
 }
 
 void Map::on_mouse_button_down(const Event::MouseButton& event) {
     if (event.button == Mouse::Button::Left)
     {
-        try 
-        {
-            m_selected_hex = pixel_to_hex(event.x, event.y);
-
-            if (m_selected_hex.has_value())
-            {
-                //logs::message("Hexagone sélectionné: {},{},{}",
-                //    m_map[m_selected_hex.value()].q(),
-                //    m_map[m_selected_hex.value()].r(),
-                //    m_map[m_selected_hex.value()].s());
-            }
-            else
-            {
-                m_selected_hex = std::nullopt;
-                logs::message("Aucun hexagone sélectionné");
-            }
-        }
-        catch (const std::exception& e) 
-        {
-            logs::error("Exception lors de la sélection d'un hexagone: {}", e.what());
-            m_selected_hex = std::nullopt;
-        }
+        m_selected_hex = pixel_to_hex(event.x, event.y);
     }
 }
 
@@ -107,17 +91,16 @@ void Map::on_window_resize(const Event::WindowResize& event)
     m_map_origin.y = static_cast<float>(event.height) / 2.0f;
 }
 
-std::optional<HexTile> Map::get_selected_hex() {
-    //if (m_selected_hex.has_value())  
-    //    return m_map[m_selected_hex.value()];
-    return std::nullopt;
+std::optional<HexTile::REF> Map::get_selected_hex() const
+{
+    return m_selected_hex;
 }
 
 void Map::draw_background()
 {
-    const Vector2i size = WindowManager::get_size();
-    const Texture::SP& sprite_background = SpriteManager::get_sprite(SpriteName::Background);
-    sprite_background->draw({0, 0}, size);
+    const SDL_Rect background{ 0, 0, WindowManager::get_size().x, WindowManager::get_size().y };
+    SDL_SetRenderDrawColor(sdl::g_renderer, BACKGROUND_COLOR.r, BACKGROUND_COLOR.g, BACKGROUND_COLOR.b, BACKGROUND_COLOR.a);
+    SDL_RenderFillRect(sdl::g_renderer, &background);
 }
 
 void Map::draw_hex(const HexTile& hex) const
@@ -160,7 +143,7 @@ void Map::draw_hex_foreground(const HexTile& hex, const Vector2f& center_pixel) 
 {
     const Texture::SP& sprite_decoration = SpriteManager::get_sprite(hex.get_sprite_decoration());
     Vector2f decoration_size = sprite_decoration->get_size().to<float>();
-    const float factor = m_sprite_margin.at(hex.get_sprite_decoration());
+    const float factor = s_sprite_margin.at(hex.get_sprite_decoration());
 
     const Vector2f max_size{ std::numbers::sqrt3_v<float> * m_hex_size * factor, m_hex_size * factor };
     const float scale = std::min(max_size.x / decoration_size.x, max_size.y / decoration_size.y);
@@ -170,7 +153,7 @@ void Map::draw_hex_foreground(const HexTile& hex, const Vector2f& center_pixel) 
     sprite_decoration->draw(decoration_top_left, decoration_size.to<int>());
 }
 
-std::optional<size_t> Map::pixel_to_hex(const int x, const int y) const
+std::optional<HexTile::REF> Map::pixel_to_hex(const int x, const int y)
 {
     const Vector2f point {
         (static_cast<float>(x) - m_map_offset.x),
@@ -179,8 +162,8 @@ std::optional<size_t> Map::pixel_to_hex(const int x, const int y) const
 
     const Vector2f pt = (point - m_map_origin) / m_hex_size;
 
-    const float q = (std::numbers::sqrt3_v<float> / 3.0f) * pt.x - (1.0f / 3.0f) * pt.y;
-    const float r = (2.0f / 3.0f) * pt.y;
+    const float q = std::numbers::sqrt3_v<float> / 3.0f * pt.x - 1.0f / 3.0f * pt.y;
+    const float r = 2.0f / 3.0f * pt.y;
     const float s = -q - r;
 
     float q_rounded = std::round(q);
@@ -198,15 +181,15 @@ std::optional<size_t> Map::pixel_to_hex(const int x, const int y) const
     else
         s_rounded = -q_rounded - r_rounded;
 
-    //for (size_t i = 0; i < m_map.size(); i++)
-    //{
-    //    if (m_map[i].q() == static_cast<int>(q_rounded) &&
-    //        m_map[i].r() == static_cast<int>(r_rounded) &&
-    //        m_map[i].s() == static_cast<int>(s_rounded))
-    //    {
-    //        return i;
-    //    }
-    //}
+    for (HexTile& hex : m_map)
+    {
+        if (hex.q() == static_cast<int>(q_rounded) &&
+            hex.r() == static_cast<int>(r_rounded) &&
+            hex.s() == static_cast<int>(s_rounded))
+        {
+            return std::ref(hex);
+        }
+    }
 
     return std::nullopt;
 }

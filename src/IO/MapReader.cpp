@@ -43,17 +43,16 @@ namespace
     }
 }
 
-std::set<HexTile, HexTile::Comparator> map_reader::read_map(const std::string& file_path)
+HexContainer map_reader::read_map(const std::string& file_path)
 {
-    std::set<HexTile, HexTile::Comparator> map;
-
     std::ifstream file{ file_path };
     if (!file.is_open())
     {
         logs::error("Failed to open map file: {}", file_path);
-        return map;
+        return HexContainer{};
     }
 
+    HexContainer container{};
     std::string line;
     while (std::getline(file, line))
     {
@@ -72,9 +71,9 @@ std::set<HexTile, HexTile::Comparator> map_reader::read_map(const std::string& f
         if (q + r + s != 0)
         {
             logs::error("Invalid hex coordinates: {}, {}, {}", q, r, s);
-            return {};
+            return container;
         }
-        map.insert(HexTile(q, r, s, type, state, player));
+        container.add_hex(HexTile(q, r, s, type, state, player));
     }
-    return map;
+    return container;
 }

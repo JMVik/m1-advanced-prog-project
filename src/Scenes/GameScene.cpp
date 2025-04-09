@@ -10,8 +10,6 @@
 
 void GameScene::init()
 {
-    m_text = std::make_shared<GuiText>("Bonjour");
-    m_text->set_position({ 100, 100 });
     m_map = std::make_shared<Map>(map_reader::read_map(HEX_MAP1_PATH));
     add_scene_object(m_map);
     m_game_manager = std::make_shared<GameManager>();
@@ -27,7 +25,6 @@ void GameScene::update()
 void GameScene::draw()
 {
     Scene::draw();
-    m_text->draw();
 }
 
 void GameScene::on_mouse_button_down(const Event::MouseButton& event)
@@ -47,9 +44,7 @@ void GameScene::on_key_pressed(const Event::KeyboardButton& event)
     Scene::on_key_pressed(event);
     logs::message("Key pressed: {}", utils::keyboard_key_to_string(event.key));
     if (event.key == Keyboard::Key::G)
-    {
         SceneManager::change_scene(0);
-    }
 }
 
 void GameScene::on_mouse_wheel(const Event::MouseWheel& event)

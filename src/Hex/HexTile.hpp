@@ -5,6 +5,7 @@
 #include "Managers/SpriteManager.hpp"
 
 #include <cstdint>
+#include <functional>
 
 enum class HexType : std::uint8_t
 {
@@ -48,6 +49,8 @@ public:
             return a.q() < b.q();
         }
     };
+
+    using REF = std::reference_wrapper<HexTile>;
 
 private:
     Vector3i m_position;

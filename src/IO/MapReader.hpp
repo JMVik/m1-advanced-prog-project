@@ -2,13 +2,12 @@
 #define PROJECT_MAP_READER_HPP
 
 #include <string>
-#include <set>
 
-#include "Hex/HexTile.hpp"
+#include "Hex/HexContainer.hpp"
 
 namespace map_reader
 {
-    std::set<HexTile, HexTile::Comparator> read_map(const std::string& file_path);
+    HexContainer read_map(const std::string& file_path);
 } // namespace map_reader
 
 #endif // PROJECT_MAP_READER_HPP

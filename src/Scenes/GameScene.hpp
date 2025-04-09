@@ -4,9 +4,8 @@
 #include "Scenes/Scene.hpp"
 #include "Hex/Map.hpp"
 #include "Managers/GameManager.hpp"
-#include "Ui/GuiText.hpp"
 
-class GameScene : public Scene
+class GameScene final : public Scene
 {
 public:
     void init() override;
@@ -19,7 +18,6 @@ public:
     void on_mouse_wheel(const Event::MouseWheel& event) override;
 
 private:
-    GuiText::SP m_text;
     Map::SP m_map;
     GameManager::SP m_game_manager;
 };
