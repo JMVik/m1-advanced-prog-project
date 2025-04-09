@@ -23,6 +23,7 @@ namespace
 
     const std::unordered_map<SpriteName, SDL_Rect> sprite_rects
     {
+          { SpriteName::Background,        {.x = 880, .y = 0  , .w = 144, .h = 144} },
           { SpriteName::Tile1,             {.x = 4  , .y = 2  , .w = 120, .h = 140} },
           { SpriteName::Tile1_Decoration1, {.x = 132, .y = 2  , .w = 120, .h = 140} },
           { SpriteName::Tile1_Decoration2, {.x = 260, .y = 2  , .w = 120, .h = 140} },

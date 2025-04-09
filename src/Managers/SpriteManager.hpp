@@ -8,6 +8,7 @@
 
 enum class SpriteName : std::uint8_t
 {
+    Background,
     Tile1,
     Tile1_Decoration1,
     Tile1_Decoration2,

@@ -39,6 +39,7 @@ void Map::update()
 
 void Map::draw()
 {
+    draw_background();
     for (const HexTile& hex : m_map)
         draw_hex(hex);
 }
@@ -46,9 +47,15 @@ void Map::draw()
 void Map::on_mouse_wheel(const Event::MouseWheel& event)
 {
     if (event.vertical_delta > 0)
-        m_map_scale = std::min(2.0f, m_map_scale + 0.1f);
-    else
-        m_map_scale = std::max(0.5f, m_map_scale - 0.1f);
+    {
+        m_hex_size += 5.0f;
+        m_hex_size = std::min(m_hex_size, MAX_HEX_SIZE);
+    }
+    else if (event.vertical_delta < 0)
+    {
+        m_hex_size -= 5.0f;
+        m_hex_size = std::max(m_hex_size, MIN_HEX_SIZE);
+    }
 }
 
 void Map::on_mouse_move(const Event::MouseMove& event)
@@ -88,17 +95,9 @@ void Map::on_key_pressed(const Event::KeyboardButton& event)
 {
     if (event.key == Keyboard::Key::R)
     {
-        m_map_offset = { 0.0f, 0.0f };
-        m_map_scale = 1.0f;
-    }
-    if (event.key == Keyboard::Key::A)
-    {
-        HEX_SIZE += 5.0f;
-    }
-    if (event.key == Keyboard::Key::Z)
-    {
-        HEX_SIZE -= 5.0f;
-        HEX_SIZE = std::max(HEX_SIZE, 5.0f);
+        m_map_offset.x = 0.0f;
+        m_map_offset.y = 0.0f;
+        m_hex_size = INITIAL_HEX_SIZE;
     }
 }
 
@@ -112,6 +111,13 @@ std::optional<HexTile> Map::get_selected_hex() {
     //if (m_selected_hex.has_value())  
     //    return m_map[m_selected_hex.value()];
     return std::nullopt;
+}
+
+void Map::draw_background()
+{
+    const Vector2i size = WindowManager::get_size();
+    const Texture::SP& sprite_background = SpriteManager::get_sprite(SpriteName::Background);
+    sprite_background->draw({0, 0}, size);
 }
 
 void Map::draw_hex(const HexTile& hex) const
@@ -131,20 +137,20 @@ Vector2f Map::get_hex_center_pixel(const HexTile& hex) const
     static constexpr float f2 = 0.0f;
     static constexpr float f3 = 3.0f / 2.0f;
     return {
-        ((f0 * static_cast<float>(hex.q()) + f1 * static_cast<float>(hex.r())) * HEX_SIZE + m_map_origin.x - m_map_offset.x),
-        ((f2 * static_cast<float>(hex.q()) + f3 * static_cast<float>(hex.r())) * HEX_SIZE + m_map_origin.y - m_map_offset.y)
+        ((f0 * static_cast<float>(hex.q()) + f1 * static_cast<float>(hex.r())) * m_hex_size + m_map_origin.x - m_map_offset.x),
+        ((f2 * static_cast<float>(hex.q()) + f3 * static_cast<float>(hex.r())) * m_hex_size + m_map_origin.y - m_map_offset.y)
     };
 }
 
 void Map::draw_hex_background(const HexTile& hex, const Vector2f& center_pixel) const
 {
     const Vector2i pixel_top_left {
-        center_pixel.x - std::numbers::sqrt3_v<float> * HEX_SIZE / 2.0f,
-        center_pixel.y - HEX_SIZE
+        center_pixel.x - std::numbers::sqrt3_v<float> * m_hex_size / 2.0f,
+        center_pixel.y - m_hex_size
     };
     const Vector2i size {
-        std::ceil(std::numbers::sqrt3_v<float> * HEX_SIZE) + 1.0f,
-        std::ceil(2 * HEX_SIZE) + 1.0f
+        std::ceil(std::numbers::sqrt3_v<float> * m_hex_size) + 1.0f,
+        std::ceil(2 * m_hex_size) + 1.0f
     };
     const Texture::SP& sprite_tile = SpriteManager::get_sprite(hex.get_sprite_tile());
     sprite_tile->draw(pixel_top_left, size);
@@ -156,7 +162,7 @@ void Map::draw_hex_foreground(const HexTile& hex, const Vector2f& center_pixel) 
     Vector2f decoration_size = sprite_decoration->get_size().to<float>();
     const float factor = m_sprite_margin.at(hex.get_sprite_decoration());
 
-    const Vector2f max_size{ std::numbers::sqrt3_v<float> * HEX_SIZE * factor, HEX_SIZE * factor };
+    const Vector2f max_size{ std::numbers::sqrt3_v<float> * m_hex_size * factor, m_hex_size * factor };
     const float scale = std::min(max_size.x / decoration_size.x, max_size.y / decoration_size.y);
     decoration_size *= scale;
 
@@ -167,11 +173,11 @@ void Map::draw_hex_foreground(const HexTile& hex, const Vector2f& center_pixel) 
 std::optional<size_t> Map::pixel_to_hex(const int x, const int y) const
 {
     const Vector2f point {
-        (static_cast<float>(x) - m_map_offset.x) / m_map_scale,
-        (static_cast<float>(y) - m_map_offset.y) / m_map_scale
+        (static_cast<float>(x) - m_map_offset.x),
+        (static_cast<float>(y) - m_map_offset.y)
     };
 
-    const Vector2f pt = (point - m_map_origin) / HEX_SIZE;
+    const Vector2f pt = (point - m_map_origin) / m_hex_size;
 
     const float q = (std::numbers::sqrt3_v<float> / 3.0f) * pt.x - (1.0f / 3.0f) * pt.y;
     const float r = (2.0f / 3.0f) * pt.y;
