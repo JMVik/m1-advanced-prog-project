@@ -28,6 +28,7 @@ public:
     using SP = std::shared_ptr<Map>;
 
 private:
+    static void draw_background();
     void draw_hex(const HexTile& hex) const;
     [[nodiscard]] Vector2f get_hex_center_pixel(const HexTile& hex) const;
     void draw_hex_background(const HexTile& hex, const Vector2f& center_pixel) const;
@@ -36,14 +37,16 @@ private:
 
     Vector2f m_map_offset{};
     Vector2f m_map_origin{};
-    float m_map_scale{ 1.0f };
+    float m_hex_size{ INITIAL_HEX_SIZE };
     std::set<HexTile, HexTile::Comparator> m_map;
 
     std::optional<size_t> m_hovered_hex;
     std::optional<size_t> m_selected_hex;
 
-    float HEX_SIZE = 50.0f;
     static const std::unordered_map<SpriteName, float> m_sprite_margin;
+    static constexpr float INITIAL_HEX_SIZE = 50.0f;
+    static constexpr float MAX_HEX_SIZE = 200.0f;
+    static constexpr float MIN_HEX_SIZE = 5.0f;
 };
 
 #endif // PROJECT_MAP_HPP
