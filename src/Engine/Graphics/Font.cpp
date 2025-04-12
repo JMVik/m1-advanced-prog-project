@@ -1,0 +1,26 @@
+#include "Engine/Graphics/Font.hpp"
+
+#include "Engine/Utils/Logs.hpp"
+
+Font::~Font()
+{
+    TTF_CloseFont(m_font);
+}
+
+Texture::SP Font::create_text_texture(const std::string& text, const Color color) const
+{
+    SDL_Surface* surface = TTF_RenderText_Solid(m_font, text.c_str(), SDL_Color { color.r, color.g, color.b, color.a });
+    if (surface == nullptr)
+    {
+        logs::error("TTF_RenderText_Solid failed: {}", TTF_GetError());
+        return nullptr;
+    }
+    SDL_Texture* texture = SDL_CreateTextureFromSurface(sdl::g_renderer, surface);
+    SDL_FreeSurface(surface);
+    if (texture == nullptr)
+    {
+        logs::error("SDL_CreateTextureFromSurface failed: {}", SDL_GetError());
+        return nullptr;
+    }
+    return std::make_shared<Texture>(texture);
+}

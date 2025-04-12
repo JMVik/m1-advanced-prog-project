@@ -1,6 +1,6 @@
-#include "Game.hpp"
+#include "Konkr/Konkr.hpp"
 
 int main()
 {
-    return Game{}.run();
+    return Konkr{}.run();
 }

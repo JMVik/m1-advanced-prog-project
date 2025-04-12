@@ -1,0 +1,71 @@
+#include "Konkr/Hex/HexTile.hpp"
+
+#include <cassert>
+
+HexTile::HexTile(const int q, const int r, const int s, const HexType type, const HexDecoration decoration, const int player)
+    : m_position(q, r, s), m_type(type), m_decoration(decoration), m_player(player)
+{
+    assert(q + r + s == 0 && "Coordinates q+r+s must be equal to 0.");
+    update_sprites();
+}
+
+bool HexTile::has_movable_decoration() const
+{
+    switch (m_decoration)
+    {
+    case HexDecoration::Villager:
+    case HexDecoration::Soldier:
+    case HexDecoration::Knight:
+        return true;
+    default: 
+        return false;
+    }
+}
+
+void HexTile::set_decoration(const HexDecoration decoration)
+{
+    m_decoration = decoration;
+    update_sprites();
+}
+
+bool HexTile::operator==(const HexTile& other) const
+{
+    return m_position == other.m_position;
+}
+
+void HexTile::update_sprites()
+{
+    switch (m_type)
+    {
+    case HexType::Decoration:
+        m_sprite_tile = SpriteType::Tile1_Decoration2;
+        break;
+    case HexType::Territory:
+        if (m_player == 1)
+            m_sprite_tile = SpriteType::Tile1;
+        else if (m_player == 2)
+            m_sprite_tile = SpriteType::Tile2;
+        else
+            m_sprite_tile = SpriteType::Tile3;
+        break;
+    }
+
+    switch (m_decoration)
+    {
+    case HexDecoration::Tower:
+        if (m_player == 1)
+            m_sprite_decoration = SpriteType::Tower1;
+        else if (m_player == 2)
+            m_sprite_decoration = SpriteType::Tower2;
+        break;
+    case HexDecoration::Castle:
+        if (m_player == 1)
+            m_sprite_decoration = SpriteType::CityHall1;
+        else if (m_player == 2)
+            m_sprite_decoration = SpriteType::CityHall2;
+        break;
+    case HexDecoration::Villager:
+        m_sprite_decoration = SpriteType::Villager;
+        break;
+    }
+}

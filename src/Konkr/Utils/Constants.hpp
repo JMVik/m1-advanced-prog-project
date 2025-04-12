@@ -1,0 +1,78 @@
+#ifndef KONKR_CONSTANTS_HPP
+#define KONKR_CONSTANTS_HPP
+
+#include <string>
+#include <unordered_map>
+#include <cstdint>
+
+#include "Engine/Graphics/Color.hpp"
+
+#define macro_str(s) #s
+#define macro_xstr(s) macro_str(s)
+#define RES_PATH std::string(macro_xstr(DEF_RES_PATH))
+
+enum class SpriteType : std::uint8_t
+{
+    Tile1,
+    Tile1_Decoration1,
+    Tile1_Decoration2,
+    Tower1,
+    CityHall1,
+    Tile2,
+    Tower2,
+    CityHall2,
+    Tile3,
+    Villager,
+    Soldier,
+    Knight,
+    None
+};
+
+namespace sprite_names
+{
+    inline const std::string tile1 = "Tile1";
+    inline const std::string tile1_decoration1 = "Tile1_Decoration1";
+    inline const std::string tile1_decoration2 = "Tile1_Decoration2";
+    inline const std::string tower1 = "Tower1";
+    inline const std::string city_hall1 = "CityHall1";
+    inline const std::string tile2 = "Tile2";
+    inline const std::string tower2 = "Tower2";
+    inline const std::string city_hall2 = "CityHall2";
+    inline const std::string tile3 = "Tile3";
+    inline const std::string villager = "Villager";
+    inline const std::string soldier = "Soldier";
+    inline const std::string knight = "Knight";
+
+    const std::string& from_sprite_type(SpriteType type);
+
+} // namespace sprite_names
+
+namespace constants
+{
+    inline const std::string path_font = RES_PATH + "/fonts/PixelifySans-regular.ttf";
+    inline const std::string path_sprite_sheet = RES_PATH + "/imgs/SpriteSheet.png";
+    inline const std::string path_hex_map1 = RES_PATH + "/maps/map01.map";
+
+    inline constexpr Color background_color { 99, 197, 207, 255 };
+    inline constexpr float initial_hex_size = 50.0f;
+    inline constexpr float max_hex_size = 150.0f;
+    inline constexpr float min_hex_size = 10.0f;
+
+    inline const std::unordered_map<SpriteType, float> sprite_margin =
+    {
+        { SpriteType::Tile1, 1.5f },
+        { SpriteType::Tile1_Decoration1, 1.5f },
+        { SpriteType::Tile1_Decoration2, 1.5f },
+        { SpriteType::Tower1, 1.5f },
+        { SpriteType::CityHall1, 1.5f },
+        { SpriteType::Tile2, 1.5f },
+        { SpriteType::Tower2, 1.5f },
+        { SpriteType::CityHall2, 1.5f },
+        { SpriteType::Tile3, 1.5f },
+        { SpriteType::Villager, 1.0f },
+        { SpriteType::Soldier, 1.0f },
+        { SpriteType::Knight, 1.0f }
+    }; 
+} // namespace constants
+
+#endif // KONKR_CONSTANTS_HPP
