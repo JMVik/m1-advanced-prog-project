@@ -9,19 +9,18 @@
 class WindowManager
 {
 public:
-    using UP = std::unique_ptr<WindowManager>;
+    WindowManager();
 
     static void change_title(const std::string& title);
     static Vector2i get_size();
 
-private:
-    WindowManager();
-
     void clear();
     void display();
 
+    using UP = std::unique_ptr<WindowManager>;
+
+private:
     static WindowManager* s_instance;
-    friend class Konkr;
 };
 
 #endif // ENGINE_WINDOW_MANAGER_HPP

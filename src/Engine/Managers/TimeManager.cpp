@@ -1,9 +1,16 @@
 #include "Engine/Managers/TimeManager.hpp"
 
+#include "Engine/Utils/Logs.hpp"
+
 TimeManager* TimeManager::s_instance = nullptr;
 
 TimeManager::TimeManager()
 {
+    if (s_instance != nullptr)
+    {
+        logs::error("Only one TimeManager can exist.");
+        throw std::runtime_error("TimeManager already exists");
+    }
     s_instance = this;
 }
 

@@ -5,6 +5,16 @@
 
 SceneManager* SceneManager::s_instance = nullptr;
 
+SceneManager::SceneManager()
+{
+    if (s_instance != nullptr)
+    {
+        logs::error("Only one SceneManager can exist.");
+        throw std::runtime_error("SceneManager already exists");
+    }
+    s_instance = this;
+}
+
 void SceneManager::change_scene(const int scene_index)
 {
     if (s_instance->s_scenes.empty() || static_cast<size_t>(scene_index) >= s_instance->s_scenes.size())
@@ -22,11 +32,6 @@ void SceneManager::change_scene(const int scene_index)
             .height = window_size.y
         }
     });
-}
-
-SceneManager::SceneManager()
-{
-    s_instance = this;
 }
 
 void SceneManager::scene_frame() const

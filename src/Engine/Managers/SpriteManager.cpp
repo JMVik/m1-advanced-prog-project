@@ -6,6 +6,11 @@ SpriteManager* SpriteManager::s_instance = nullptr;
 
 SpriteManager::SpriteManager()
 {
+    if (s_instance != nullptr)
+    {
+        logs::error("Only one SpriteManager can exist.");
+        throw std::runtime_error("SpriteManager already exists");
+    }
     s_instance = this;
 }
 
@@ -33,14 +38,4 @@ Texture::SP SpriteManager::get_sprite(const std::string& name)
         return nullptr;
     }
     return s_instance->m_sprites[name];
-}
-
-Texture::SP SpriteManager::get_sprite(const std::string* name)
-{
-    if (name == nullptr || !s_instance->m_sprites.contains(*name))
-    {
-        logs::error("Sprite name is null or not found in sprites {}", name);
-        return nullptr;
-    }
-    return s_instance->m_sprites[*name];
 }

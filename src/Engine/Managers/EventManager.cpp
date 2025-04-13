@@ -1,13 +1,21 @@
 #include "Engine/Managers/EventManager.hpp"
 
+#include <stdexcept>
+
 #include "Engine/Managers/SceneManager.hpp"
 #include "Engine/Graphics/Sdl.hpp"
 #include "Engine/Event.hpp"
+#include "Engine/Utils/Logs.hpp"
 
 EventManager* EventManager::s_instance = nullptr;
 
 EventManager::EventManager()
 {
+    if (s_instance != nullptr)
+    {
+        logs::error("Only one EventManager can exist.");
+        throw std::runtime_error("EventManager already exists");
+    }
     s_instance = this;
 }
 

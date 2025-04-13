@@ -6,19 +6,18 @@
 class EventManager
 {
 public:
+    EventManager();
+
     static bool close_app_asked();
+
+    void poll_events();
 
     using UP = std::unique_ptr<EventManager>;
 
 private:
-    EventManager();
-
-    void poll_events();
-
     bool m_close_app_asked = false;
 
     static EventManager* s_instance;
-    friend class Konkr;
 };
 
 #endif // ENGINE_EVENT_MANAGER_HPP

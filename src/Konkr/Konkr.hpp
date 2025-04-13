@@ -21,7 +21,7 @@ public:
 
 private:
     bool m_is_init = false;
-    Texture::SP m_sprite_sheet = nullptr;
+    Texture::SP m_game_sprite_sheet = nullptr;
     WindowManager::UP m_window_manager = nullptr;
     SceneManager::UP m_scene_manager = nullptr;
     TimeManager::UP m_time_manager = nullptr;
