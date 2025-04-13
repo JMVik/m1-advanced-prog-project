@@ -31,10 +31,13 @@ public:
     using UP = std::unique_ptr<Scene>;
 
 protected:
-    void add_scene_object(const SceneObject::SP& scene_object);
+    template<typename T, typename... Args>
+    std::shared_ptr<T> create_scene_object(Args&&... args) requires std::derived_from<T, SceneObject>;
 
 private:
     std::vector<SceneObject::SP> m_scene_objects;
 };
+
+#include "Engine/Scenes/Scene.inl"
 
 #endif // ENGINE_SCENE_HPP

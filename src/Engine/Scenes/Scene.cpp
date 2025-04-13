@@ -53,8 +53,3 @@ void Scene::on_window_resize(const Event::WindowResize& event)
     for (const SceneObject::SP& scene_object : m_scene_objects)
         scene_object->on_window_resize(event);
 }
-
-void Scene::add_scene_object(const SceneObject::SP& scene_object)
-{
-    m_scene_objects.push_back(scene_object);
-}

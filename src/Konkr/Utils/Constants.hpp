@@ -6,6 +6,7 @@
 #include <cstdint>
 
 #include "Engine/Graphics/Color.hpp"
+#include "Engine/Math/Math.hpp"
 
 #define macro_str(s) #s
 #define macro_xstr(s) macro_str(s)
@@ -50,7 +51,7 @@ namespace sprite_names
 namespace constants
 {
     inline const std::string path_font = RES_PATH + "/fonts/PixelifySans-regular.ttf";
-    inline const std::string path_sprite_sheet = RES_PATH + "/imgs/SpriteSheet.png";
+    inline const std::string path_sprite_sheet = RES_PATH + "/imgs/GameSpriteSheet.png";
     inline const std::string path_hex_map1 = RES_PATH + "/maps/map01.map";
 
     inline constexpr Color background_color { 99, 197, 207, 255 };
@@ -72,7 +73,23 @@ namespace constants
         { SpriteType::Villager, 1.0f },
         { SpriteType::Soldier, 1.0f },
         { SpriteType::Knight, 1.0f }
-    }; 
+    };
+
+    inline const std::unordered_map<std::string, Recti> sprite_rects
+    {
+          { sprite_names::tile1,             Recti {4  , 2  , 120, 140} },
+          { sprite_names::tile1_decoration1, Recti {132, 2  , 120, 140} },
+          { sprite_names::tile1_decoration2, Recti {260, 2  , 120, 140} },
+          { sprite_names::tower1,            Recti {0  , 720, 48 , 84 } },
+          { sprite_names::city_hall1,        Recti {96 , 720, 75 , 75 } },
+          { sprite_names::tile2,             Recti {4  , 146, 120, 140} },
+          { sprite_names::tower2,            Recti {48 , 720, 48 , 84 } },
+          { sprite_names::city_hall2,        Recti {176, 720, 75 , 75 } },
+          { sprite_names::tile3,             Recti {4  , 290, 120, 140} },
+          { sprite_names::villager,          Recti {0  , 912, 72 , 80 } },
+          { sprite_names::soldier,           Recti {80 , 912, 72 , 80 } },
+          { sprite_names::knight,            Recti {169, 912, 80 , 80 } },
+    };
 } // namespace constants
 
 #endif // KONKR_CONSTANTS_HPP

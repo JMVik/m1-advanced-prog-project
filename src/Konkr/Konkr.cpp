@@ -5,25 +5,6 @@
 #include "Konkr/Utils/Constants.hpp"
 #include "Engine/Utils/Timer.hpp"
 
-namespace
-{
-    const std::unordered_map<std::string, Recti> sprite_rects
-    {
-          { sprite_names::tile1,             Recti {4  , 2  , 120, 140} },
-          { sprite_names::tile1_decoration1, Recti {132, 2  , 120, 140} },
-          { sprite_names::tile1_decoration2, Recti {260, 2  , 120, 140} },
-          { sprite_names::tower1,            Recti {0  , 720, 64 , 112} },
-          { sprite_names::city_hall1,        Recti {64 , 720, 96 , 96 } },
-          { sprite_names::tile2,             Recti {4  , 146, 120, 140} },
-          { sprite_names::tower2,            Recti {160, 720, 64 , 112} },
-          { sprite_names::city_hall2,        Recti {224, 720, 96 , 96 } },
-          { sprite_names::tile3,             Recti {4  , 290, 120, 140} },
-          { sprite_names::villager,          Recti {0  , 912, 80 , 80 } },
-          { sprite_names::soldier,           Recti {96 , 912, 80 , 80 } },
-          { sprite_names::knight,            Recti {192, 912, 80 , 80 } },
-    };
-}
-
 Konkr::Konkr()
 {
     m_is_init = sdl::init();
@@ -33,7 +14,7 @@ Konkr::Konkr()
     m_time_manager = std::unique_ptr<TimeManager>(new TimeManager);
     m_event_manager = std::unique_ptr<EventManager>(new EventManager);
     m_sprite_manager = std::unique_ptr<SpriteManager>(new SpriteManager);
-    m_sprite_manager->load_sprites(m_sprite_sheet, sprite_rects);
+    m_sprite_manager->load_sprites(m_sprite_sheet, constants::sprite_rects);
 }
 
 Konkr::~Konkr()

@@ -1,0 +1,7 @@
+template <typename T, typename ... Args>
+std::shared_ptr<T> Scene::create_scene_object(Args&&... args) requires std::derived_from<T, SceneObject>
+{
+    std::shared_ptr<T> scene_object = std::make_shared<T>(std::forward<Args>(args)...);
+    m_scene_objects.push_back(scene_object);
+    return scene_object;
+}
