@@ -28,8 +28,7 @@ void SceneManager::change_scene(const int scene_index)
     const Vector2i window_size = WindowManager::get_size();
     dispatch_event(Event {
         Event::WindowResize {
-            .width = window_size.x,
-            .height = window_size.y
+            .size = window_size
         }
     });
 }

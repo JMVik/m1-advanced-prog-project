@@ -2,6 +2,8 @@
 
 #include <cassert>
 
+#include "Engine/Managers/SpriteManager.hpp"
+
 HexTile::HexTile(const int q, const int r, const int s, const HexType type, const HexDecoration decoration, const int player)
     : m_position(q, r, s), m_type(type), m_decoration(decoration), m_player(player)
 {
@@ -20,6 +22,16 @@ bool HexTile::has_movable_decoration() const
     default: 
         return false;
     }
+}
+
+Texture::SP HexTile::get_sprite_tile() const
+{
+    return SpriteManager::get_sprite(sprite_names::from_sprite_type(m_sprite_tile));
+}
+
+Texture::SP HexTile::get_sprite_decoration() const
+{
+    return SpriteManager::get_sprite(sprite_names::from_sprite_type(m_sprite_decoration));
 }
 
 void HexTile::set_decoration(const HexDecoration decoration)

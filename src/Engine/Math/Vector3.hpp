@@ -5,10 +5,10 @@ template<typename T>
 class Vector3
 {
 public:
-    Vector3() = default;
-    Vector3(T x, T y, T z);
+    constexpr Vector3() = default;
+    constexpr Vector3(T x, T y, T z);
 
-    bool operator==(const Vector3& vector3) const = default;
+    constexpr bool operator==(const Vector3& vector3) const = default;
 
     T x{};
     T y{};

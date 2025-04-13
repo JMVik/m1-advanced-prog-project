@@ -15,7 +15,7 @@ public:
 
     void draw() override;
 
-    [[nodiscard]] const Vector2i& get_size() const override { return m_texture->get_size(); }
+    [[nodiscard]] const Vector2f& get_size() const override { return m_texture->get_size(); }
 
     using SP = std::shared_ptr<GuiText>;
 

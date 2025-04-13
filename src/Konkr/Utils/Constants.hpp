@@ -58,18 +58,15 @@ namespace constants
     inline constexpr float initial_hex_size = 50.0f;
     inline constexpr float max_hex_size = 150.0f;
     inline constexpr float min_hex_size = 10.0f;
+    inline constexpr float hex_size_step = 5.0f;
+    inline constexpr float hex_map_move_velocity = 300.0f;
 
-    inline const std::unordered_map<SpriteType, float> sprite_margin =
+    inline const std::unordered_map<SpriteType, float> sprite_decoration_factor =
     {
-        { SpriteType::Tile1, 1.5f },
-        { SpriteType::Tile1_Decoration1, 1.5f },
-        { SpriteType::Tile1_Decoration2, 1.5f },
         { SpriteType::Tower1, 1.5f },
         { SpriteType::CityHall1, 1.5f },
-        { SpriteType::Tile2, 1.5f },
         { SpriteType::Tower2, 1.5f },
         { SpriteType::CityHall2, 1.5f },
-        { SpriteType::Tile3, 1.5f },
         { SpriteType::Villager, 1.0f },
         { SpriteType::Soldier, 1.0f },
         { SpriteType::Knight, 1.0f }

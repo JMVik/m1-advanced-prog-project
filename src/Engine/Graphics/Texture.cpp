@@ -5,7 +5,10 @@
 Texture::Texture(SDL_Texture* texture)
     : m_texture(texture)
 {
-    SDL_QueryTexture(m_texture, nullptr, nullptr, &m_size.x, &m_size.y);
+    int w, h;
+    SDL_QueryTexture(m_texture, nullptr, nullptr, &w, &h);
+    m_size.x = static_cast<float>(w);
+    m_size.y = static_cast<float>(h);
 }
 
 Texture::~Texture()
@@ -13,15 +16,15 @@ Texture::~Texture()
     SDL_DestroyTexture(m_texture);
 }
 
-void Texture::draw(const Vector2i& position, const Vector2i& size) const
+void Texture::draw(const Vector2f& position, const Vector2f& size) const
 {
-    const SDL_Rect dst_rect { position.x, position.y, size.x, size.y };
+    const SDL_Rect dst_rect {static_cast<int>(position.x), static_cast<int>(position.y), static_cast<int>(size.x), static_cast<int>(size.y)};
     SDL_RenderCopy(sdl::g_renderer, m_texture, nullptr, &dst_rect);
 }
 
-void Texture::draw(const Vector2i& position) const
+void Texture::draw(const Vector2f& position) const
 {
-    const SDL_Rect dst_rect { position.x, position.y, m_size.x, m_size.y };
+    const SDL_Rect dst_rect {static_cast<int>(position.x), static_cast<int>(position.y), static_cast<int>(m_size.x), static_cast<int>(m_size.y)};
     SDL_RenderCopy(sdl::g_renderer, m_texture, nullptr, &dst_rect);
 }
 

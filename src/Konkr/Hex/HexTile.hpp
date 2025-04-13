@@ -2,6 +2,7 @@
 #define KONKR_HEX_HPP
 
 #include "Engine/Math/Math.hpp"
+#include "Engine/Graphics/Texture.hpp"
 #include "Konkr/Utils/Constants.hpp"
 
 #include <cstdint>
@@ -36,9 +37,11 @@ public:
     [[nodiscard]] HexType get_type() const { return m_type; }
     [[nodiscard]] HexDecoration get_decoration() const { return m_decoration; }
     [[nodiscard]] int get_player() const { return m_player; }
-    [[nodiscard]] SpriteType get_sprite_tile() const { return m_sprite_tile; }
-    [[nodiscard]] SpriteType get_sprite_decoration() const { return m_sprite_decoration; }
+    [[nodiscard]] SpriteType get_sprite_type_tile() const { return m_sprite_tile; }
+    [[nodiscard]] SpriteType get_sprite_type_decoration() const { return m_sprite_decoration; }
     [[nodiscard]] bool has_movable_decoration() const;
+    [[nodiscard]] Texture::SP get_sprite_tile() const;
+    [[nodiscard]] Texture::SP get_sprite_decoration() const;
     void set_decoration(HexDecoration decoration);
 
     bool operator==(const HexTile& other) const;

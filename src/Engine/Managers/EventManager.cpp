@@ -34,8 +34,7 @@ void EventManager::poll_events()
                 Event::MouseButton {
                     .button = sdl::from_sdl_to_mouse_button(event.button.button),
                     .state = Event::State::Pressed,
-                    .x = event.button.x,
-                    .y = event.button.y
+                    .position = Vector2i { event.button.x, event.button.y }
                 }
             });
             break;
@@ -44,8 +43,7 @@ void EventManager::poll_events()
                 Event::MouseButton {
                     .button = sdl::from_sdl_to_mouse_button(event.button.button),
                     .state = Event::State::Released,
-                    .x = event.button.x,
-                    .y = event.button.y
+                    .position = Vector2i { event.button.x , event.button.y }
                 }
             });
             break;
@@ -60,8 +58,7 @@ void EventManager::poll_events()
         case SDL_MOUSEMOTION:
             SceneManager::dispatch_event(Event {
                 Event::MouseMove {
-                    .x = event.motion.x,
-                    .y = event.motion.y
+                    .position = Vector2i { event.motion.x, event.motion.y }
                 }
             });
             break;
@@ -87,8 +84,7 @@ void EventManager::poll_events()
             case SDL_WINDOWEVENT_RESIZED:
                 SceneManager::dispatch_event(Event {
                     Event::WindowResize {
-                        .width = event.window.data1,
-                        .height = event.window.data2
+                        .size = Vector2i { event.window.data1, event.window.data2 }
                     }
                 });
             break;

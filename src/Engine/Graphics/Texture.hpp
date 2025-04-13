@@ -16,10 +16,10 @@ public:
     Texture(Texture&&) = delete;
     Texture& operator=(Texture&&) = delete;
 
-    [[nodiscard]] const Vector2i& get_size() const { return m_size; }
+    [[nodiscard]] const Vector2f& get_size() const { return m_size; }
     [[nodiscard]] SDL_Texture* get_texture() const { return m_texture; }
-    void draw(const Vector2i& position, const Vector2i& size) const;
-    void draw(const Vector2i& position) const;
+    void draw(const Vector2f& position, const Vector2f& size) const;
+    void draw(const Vector2f& position) const;
 
     using SP = std::shared_ptr<Texture>;
 
@@ -27,7 +27,7 @@ public:
 
 private:
     SDL_Texture* m_texture;
-    Vector2i m_size;
+    Vector2f m_size;
 };
 
 #endif // ENGINE_TEXTURE_HPP

@@ -12,6 +12,7 @@ void GameScene::init()
 {
     m_map = create_scene_object<Map>(map_reader::read_map(constants::path_hex_map1));
     m_game_manager = create_scene_object<GameManager>(m_map);
+    m_game_ui = create_scene_object<GameInteractionManager>(m_map, m_game_manager);
 }
 
 void GameScene::update()
@@ -27,13 +28,13 @@ void GameScene::draw()
 void GameScene::on_mouse_button_down(const Event::MouseButton& event)
 {
     Scene::on_mouse_button_down(event);
-    logs::message("Mouse pressed: {} {}", event.x, event.y);
+    logs::message("Mouse pressed: {} {}", event.position.x, event.position.y);
 }
 
 void GameScene::on_mouse_button_up(const Event::MouseButton& event)
 {
     Scene::on_mouse_button_up(event);
-    logs::message("Mouse released: {} {}", event.x, event.y);
+    logs::message("Mouse released: {} {}", event.position.x, event.position.y);
 }
 
 void GameScene::on_key_pressed(const Event::KeyboardButton& event)

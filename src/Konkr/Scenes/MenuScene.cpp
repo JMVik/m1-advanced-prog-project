@@ -22,13 +22,13 @@ void MenuScene::draw()
 void MenuScene::on_mouse_button_down(const Event::MouseButton& event)
 {
     Scene::on_mouse_button_down(event);
-    logs::message("Mouse pressed: {} {}", event.x, event.y);
+    logs::message("Mouse pressed: {} {}", event.position.x, event.position.y);
 }
 
 void MenuScene::on_mouse_button_up(const Event::MouseButton& event)
 {
     Scene::on_mouse_button_up(event);
-    logs::message("Mouse released: {} {}", event.x, event.y);
+    logs::message("Mouse released: {} {}", event.position.x, event.position.y);
 }
 
 void MenuScene::on_key_pressed(const Event::KeyboardButton& event)

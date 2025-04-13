@@ -10,7 +10,7 @@ GameManager::GameManager(Map::SP map)
 
 bool GameManager::has_selected_hex() const 
 {
-    return m_map->get_selected_hex().has_value();
+    return false;
 }
 
 void GameManager::update()

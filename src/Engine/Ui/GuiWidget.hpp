@@ -15,18 +15,18 @@ public:
     GuiWidget(const GuiWidget&&) = delete;
     GuiWidget& operator=(const GuiWidget&&) = delete;
 
-    virtual void set_position(const Vector2i& position) { m_position = position; }
-    virtual void set_size(const Vector2i& size) { m_size = size; }
-    [[nodiscard]] virtual const Vector2i& get_position() const { return m_position; }
-    [[nodiscard]] virtual const Vector2i& get_size() const { return m_size; }
+    virtual void set_position(const Vector2f& position) { m_position = position; }
+    virtual void set_size(const Vector2f& size) { m_size = size; }
+    [[nodiscard]] virtual const Vector2f& get_position() const { return m_position; }
+    [[nodiscard]] virtual const Vector2f& get_size() const { return m_size; }
 
     virtual void draw() = 0;
 
     using SP = std::shared_ptr<GuiWidget>;
 
 protected:
-    Vector2i m_position;
-    Vector2i m_size;
+    Vector2f m_position;
+    Vector2f m_size;
 };
 
 #endif // ENGINE_GUI_WIDGET_HPP

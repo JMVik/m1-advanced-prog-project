@@ -1,6 +1,7 @@
 #ifndef ENGINE_EVENT_HPP
 #define ENGINE_EVENT_HPP
 
+#include "Engine/Math/Math.hpp"
 #include "Engine/Inputs/Mouse.hpp"
 #include "Engine/Inputs/Keyboard.hpp"
 
@@ -22,8 +23,7 @@ public:
     {
         Mouse::Button button;
         State state;
-        int x;
-        int y;
+        Vector2i position;
     };
 
     struct MouseWheel
@@ -34,8 +34,7 @@ public:
 
     struct MouseMove
     {
-        int x;
-        int y;
+        Vector2i position;
     };
 
     struct KeyboardButton
@@ -46,8 +45,7 @@ public:
 
     struct WindowResize
     {
-        int width;
-        int height;
+        Vector2i size;
     };
 
     template<typename T> [[nodiscard]] constexpr bool is() const { return std::holds_alternative<T>(m_data); }
