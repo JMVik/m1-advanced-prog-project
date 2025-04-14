@@ -2,10 +2,10 @@
 #define KONKR_GAME_UI_HPP
 
 #include "Engine/Scenes/SceneObject.hpp"
+#include "Engine/Graphics/Sprite.hpp"
 
 #include "Konkr/Hex/Map.hpp"
 #include "Konkr/Managers/GameManager.hpp"
-#include "Konkr/Utils/DecorationMoving.hpp"
 
 class GameInteractionManager final : public SceneObject
 {
@@ -25,9 +25,10 @@ private:
 
     Map::SP m_map;
     GameManager::SP m_game_manager;
-    DecorationMoving::SP m_decoration_moving = nullptr;
+    Sprite::SP m_decoration_moving_sprite = nullptr;
+    std::optional<HexTile::REF> m_from_hex = std::nullopt;
+    std::optional<HexTile::REF> m_to_hex = std::nullopt;
     bool dragging = false;
 };
-
 
 #endif // KONKR_GAME_UI_HPP

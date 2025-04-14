@@ -1,9 +1,11 @@
 #include "Konkr/Hex/HexContainer.hpp"
 
-#include <algorithm>
-
 void HexContainer::add_hex(const HexTile& hex)
 {
-    m_hexes.push_back(hex);
-    std::ranges::sort(m_hexes, HexTile::Comparator());
+    m_hex_map.emplace(hex.get_position(), hex);
+}
+
+bool HexContainer::contains(const int q, const int r, const int s) const
+{
+    return m_hex_map.contains(Vector3i{ q, r,s });
 }

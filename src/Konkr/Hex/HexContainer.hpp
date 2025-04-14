@@ -3,28 +3,32 @@
 
 #include "Konkr/Hex/HexTile.hpp"
 
-#include <vector>
+#include <map>
 
 class HexContainer
 {
+private:
+    struct Comparator2
+    {
+        bool operator()(const Vector3i& a, const Vector3i& b) const
+        {
+            if (a.y != b.y)
+                return a.y < b.y;
+            return a.x < b.x;
+        }
+    };
+
+    std::map<Vector3i, HexTile, Comparator2> m_hex_map;
+
 public:
     HexContainer() = default;
 
     void add_hex(const HexTile& hex);
+    [[nodiscard]] bool contains(int q, int r, int s) const;
 
-    std::vector<HexTile>::iterator begin() { return m_hexes.begin(); }
-    std::vector<HexTile>::iterator end() { return m_hexes.end(); }
-    [[nodiscard]] std::vector<HexTile>::const_iterator begin() const { return m_hexes.begin(); }
-    [[nodiscard]] std::vector<HexTile>::const_iterator end() const { return m_hexes.end(); }
-    [[nodiscard]] std::vector<HexTile>::const_iterator cbegin() const { return m_hexes.cbegin(); }
-    [[nodiscard]] std::vector<HexTile>::const_iterator cend() const { return m_hexes.cend(); }
-    HexTile& operator[](const size_t index) { return m_hexes[index]; }
-    const HexTile& operator[](const size_t index) const { return m_hexes[index]; }
-    [[nodiscard]] size_t size() const { return m_hexes.size(); }
-    [[nodiscard]] bool empty() const { return m_hexes.empty(); }
-
-private:
-    std::vector<HexTile> m_hexes;
+    auto at(const int q, const int r, const int s) -> decltype(m_hex_map.at(Vector3i{ q, r, s })) { return m_hex_map.at(Vector3i{ q, r, s }); }
+    auto begin() -> decltype(m_hex_map.begin()) { return m_hex_map.begin(); }
+    auto end() -> decltype(m_hex_map.end()) { return m_hex_map.end(); }
 };
 
 #endif // KONKR_HEX_CONTAINER_HPP

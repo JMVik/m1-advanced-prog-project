@@ -28,12 +28,13 @@ enum class HexDecoration : std::uint8_t
 class HexTile
 {
 public:
+    HexTile() = default;
     HexTile(int q, int r, int s, HexType type, HexDecoration decoration, int player);
 
+    [[nodiscard]] const Vector3i& get_position() const { return m_position; }
     [[nodiscard]] int q() const { return m_position.x; }
     [[nodiscard]] int r() const { return m_position.y; }
     [[nodiscard]] int s() const { return m_position.z; }
-    [[nodiscard]] bool is(const int q, const int r, const int s) const { return m_position == Vector3i{ q, r, s }; }
     [[nodiscard]] HexType get_type() const { return m_type; }
     [[nodiscard]] HexDecoration get_decoration() const { return m_decoration; }
     [[nodiscard]] int get_player() const { return m_player; }
@@ -42,17 +43,20 @@ public:
     [[nodiscard]] bool has_movable_decoration() const;
     [[nodiscard]] Texture::SP get_sprite_tile() const;
     [[nodiscard]] Texture::SP get_sprite_decoration() const;
+    [[nodiscard]] bool has_foreground() const;
+    [[nodiscard]] bool is(const int q, const int r, const int s) const { return m_position == Vector3i{ q, r, s }; }
     void set_decoration(HexDecoration decoration);
 
     bool operator==(const HexTile& other) const;
 
-    struct Comparator
+    bool disable_decoration = false;
+    bool highlighted = false;
+
+    struct Hash
     {
-        bool operator()(const HexTile& a, const HexTile& b) const
+        size_t operator()(const HexTile& hex) const
         {
-            if (a.r() != b.r())
-                return a.r() < b.r();
-            return a.q() < b.q();
+            return std::hash<int>()(hex.q()) ^ std::hash<int>()(hex.r()) ^ std::hash<int>()(hex.s());
         }
     };
 

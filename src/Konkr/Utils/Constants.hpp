@@ -26,6 +26,7 @@ enum class SpriteType : std::uint8_t
     Villager,
     Soldier,
     Knight,
+    Highlighted,
     None
 };
 
@@ -43,6 +44,7 @@ namespace sprite_names
     inline const std::string villager = "Villager";
     inline const std::string soldier = "Soldier";
     inline const std::string knight = "Knight";
+    inline const std::string hightlighted = "Highlighted";
 
     const std::string& from_sprite_type(SpriteType type);
 
@@ -86,6 +88,7 @@ namespace constants
           { sprite_names::villager,          Recti {0  , 912, 72 , 80 } },
           { sprite_names::soldier,           Recti {80 , 912, 72 , 80 } },
           { sprite_names::knight,            Recti {169, 912, 80 , 80 } },
+          { sprite_names::hightlighted,      Recti {644, 354, 120, 140} },
     };
 } // namespace constants
 

@@ -4,7 +4,6 @@
 #include <optional>
 
 #include "Engine/Scenes/SceneObject.hpp"
-#include "Engine/Managers/SpriteManager.hpp"
 #include "Konkr/Hex/HexContainer.hpp"
 #include "Konkr/Utils/Constants.hpp"
 
@@ -21,16 +20,14 @@ public:
     void on_window_resize(const Event::WindowResize& event) override;
 
     [[nodiscard]] std::optional<HexTile::REF> get_hex_by_screen_coords(const Vector2i& mouse_pos);
-    [[nodiscard]] float get_hex_size() const { return m_hex_size; }
     [[nodiscard]] Vector2f get_decoration_size(const HexTile& hex) const;
+    [[nodiscard]] HexContainer& get_map() { return m_map; }
 
     using SP = std::shared_ptr<Map>;
 
 private:
-    void draw_hex(const HexTile& hex) const;
     [[nodiscard]] Vector2f get_hex_center_pixel(const HexTile& hex) const;
-    void draw_hex_background(const HexTile& hex, const Vector2f& center_pixel) const;
-    void draw_hex_foreground(const HexTile& hex, const Vector2f& center_pixel) const;
+    void draw_hex(const HexTile& hex) const;
 
     HexContainer m_map;
     Vector2f m_map_offset{};

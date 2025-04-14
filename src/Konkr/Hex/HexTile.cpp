@@ -34,6 +34,11 @@ Texture::SP HexTile::get_sprite_decoration() const
     return SpriteManager::get_sprite(sprite_names::from_sprite_type(m_sprite_decoration));
 }
 
+bool HexTile::has_foreground() const
+{
+    return m_decoration != HexDecoration::None && m_sprite_decoration != SpriteType::None && !disable_decoration;
+}
+
 void HexTile::set_decoration(const HexDecoration decoration)
 {
     m_decoration = decoration;
