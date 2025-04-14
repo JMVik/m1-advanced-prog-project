@@ -46,11 +46,14 @@ public:
     [[nodiscard]] bool has_foreground() const;
     [[nodiscard]] bool is(const int q, const int r, const int s) const { return m_position == Vector3i{ q, r, s }; }
     void set_decoration(HexDecoration decoration);
+    void set_player(int player);
 
     bool operator==(const HexTile& other) const;
 
     bool disable_decoration = false;
     bool highlighted = false;
+
+    static int distance(const HexTile& from, const HexTile& to);
 
     struct Hash
     {

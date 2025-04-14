@@ -39,9 +39,20 @@ bool HexTile::has_foreground() const
     return m_decoration != HexDecoration::None && m_sprite_decoration != SpriteType::None && !disable_decoration;
 }
 
+int HexTile::distance(const HexTile& from, const HexTile& to)
+{
+    return std::abs(from.q() - to.q()) + std::abs(from.r() - to.r()) + std::abs(from.s() - to.s());
+}
+
 void HexTile::set_decoration(const HexDecoration decoration)
 {
     m_decoration = decoration;
+    update_sprites();
+}
+
+void HexTile::set_player(const int player)
+{
+    m_player = player;
     update_sprites();
 }
 

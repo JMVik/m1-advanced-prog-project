@@ -28,6 +28,7 @@ private:
     Sprite::SP m_decoration_moving_sprite = nullptr;
     std::optional<HexTile::REF> m_from_hex = std::nullopt;
     std::optional<HexTile::REF> m_to_hex = std::nullopt;
+    std::vector<HexTile::REF> m_possible_hex_moves;
     bool dragging = false;
 };
 

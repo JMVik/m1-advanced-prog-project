@@ -34,7 +34,7 @@ void MenuScene::on_mouse_button_up(const Event::MouseButton& event)
 void MenuScene::on_key_pressed(const Event::KeyboardButton& event)
 {
     Scene::on_key_pressed(event);
-    logs::message("Key pressed: {}", utils::keyboard_key_to_string(event.key));
+    logs::message("Key pressed: {}", engine_utils::keyboard_key_to_string(event.key));
     if (event.key == Keyboard::Key::G)
     {
         SceneManager::change_scene(1);

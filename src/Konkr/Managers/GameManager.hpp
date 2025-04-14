@@ -9,14 +9,27 @@ class GameManager final : public SceneObject
 public:
     explicit GameManager(Map::SP map);
 
-    void update() override;
+    [[nodiscard]] std::vector<HexTile::REF> get_possible_hex_moves(const HexTile& from) const;
+    void move_decoration(HexTile& from, HexTile& to) const;
 
     using SP = std::shared_ptr<GameManager>;
 
 private:
-    [[nodiscard]] bool has_selected_hex() const;
+    [[nodiscard]] bool path_exist_between(const HexTile& from, const HexTile& to) const;
+
+    struct QueueItem
+    {
+        HexTile tile;
+        int priority;
+
+        bool operator<(const QueueItem& other) const
+        {
+            return priority > other.priority;
+        }
+    };
 
     Map::SP m_map;
+    int m_player_playing{ 1 };
 };
 
 #endif // KONKR_GAME_MANAGER_HPP

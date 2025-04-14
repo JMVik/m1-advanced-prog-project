@@ -66,7 +66,6 @@ void Map::on_window_resize(const Event::WindowResize& event)
     m_background_rect.h = event.size.y;
 }
 
-
 std::optional<HexTile::REF> Map::get_hex_by_screen_coords(const Vector2i& mouse_pos)
 {
     const Vector2f point = (mouse_pos.to<float>() - m_map_offset - m_map_origin) / m_hex_size;
@@ -112,11 +111,11 @@ void Map::draw_hex(const HexTile& hex) const
 {
     const Vector2f center_pixel = get_hex_center_pixel(hex);
     const Vector2f pixel_top_left {
-        center_pixel.x - std::numbers::sqrt3_v<float> *m_hex_size / 2.0f,
+        center_pixel.x - std::numbers::sqrt3_v<float> * m_hex_size / 2.0f,
         center_pixel.y - m_hex_size
     };
     const Vector2f size {
-        std::ceil(std::numbers::sqrt3_v<float> *m_hex_size) + 1.0f,
+        std::ceil(std::numbers::sqrt3_v<float> * m_hex_size) + 1.0f,
         std::ceil(2.0f * m_hex_size) + 1.0f
     };
     const Texture::SP& sprite_tile = hex.get_sprite_tile();

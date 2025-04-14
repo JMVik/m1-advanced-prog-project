@@ -1,6 +1,6 @@
 #include "Engine/Utils/Utils.hpp"
 
-std::string utils::keyboard_key_to_string(const Keyboard::Key key)
+std::string engine_utils::keyboard_key_to_string(const Keyboard::Key key)
 {
     switch (key)
     {
@@ -71,7 +71,7 @@ std::string utils::keyboard_key_to_string(const Keyboard::Key key)
     }
 }
 
-std::string utils::mouse_button_to_string(const Mouse::Button button)
+std::string engine_utils::mouse_button_to_string(const Mouse::Button button)
 {
     switch (button)
     {

@@ -47,7 +47,6 @@ namespace sprite_names
     inline const std::string hightlighted = "Highlighted";
 
     const std::string& from_sprite_type(SpriteType type);
-
 } // namespace sprite_names
 
 namespace constants
