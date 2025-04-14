@@ -49,9 +49,7 @@ void GameInteractionManager::on_left_mouse_button_down(const Event::MouseButton&
 
         for (HexTile::REF& hex_ref : hex_utils::get_possible_hex_moves(m_map->get_map(), from_hex, 1))
         {
-            HexTile& hex = hex_ref.get();
-            if (hex.get_player() == 1)
-                hex.highlighted = true;
+            hex_ref.get().highlighted = true;
         }
     }
 }

@@ -1,27 +1,43 @@
 #include "Konkr/Hex/HexUtils.hpp"
 
 #include <queue>
-#include <array>
 #include <ranges>
 #include "Engine/Utils/Logs.hpp"
 
 std::vector<HexTile::REF> hex_utils::get_possible_hex_moves(HexContainer& hexes, const HexTile& from, const int player)
 {
-    std::vector<HexTile::REF> result;
-    for (HexTile& hex : hexes | std::views::values)
+    std::vector<HexTile::REF> possibles_hex_moves = hexes.get_player_hexes(player);
+
+    // Remove the hexes that are not reachable from the "from" hex
+    std::erase_if(possibles_hex_moves, [&from, &hexes](const HexTile::REF& hex_ref)
     {
-        if (hex.get_player() != player)
-            continue;
+        return !path_exist_between(hexes, from, hex_ref.get(), from.get_player());
+    });
 
-        if (hex.get_type() == HexType::Decoration || hex.get_decoration() == HexDecoration::Castle || hex.get_decoration() == HexDecoration::Tower)
-            continue;
+    // For every possible hex move, get the neighbors that are not already in possibles_hex_moves and check if they are valid for a move
+    for (HexTile::REF& hex_ref : possibles_hex_moves)
+    {
+        std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(hex_ref.get(), [&possibles_hex_moves, &hexes](HexTile& hex)
+        {
+            if (std::ranges::find_if(possibles_hex_moves, [&hex](const HexTile::REF& phex_ref){ return phex_ref.get() == hex; }) != possibles_hex_moves.end())
+                return false;
 
-        if (!path_exist_between(hexes, from, hex, player))
-            continue;
+            if (hex.get_type() != HexType::Territory)
+                return false;
 
-        result.push_back(std::ref(hex));
+            return true;
+        });
+
+        possibles_hex_moves.insert(possibles_hex_moves.end(), neighbors.begin(), neighbors.end());
     }
-    return result;
+
+    // Remove the hexes that the player own and have a decoration
+    std::erase_if(possibles_hex_moves, [&from](const HexTile::REF& hex_ref)
+    {
+        return hex_ref.get().get_player() == from.get_player() && hex_ref.get().get_decoration() != HexDecoration::None;
+    });
+
+    return possibles_hex_moves;
 }
 
 bool hex_utils::path_exist_between(HexContainer& hexes, const HexTile& from, const HexTile& to, int player)
@@ -54,8 +70,13 @@ bool hex_utils::path_exist_between(HexContainer& hexes, const HexTile& from, con
         if (current == to)
             return true;
 
-        for (const HexTile& next : get_neighbors(hexes, current, player))
+        std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(current, [player](const HexTile& hex)
         {
+            return hex.get_player() == player;
+        });
+        for (const HexTile::REF& next_ref : neighbors)
+        {
+            HexTile& next = next_ref.get();
             const int new_cost = cost_so_far[current] + 1;
             if (!cost_so_far.contains(next) || new_cost < cost_so_far[next])
             {
@@ -72,35 +93,4 @@ bool hex_utils::path_exist_between(HexContainer& hexes, const HexTile& from, con
 int hex_utils::distance(const HexTile& from, const HexTile& to)
 {
     return std::abs(from.q() - to.q()) + std::abs(from.r() - to.r()) + std::abs(from.s() - to.s());
-}
-
-std::vector<HexTile> hex_utils::get_neighbors(HexContainer& hexes, const HexTile& hex, const int player)
-{
-    static constexpr std::array directions = {
-        std::tuple { 1, 0, -1 }, std::tuple { 1, -1, 0 }, std::tuple { 0, -1, 1 },
-        std::tuple { -1, 0, 1 }, std::tuple { -1, 1, 0 }, std::tuple { 0, 1, -1 }
-    };
-    std::vector<HexTile> neighbors;
-    for (const auto& [dq, dr, ds] : directions)
-    {
-        const int q = hex.q() + dq;
-        const int r = hex.r() + dr;
-        const int s = hex.s() + ds;
-        if (hexes.contains(q, r, s) && neighbor_good(hexes.at(q, r, s), player))
-        {
-            neighbors.push_back(std::ref(hexes.at(q, r, s)));
-        }
-    }
-    return neighbors;
-}
-
-bool hex_utils::neighbor_good(const HexTile& hex, const int player)
-{
-    if (hex.get_type() == HexType::Decoration)
-        return false;
-    if (hex.get_decoration() == HexDecoration::Castle || hex.get_decoration() == HexDecoration::Tower)
-        return false;
-    if (hex.get_player() != player)
-        return false;
-    return true;
 }

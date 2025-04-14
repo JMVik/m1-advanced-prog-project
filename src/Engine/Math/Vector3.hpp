@@ -8,11 +8,12 @@ public:
     constexpr Vector3() = default;
     constexpr Vector3(T x, T y, T z);
 
-    constexpr bool operator==(const Vector3& vector3) const = default;
-
     T x{};
     T y{};
     T z{};
+
+    constexpr Vector3 operator+(const Vector3& other) const;
+    constexpr bool operator==(const Vector3& other) const = default;
 };
 
 using Vector3i = Vector3<int>;

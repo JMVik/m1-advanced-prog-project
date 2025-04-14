@@ -1,11 +1,24 @@
 #include "Konkr/Hex/HexContainer.hpp"
 
+#include <ranges>
+
 void HexContainer::add_hex(const HexTile& hex)
 {
     m_hex_map.emplace(hex.get_position(), hex);
 }
 
-bool HexContainer::contains(const int q, const int r, const int s) const
+std::vector<HexTile::REF> HexContainer::get_player_hexes(const int player)
 {
-    return m_hex_map.contains(Vector3i{ q, r,s });
+    std::vector<HexTile::REF> result;
+    for (HexTile& hex : m_hex_map | std::views::values)
+    {
+        if (hex.get_player() == player)
+            result.push_back(std::ref(hex));
+    }
+    return result;
+}
+
+std::vector<HexTile::REF> HexContainer::get_neighbors(const HexTile& from)
+{
+    return get_neighbors_if(from, [](const HexTile&) { return true; });
 }
