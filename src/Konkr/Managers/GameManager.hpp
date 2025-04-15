@@ -16,6 +16,7 @@ public:
 
 private:
     [[nodiscard]] bool path_exist_between(const HexTile& from, const HexTile& to) const;
+    void compute_fences() const;
 
     struct QueueItem
     {

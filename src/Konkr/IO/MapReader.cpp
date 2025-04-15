@@ -60,7 +60,7 @@ HexContainer map_reader::read_map(const std::string& file_path)
         if (tokens.size() != 6)
         {
             logs::error("Invalid map line: {}", line);
-            return {};
+            return container;
         }
         const int q = std::stoi(tokens[0]);
         const int r = std::stoi(tokens[1]);

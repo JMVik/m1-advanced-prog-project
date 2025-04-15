@@ -30,8 +30,32 @@ const std::string& sprite_names::from_sprite_type(const SpriteType type)
         return soldier;
     case SpriteType::Knight: 
         return knight;
+    case SpriteType::Highlighted:
+        return hightlighted;
     default: 
         logs::error("SpriteType not found: {}", static_cast<int>(type));
         return tile1;
+    }
+}
+
+const std::string& sprite_names::from_hex_direction(HexDirection direction)
+{
+    switch (direction)
+    {
+    case HexDirection::NorthWest:
+        return fence_NW;
+    case HexDirection::NorthEast:
+        return fence_NE;
+    case HexDirection::SouthEast:
+        return fence_SE;
+    case HexDirection::SouthWest:
+        return fence_SW;
+    case HexDirection::West:
+        return fence_W;
+    case HexDirection::East:
+        return fence_E;
+    default:
+        logs::error("HexDirection not found: {}", static_cast<int>(direction));
+        return fence_NW;
     }
 }   

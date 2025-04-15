@@ -6,6 +6,8 @@
 #include <map>
 #include <array>
 #include <vector>
+#include <optional>
+#include <ranges>
 
 class HexContainer
 {
@@ -26,9 +28,11 @@ public:
     HexContainer() = default;
 
     void add_hex(const HexTile& hex);
+    std::optional<HexTile::REF> get_neighbor(const HexTile& from, HexDirection direction);
     std::vector<HexTile::REF> get_player_hexes(int player);
-    template<typename Pred> std::vector<HexTile::REF> get_neighbors_if(const HexTile& from, Pred pred);
     std::vector<HexTile::REF> get_neighbors(const HexTile& from);
+    template<typename Pred> std::vector<HexTile::REF> get_neighbors_if(const HexTile& from, Pred pred);
+    template<typename Pred> std::vector<HexTile::REF> get_hexes_if(Pred pred);
 
     [[nodiscard]] auto contains(const Vector3i& pos) const -> decltype(m_hex_map.contains(pos)) { return m_hex_map.contains(pos); }
     auto at(const Vector3i& pos) -> decltype(m_hex_map.at(pos)) { return m_hex_map.at(pos); }

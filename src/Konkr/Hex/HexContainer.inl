@@ -14,3 +14,15 @@ std::vector<HexTile::REF> HexContainer::get_neighbors_if(const HexTile& from, Pr
     }
     return neighbors;
 }
+
+template<typename Pred>
+std::vector<HexTile::REF> HexContainer::get_hexes_if(Pred pred)
+{
+    std::vector<HexTile::REF> hexes;
+    for (HexTile& hex : m_hex_map | std::views::values)
+    {
+        if (pred(hex))
+            hexes.push_back(std::ref(hex));
+    }
+    return hexes;
+}

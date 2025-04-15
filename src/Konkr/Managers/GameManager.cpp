@@ -4,12 +4,14 @@
 #include "Engine/Utils/Logs.hpp"
 
 #include <queue>
+#include <ranges>
 
 #include "Engine/Utils/Utils.hpp"
 
 GameManager::GameManager(Map::SP map)
     : m_map(std::move(map))
 {
+    compute_fences();
 }
 
 std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const HexTile& from) const
@@ -23,15 +25,14 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const HexTile& fro
         return !path_exist_between(from, hex_ref.get());
     });
 
-    logs::message("Possible hex moves: {}", possibles_hex_moves.size());
     std::vector<HexTile::REF> hex_to_add{};
     // For every possible hex move, get the neighbors that are not already in possibles_hex_moves and check if they are valid for a move
-    for (HexTile::REF& hex_ref : possibles_hex_moves)
+    for (HexTile::REF& possible_hex_move_ref : possibles_hex_moves)
     {
-        std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(hex_ref.get(), [&possibles_hex_moves, this](HexTile& neighbor)
+        std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(possible_hex_move_ref.get(), [&possibles_hex_moves, this](HexTile& neighbor)
         {
             // The neighbor is valid for a move if it is not already in possibles_hex_moves, is a territory and is not owned by the player
-            if (engine_utils::contains(possibles_hex_moves, [&neighbor](const HexTile::REF& phex_ref) { return phex_ref.get() == neighbor; }))
+            if (engine_utils::contains(possibles_hex_moves, [&neighbor](const HexTile::REF& hex_ref) { return hex_ref.get() == neighbor; }))
                 return false;
 
             if (neighbor.get_type() != HexType::Territory)
@@ -62,6 +63,7 @@ void GameManager::move_decoration(HexTile& from, HexTile& to) const
     to.set_decoration(from.get_decoration());
     to.set_player(m_player_playing);
     from.set_decoration(HexDecoration::None);
+    compute_fences();
 }
 
 bool GameManager::path_exist_between(const HexTile& from, const HexTile& to) const
@@ -102,4 +104,40 @@ bool GameManager::path_exist_between(const HexTile& from, const HexTile& to) con
     }
 
     return false;
+}
+
+void GameManager::compute_fences() const
+{
+    HexContainer& hexes = m_map->get_map();
+    const std::vector<HexTile::REF> hexes_with_building = hexes.get_hexes_if([](const HexTile& hex) { return hex.has_building(); });
+    for (const HexTile::REF& hex_with_building_ref : hexes_with_building)
+    {
+        // Get the neighbors of the building and owned by the player
+        std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(hex_with_building_ref.get(), [&hex_with_building_ref](const HexTile& neighbor)
+        {
+            if (neighbor.get_player() != hex_with_building_ref.get().get_player())
+                return false;
+
+            if (neighbor.has_building())
+                return false;
+
+            return true;
+        });
+        for (const HexTile::REF& neighbor_ref : neighbors)
+            neighbor_ref.get().safe = true;
+    }
+
+    const std::vector<HexTile::REF> hexes_safe = hexes.get_hexes_if([](const HexTile& hex) { return hex.safe; });
+    for (const HexTile::REF& hex_ref : hexes_safe)
+    {
+        HexTile& hex = hex_ref.get();
+        for (const HexDirection direction : { HexDirection::East, HexDirection::NorthEast, HexDirection::NorthWest, HexDirection::West, HexDirection::SouthWest, HexDirection::SouthEast })
+        {
+            std::optional<HexTile::REF> neighbor_ref = hexes.get_neighbor(hex, direction);
+            if (!neighbor_ref.has_value() || !neighbor_ref.value().get().safe)
+                hex.set_fence(static_cast<size_t>(direction), true);
+            else
+                hex.set_fence(static_cast<size_t>(direction), false);
+        }
+    }
 }

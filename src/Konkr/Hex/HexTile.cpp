@@ -9,6 +9,8 @@ HexTile::HexTile(const int q, const int r, const int s, const HexType type, cons
 {
     assert(q + r + s == 0 && "Coordinates q+r+s must be equal to 0.");
     update_sprites();
+    if (has_building())
+        safe = true;
 }
 
 bool HexTile::has_movable_decoration() const
@@ -34,9 +36,23 @@ Texture::SP HexTile::get_sprite_decoration() const
     return SpriteManager::get_sprite(sprite_names::from_sprite_type(m_sprite_decoration));
 }
 
+std::vector<Texture::SP> HexTile::get_fence_sprites() const
+{
+    std::vector<Texture::SP> fence_sprites;
+    for (size_t i = 0; i < m_fences.size(); ++i)
+        if (m_fences[i])
+            fence_sprites.push_back(SpriteManager::get_sprite(sprite_names::from_hex_direction(static_cast<HexDirection>(i))));
+    return fence_sprites;
+}
+
 bool HexTile::has_foreground() const
 {
     return m_decoration != HexDecoration::None && m_sprite_decoration != SpriteType::None && !disable_decoration;
+}
+
+bool HexTile::has_building() const
+{
+    return m_decoration == HexDecoration::Castle || m_decoration == HexDecoration::Tower;
 }
 
 int HexTile::distance(const HexTile& from, const HexTile& to)
@@ -54,6 +70,11 @@ void HexTile::set_player(const int player)
 {
     m_player = player;
     update_sprites();
+}
+
+void HexTile::set_fence(const size_t size, const bool value)
+{
+    m_fences.set(size, value);
 }
 
 bool HexTile::operator==(const HexTile& other) const
@@ -94,6 +115,9 @@ void HexTile::update_sprites()
         break;
     case HexDecoration::Villager:
         m_sprite_decoration = SpriteType::Villager;
+        break;
+    default:
+        m_sprite_decoration = SpriteType::None;
         break;
     }
 }

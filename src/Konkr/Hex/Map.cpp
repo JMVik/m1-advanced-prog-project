@@ -133,6 +133,9 @@ void Map::draw_hex(const HexTile& hex) const
         const Texture::SP& sprite_highlighted = SpriteManager::get_sprite(sprite_names::hightlighted);
         sprite_highlighted->draw(pixel_top_left, size);
     }
+    const std::vector<Texture::SP> fence_sprites = hex.get_fence_sprites();
+    for (const Texture::SP& sprite : fence_sprites)
+        sprite->draw(pixel_top_left, size);
 }
 
 Vector2f Map::get_hex_center_pixel(const HexTile& hex) const

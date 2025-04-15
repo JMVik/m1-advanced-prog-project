@@ -7,6 +7,7 @@
 
 #include "Engine/Graphics/Color.hpp"
 #include "Engine/Math/Math.hpp"
+#include "Konkr/Hex/HexEnums.hpp"
 
 #define macro_str(s) #s
 #define macro_xstr(s) macro_str(s)
@@ -45,8 +46,15 @@ namespace sprite_names
     inline const std::string soldier = "Soldier";
     inline const std::string knight = "Knight";
     inline const std::string hightlighted = "Highlighted";
+    inline const std::string fence_NW = "Fence_NW";
+    inline const std::string fence_NE = "Fence_NE";
+    inline const std::string fence_SE = "Fence_SE";
+    inline const std::string fence_SW = "Fence_SW";
+    inline const std::string fence_W = "Fence_W";
+    inline const std::string fence_E = "Fence_E";
 
     const std::string& from_sprite_type(SpriteType type);
+    const std::string& from_hex_direction(HexDirection direction);
 } // namespace sprite_names
 
 namespace constants
@@ -88,6 +96,12 @@ namespace constants
           { sprite_names::soldier,           Recti {80 , 912, 72 , 80 } },
           { sprite_names::knight,            Recti {169, 912, 80 , 80 } },
           { sprite_names::hightlighted,      Recti {644, 354, 120, 140} },
+          { sprite_names::fence_NW,          Recti {388, 2  , 120, 140} },
+          { sprite_names::fence_NE,          Recti {516, 2  , 120, 140} },
+          { sprite_names::fence_W,           Recti {644, 2  , 120, 140} },
+          { sprite_names::fence_SE,          Recti {388, 146, 120, 140} },
+          { sprite_names::fence_SW,          Recti {516, 146, 120, 140} },
+          { sprite_names::fence_E,           Recti {644, 146, 120, 140} },
     };
 } // namespace constants
 

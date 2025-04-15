@@ -1,29 +1,13 @@
 #ifndef KONKR_HEX_HPP
 #define KONKR_HEX_HPP
 
+#include "Konkr/Hex/HexEnums.hpp"
 #include "Engine/Math/Math.hpp"
 #include "Engine/Graphics/Texture.hpp"
 #include "Konkr/Utils/Constants.hpp"
 
-#include <cstdint>
 #include <functional>
-
-enum class HexType : std::uint8_t
-{
-    Unknown,
-    Territory,
-    Decoration,
-};
-
-enum class HexDecoration : std::uint8_t
-{
-    None,
-    Villager,
-    Soldier,
-    Knight,
-    Castle,
-    Tower
-};
+#include <bitset>
 
 class HexTile
 {
@@ -43,15 +27,19 @@ public:
     [[nodiscard]] bool has_movable_decoration() const;
     [[nodiscard]] Texture::SP get_sprite_tile() const;
     [[nodiscard]] Texture::SP get_sprite_decoration() const;
+    [[nodiscard]] std::vector<Texture::SP> get_fence_sprites() const;
     [[nodiscard]] bool has_foreground() const;
+    [[nodiscard]] bool has_building() const;
     [[nodiscard]] bool is(const int q, const int r, const int s) const { return m_position == Vector3i{ q, r, s }; }
     void set_decoration(HexDecoration decoration);
     void set_player(int player);
+    void set_fence(size_t size, bool value);
 
     bool operator==(const HexTile& other) const;
 
     bool disable_decoration = false;
     bool highlighted = false;
+    bool safe = false;
 
     static int distance(const HexTile& from, const HexTile& to);
 
@@ -72,6 +60,7 @@ private:
     HexType m_type;
     HexDecoration m_decoration;
     int m_player;
+    std::bitset<6> m_fences{0};
     SpriteType m_sprite_tile = SpriteType::Tile3;
     SpriteType m_sprite_decoration = SpriteType::None;
 };
