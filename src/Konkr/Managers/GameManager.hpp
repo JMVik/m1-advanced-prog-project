@@ -11,6 +11,7 @@ public:
 
     [[nodiscard]] std::vector<HexTile::REF> get_possible_hex_moves(const HexTile& from) const;
     void move_decoration(HexTile& from, HexTile& to) const;
+    [[nodiscard]] bool can_move_decoration(const HexTile& hex) const;
 
     using SP = std::shared_ptr<GameManager>;
 

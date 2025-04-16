@@ -35,7 +35,7 @@ public:
     void set_player(int player);
     void set_fence(HexDirection direction, bool value);
     void remove_fences();
-
+    
     bool operator==(const HexTile& other) const;
 
     bool disable_decoration = false;

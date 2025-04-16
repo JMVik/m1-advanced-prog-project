@@ -97,7 +97,7 @@ namespace constants
 
           { sprite_names::tile1,             Recti {4  , 2  , 120, 140} },
           { sprite_names::tile1_decoration1, Recti {132, 2  , 120, 140} },
-          { sprite_names::tile1_decoration2, Recti {260, 2  , 120, 140} },
+          { sprite_names::tile1_decoration2, Recti {256, 0  , 128, 144} },
           { sprite_names::tower1,            Recti {0  , 720, 48 , 84 } },
           { sprite_names::city_hall1,        Recti {0  , 816, 75 , 75 } },
 
@@ -113,8 +113,8 @@ namespace constants
           { sprite_names::tower4,            Recti {144, 720, 48 , 84 } },
           { sprite_names::city_hall4,        Recti {240, 816, 75 , 75 } },
 
-          { sprite_names::villager,          Recti {0  , 912, 72 , 80 } },
-          { sprite_names::soldier,           Recti {80 , 912, 72 , 80 } },
+          { sprite_names::villager,          Recti {0  , 912, 64 , 80 } },
+          { sprite_names::soldier,           Recti {80 , 912, 64 , 80 } },
           { sprite_names::knight,            Recti {160, 912, 80 , 80 } },
 
           { sprite_names::hightlighted,      Recti {644, 354, 120, 140} },

@@ -16,6 +16,8 @@ GameManager::GameManager(Map::SP map)
 std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const HexTile& from) const
 {
     HexContainer& hexes = m_map->get_map();
+
+    // First, get all the hexes that the player owns 
     std::vector<HexTile::REF> possibles_hex_moves = hexes.get_player_hexes(m_player_playing);
 
     // Remove the hexes that are not reachable from the "from" hex
@@ -24,8 +26,8 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const HexTile& fro
         return !path_exist_between(from, hex_ref.get());
     });
 
-    std::vector<HexTile::REF> hex_to_add{};
     // For every possible hex move, get the neighbors that are not already in possibles_hex_moves and check if they are valid for a move
+    std::vector<HexTile::REF> hex_to_add{};
     for (HexTile::REF& possible_hex_move_ref : possibles_hex_moves)
     {
         std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(possible_hex_move_ref.get(), [&possibles_hex_moves, this](HexTile& neighbor)
@@ -45,13 +47,12 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const HexTile& fro
 
         hex_to_add.insert(hex_to_add.end(), neighbors.begin(), neighbors.end());
     }
-
     possibles_hex_moves.insert(possibles_hex_moves.end(), hex_to_add.begin(), hex_to_add.end());
 
-    // Remove the hexes that the player own and have a decoration
+    // Remove the hexes that the player own
     std::erase_if(possibles_hex_moves, [&from](const HexTile::REF& hex_ref)
     {
-        return hex_ref.get().get_player() == from.get_player() && hex_ref.get().get_decoration() != HexDecoration::None;
+        return hex_ref.get().get_player() == from.get_player();
     });
 
     return possibles_hex_moves;
@@ -59,12 +60,30 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const HexTile& fro
 
 void GameManager::move_decoration(HexTile& from, HexTile& to) const
 {
+    if (to.has_building())
+    {
+        // If the tile has a building, we need to remove the fences of the neighbors that are owned by the player of the "to" tile
+        std::vector<HexTile::REF> neighbors = m_map->get_map().get_neighbors_if(to, [&to](const HexTile& hex)
+        {
+            return hex.get_player() == to.get_player();
+        });
+        for (const HexTile::REF& neighbor_ref : neighbors)
+        {
+            neighbor_ref.get().remove_fences();
+            neighbor_ref.get().safe = false;
+        }
+    }
     to.set_decoration(from.get_decoration());
     to.set_player(m_player_playing);
     to.safe = false;
     to.remove_fences();
     from.set_decoration(HexDecoration::None);
     compute_fences();
+}
+
+bool GameManager::can_move_decoration(const HexTile& hex) const
+{
+    return hex.has_movable_decoration() && hex.get_player() == m_player_playing && !hex.has_building();
 }
 
 bool GameManager::path_exist_between(const HexTile& from, const HexTile& to) const

@@ -39,7 +39,7 @@ void GameInteractionManager::on_left_mouse_button_down(const Event::MouseButton&
         return;
 
     HexTile& from_hex = m_from_hex.value().get();
-    if (!from_hex.has_movable_decoration())
+    if (!m_game_manager->can_move_decoration(from_hex))
         return;
 
     dragging = true;

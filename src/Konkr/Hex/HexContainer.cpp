@@ -19,10 +19,8 @@ std::vector<HexTile::REF> HexContainer::get_player_hexes(const int player)
 {
     std::vector<HexTile::REF> result;
     for (HexTile& hex : m_hex_map | std::views::values)
-    {
         if (hex.get_player() == player)
             result.push_back(std::ref(hex));
-    }
     return result;
 }
 
