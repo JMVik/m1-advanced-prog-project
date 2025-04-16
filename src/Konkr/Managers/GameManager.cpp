@@ -4,7 +4,6 @@
 #include "Engine/Utils/Logs.hpp"
 
 #include <queue>
-#include <ranges>
 
 #include "Engine/Utils/Utils.hpp"
 
@@ -62,6 +61,8 @@ void GameManager::move_decoration(HexTile& from, HexTile& to) const
 {
     to.set_decoration(from.get_decoration());
     to.set_player(m_player_playing);
+    to.safe = false;
+    to.remove_fences();
     from.set_decoration(HexDecoration::None);
     compute_fences();
 }
@@ -127,17 +128,16 @@ void GameManager::compute_fences() const
             neighbor_ref.get().safe = true;
     }
 
+    // For every hex that are tagged "safe", check for every direction if the neighbor is safe or not. If it's the case then, we don't have to put a fence
     const std::vector<HexTile::REF> hexes_safe = hexes.get_hexes_if([](const HexTile& hex) { return hex.safe; });
     for (const HexTile::REF& hex_ref : hexes_safe)
     {
         HexTile& hex = hex_ref.get();
-        for (const HexDirection direction : { HexDirection::East, HexDirection::NorthEast, HexDirection::NorthWest, HexDirection::West, HexDirection::SouthWest, HexDirection::SouthEast })
+        for (const HexDirection direction : AllHexDirections)
         {
             std::optional<HexTile::REF> neighbor_ref = hexes.get_neighbor(hex, direction);
-            if (!neighbor_ref.has_value() || !neighbor_ref.value().get().safe)
-                hex.set_fence(static_cast<size_t>(direction), true);
-            else
-                hex.set_fence(static_cast<size_t>(direction), false);
+            const bool need_fence = !neighbor_ref.has_value() || !neighbor_ref.value().get().safe;
+            hex.set_fence(direction, need_fence);
         }
     }
 }

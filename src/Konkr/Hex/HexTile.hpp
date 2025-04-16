@@ -25,15 +25,16 @@ public:
     [[nodiscard]] SpriteType get_sprite_type_tile() const { return m_sprite_tile; }
     [[nodiscard]] SpriteType get_sprite_type_decoration() const { return m_sprite_decoration; }
     [[nodiscard]] bool has_movable_decoration() const;
-    [[nodiscard]] Texture::SP get_sprite_tile() const;
-    [[nodiscard]] Texture::SP get_sprite_decoration() const;
+    [[nodiscard]] const Texture::SP& get_sprite_tile() const;
+    [[nodiscard]] const Texture::SP& get_sprite_decoration() const;
     [[nodiscard]] std::vector<Texture::SP> get_fence_sprites() const;
     [[nodiscard]] bool has_foreground() const;
     [[nodiscard]] bool has_building() const;
     [[nodiscard]] bool is(const int q, const int r, const int s) const { return m_position == Vector3i{ q, r, s }; }
     void set_decoration(HexDecoration decoration);
     void set_player(int player);
-    void set_fence(size_t size, bool value);
+    void set_fence(HexDirection direction, bool value);
+    void remove_fences();
 
     bool operator==(const HexTile& other) const;
 

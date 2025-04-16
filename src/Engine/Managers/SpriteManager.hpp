@@ -10,7 +10,7 @@ class SpriteManager
 public:
     SpriteManager();
 
-    static Texture::SP get_sprite(const std::string& name);
+    static const Texture::SP& get_sprite(const std::string& name);
 
     void load_sprites(const Texture::SP& sprite_sheet, const std::unordered_map<std::string, Recti>& sprite_rects);
 

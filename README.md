@@ -29,6 +29,6 @@ cmake --build .
 q;r;s;num_joueur;type;occupation
 
 - (q, r, s) : coordonnées cubiques de la case 
-- num_joueur : 0 si pas de joueur, sinon 1 ou 2
+- num_joueur : 0 si pas de joueur, sinon numéro du joueur > 0
 - type : D=Décoration, T=Terrain
-- occupation : V=Villageois, A=Archer, K=Chevalier, T=Tour, C=Chateau
+- occupation : V=Villageois, S=Soldat, K=Chevalier, T=Tour, C=Chateau, X=rien

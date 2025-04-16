@@ -28,7 +28,7 @@ bool sdl::init()
         return false;
     }
 
-    g_renderer = SDL_CreateRenderer(g_window, -1, SDL_RENDERER_ACCELERATED);
+    g_renderer = SDL_CreateRenderer(g_window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
     if (g_renderer == nullptr)
     {
         logs::error("SDL_CreateRenderer failed: {}", SDL_GetError());

@@ -7,7 +7,7 @@
 #include <array>
 #include <vector>
 #include <optional>
-#include <ranges>
+#include <concepts>
 
 class HexContainer
 {
@@ -31,8 +31,8 @@ public:
     std::optional<HexTile::REF> get_neighbor(const HexTile& from, HexDirection direction);
     std::vector<HexTile::REF> get_player_hexes(int player);
     std::vector<HexTile::REF> get_neighbors(const HexTile& from);
-    template<typename Pred> std::vector<HexTile::REF> get_neighbors_if(const HexTile& from, Pred pred);
-    template<typename Pred> std::vector<HexTile::REF> get_hexes_if(Pred pred);
+    template<std::predicate<HexTile&> Pred> std::vector<HexTile::REF> get_neighbors_if(const HexTile& from, Pred pred);
+    template<std::predicate<HexTile&> Pred> std::vector<HexTile::REF> get_hexes_if(Pred pred);
 
     [[nodiscard]] auto contains(const Vector3i& pos) const -> decltype(m_hex_map.contains(pos)) { return m_hex_map.contains(pos); }
     auto at(const Vector3i& pos) -> decltype(m_hex_map.at(pos)) { return m_hex_map.at(pos); }
@@ -40,8 +40,8 @@ public:
     auto end() -> decltype(m_hex_map.end()) { return m_hex_map.end(); }
 
     static constexpr std::array neighbor_directions = {
-        std::tuple { 1, 0, -1 }, std::tuple { 1, -1, 0 }, std::tuple { 0, -1, 1 },
-        std::tuple { -1, 0, 1 }, std::tuple { -1, 1, 0 }, std::tuple { 0, 1, -1 }
+        Vector3i {1, 0, -1}, Vector3i {1, -1, 0}, Vector3i {0, -1, 1},
+        Vector3i {-1, 0, 1}, Vector3i {-1, 1, 0}, Vector3i {0, 1, -1}
     };
 };
 

@@ -1,10 +1,12 @@
-template<typename Pred>
+#include <ranges>
+
+template<std::predicate<HexTile&> Pred>
 std::vector<HexTile::REF> HexContainer::get_neighbors_if(const HexTile& from, Pred pred)
 {
     std::vector<HexTile::REF> neighbors;
-    for (const auto& [dx, dy, dz] : neighbor_directions)
+    for (const Vector3i& direction : neighbor_directions)
     {
-        const Vector3i neighbor_pos = from.get_position() + Vector3i{ dx, dy, dz };
+        const Vector3i neighbor_pos = from.get_position() + direction;
         if (m_hex_map.contains(neighbor_pos))
         {
             HexTile& neighbor = m_hex_map.at(neighbor_pos);
@@ -15,7 +17,7 @@ std::vector<HexTile::REF> HexContainer::get_neighbors_if(const HexTile& from, Pr
     return neighbors;
 }
 
-template<typename Pred>
+template<std::predicate<HexTile&> Pred>
 std::vector<HexTile::REF> HexContainer::get_hexes_if(Pred pred)
 {
     std::vector<HexTile::REF> hexes;

@@ -3,6 +3,7 @@
 #include <cassert>
 
 #include "Engine/Managers/SpriteManager.hpp"
+#include "Engine/Utils/Logs.hpp"
 
 HexTile::HexTile(const int q, const int r, const int s, const HexType type, const HexDecoration decoration, const int player)
     : m_position(q, r, s), m_type(type), m_decoration(decoration), m_player(player)
@@ -26,19 +27,20 @@ bool HexTile::has_movable_decoration() const
     }
 }
 
-Texture::SP HexTile::get_sprite_tile() const
+const Texture::SP& HexTile::get_sprite_tile() const
 {
     return SpriteManager::get_sprite(sprite_names::from_sprite_type(m_sprite_tile));
 }
 
-Texture::SP HexTile::get_sprite_decoration() const
+const Texture::SP& HexTile::get_sprite_decoration() const
 {
     return SpriteManager::get_sprite(sprite_names::from_sprite_type(m_sprite_decoration));
 }
 
 std::vector<Texture::SP> HexTile::get_fence_sprites() const
 {
-    std::vector<Texture::SP> fence_sprites;
+    std::vector<Texture::SP> fence_sprites{};
+    fence_sprites.reserve(m_fences.count());
     for (size_t i = 0; i < m_fences.size(); ++i)
         if (m_fences[i])
             fence_sprites.push_back(SpriteManager::get_sprite(sprite_names::from_hex_direction(static_cast<HexDirection>(i))));
@@ -72,9 +74,14 @@ void HexTile::set_player(const int player)
     update_sprites();
 }
 
-void HexTile::set_fence(const size_t size, const bool value)
+void HexTile::set_fence(const HexDirection direction, const bool value)
 {
-    m_fences.set(size, value);
+    m_fences.set(static_cast<size_t>(direction), value);
+}
+
+void HexTile::remove_fences()
+{
+    m_fences.reset();
 }
 
 bool HexTile::operator==(const HexTile& other) const
@@ -90,31 +97,71 @@ void HexTile::update_sprites()
         m_sprite_tile = SpriteType::Tile1_Decoration2;
         break;
     case HexType::Territory:
-        if (m_player == 1)
+        switch (m_player)
+        {
+        case 1:
             m_sprite_tile = SpriteType::Tile1;
-        else if (m_player == 2)
+            break;
+        case 2:
             m_sprite_tile = SpriteType::Tile2;
-        else
+            break;
+        case 3:
             m_sprite_tile = SpriteType::Tile3;
+            break;
+        case 4:
+            m_sprite_tile = SpriteType::Tile4;
+            break;
+        default:
+            m_sprite_tile = SpriteType::Tile0;
+            break;
+        }
         break;
     }
 
     switch (m_decoration)
     {
     case HexDecoration::Tower:
-        if (m_player == 1)
+        switch (m_player)
+        {
+        case 1:
             m_sprite_decoration = SpriteType::Tower1;
-        else if (m_player == 2)
+            break;
+        case 2:
             m_sprite_decoration = SpriteType::Tower2;
+            break;
+        case 3:
+            m_sprite_decoration = SpriteType::Tower3;
+            break;
+        case 4:
+            m_sprite_decoration = SpriteType::Tower4;
+            break;
+        }
         break;
     case HexDecoration::Castle:
-        if (m_player == 1)
+        switch (m_player)
+        {
+        case 1:
             m_sprite_decoration = SpriteType::CityHall1;
-        else if (m_player == 2)
+            break;
+        case 2:
             m_sprite_decoration = SpriteType::CityHall2;
+            break;
+        case 3:
+            m_sprite_decoration = SpriteType::CityHall3;
+            break;
+        case 4:
+            m_sprite_decoration = SpriteType::CityHall4;
+            break;
+        }
         break;
     case HexDecoration::Villager:
         m_sprite_decoration = SpriteType::Villager;
+        break;
+    case HexDecoration::Soldier:
+        m_sprite_decoration = SpriteType::Soldier;
+        break;
+    case HexDecoration::Knight:
+        m_sprite_decoration = SpriteType::Knight;
         break;
     default:
         m_sprite_decoration = SpriteType::None;

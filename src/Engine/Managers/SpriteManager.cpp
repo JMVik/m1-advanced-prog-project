@@ -30,12 +30,12 @@ void SpriteManager::load_sprites(const Texture::SP& sprite_sheet, const std::uno
     }
 }
 
-Texture::SP SpriteManager::get_sprite(const std::string& name)
+const Texture::SP& SpriteManager::get_sprite(const std::string& name)
 {
     if (!s_instance->m_sprites.contains(name))
     {
         logs::error("Sprite not found in sprites : {}", name);
-        return nullptr;
+        return s_instance->m_sprites.begin()->second;
     }
     return s_instance->m_sprites[name];
 }

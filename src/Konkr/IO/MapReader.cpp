@@ -39,6 +39,10 @@ namespace
             return HexDecoration::Castle;
         if (state_str == "T")
             return HexDecoration::Tower;
+        if (state_str == "S")
+            return HexDecoration::Soldier;
+        if (state_str == "K")
+            return HexDecoration::Knight;
         return HexDecoration::None;
     }
 }

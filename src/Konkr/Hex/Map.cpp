@@ -99,7 +99,7 @@ std::optional<HexTile::REF> Map::get_hex_by_screen_coords(const Vector2i& mouse_
 Vector2f Map::get_decoration_size(const HexTile& hex) const
 {
     const Texture::SP& sprite_decoration = hex.get_sprite_decoration();
-    const float factor = constants::sprite_decoration_factor.at(hex.get_sprite_type_decoration());
+    const float factor = constants::get_sprite_decoration_factor(hex.get_sprite_type_decoration());
     Vector2f decoration_size = sprite_decoration->get_size();
     const Vector2f max_size{ std::numbers::sqrt3_v<float> * m_hex_size * factor, m_hex_size * factor };
     const float scale = std::min(max_size.x / decoration_size.x, max_size.y / decoration_size.y);
@@ -133,8 +133,7 @@ void Map::draw_hex(const HexTile& hex) const
         const Texture::SP& sprite_highlighted = SpriteManager::get_sprite(sprite_names::hightlighted);
         sprite_highlighted->draw(pixel_top_left, size);
     }
-    const std::vector<Texture::SP> fence_sprites = hex.get_fence_sprites();
-    for (const Texture::SP& sprite : fence_sprites)
+    for (const Texture::SP& sprite : hex.get_fence_sprites())
         sprite->draw(pixel_top_left, size);
 }
 

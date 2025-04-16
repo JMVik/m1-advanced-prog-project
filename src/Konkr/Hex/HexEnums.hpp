@@ -2,6 +2,7 @@
 #define KONKR_HEX_ENUMS_HPP
 
 #include <cstdint>
+#include <array>
 
 enum class HexType : std::uint8_t
 {
@@ -28,6 +29,15 @@ enum class HexDirection : std::uint8_t
     West,
     SouthWest,
     SouthEast
+};
+
+inline constexpr std::array AllHexDirections = {
+    HexDirection::East,
+    HexDirection::NorthEast,
+    HexDirection::NorthWest,
+    HexDirection::West,
+    HexDirection::SouthWest,
+    HexDirection::SouthEast
 };
 
 #endif // KONKR_HEX_ENUMS_HPP
