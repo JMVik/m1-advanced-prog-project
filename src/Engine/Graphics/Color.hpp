@@ -13,6 +13,11 @@ public:
     uint8_t g{ 0 };
     uint8_t b{ 0 };
     uint8_t a{ 255 };
+
+    static const Color White;
 };
+
+// inline here is mandatory or VS2022 will not compile
+inline constexpr Color Color::White { 255, 255, 255, 255 };
 
 #endif // ENGINE_COLOR_HPP

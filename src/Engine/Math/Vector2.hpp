@@ -12,11 +12,12 @@ public:
     T x{};
     T y{};
 
-    template<typename U> [[nodiscard]] constexpr Vector2<U> to() const;
+    template<typename U> [[nodiscard]] constexpr Vector2<U> cast() const;
     template<typename U> constexpr explicit operator Vector2<U>() const;
 
     constexpr Vector2 operator+(const Vector2& other) const;
     constexpr Vector2 operator-(const Vector2& other) const;
+    constexpr Vector2 operator/(const Vector2& other) const;
     constexpr Vector2 operator*(T factor) const;
     constexpr Vector2 operator/(T factor) const;
     constexpr Vector2 operator-(T factor) const;

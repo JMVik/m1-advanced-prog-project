@@ -5,3 +5,9 @@ std::shared_ptr<T> Scene::create_scene_object(Args&&... args) requires std::deri
     m_scene_objects.push_back(scene_object);
     return scene_object;
 }
+
+template <typename T, typename ... Args>
+std::shared_ptr<T> Scene::create_widget(Args&&... args) requires std::derived_from<T, GuiWidget>
+{
+    return std::make_shared<T>(std::forward<Args>(args)...);
+}

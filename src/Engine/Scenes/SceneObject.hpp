@@ -3,13 +3,13 @@
 
 #include <memory>
 
-#include "Engine/Event.hpp"
+#include "Engine/Events/IEventHandler.hpp"
 
-class SceneObject
+class SceneObject : public IEventHandler
 {
 public:
     SceneObject() = default;
-    virtual ~SceneObject() = default;
+    ~SceneObject() override = default;
     SceneObject(const SceneObject&) = delete;
     SceneObject(SceneObject&&) = delete;
     SceneObject& operator=(const SceneObject&) = delete;
@@ -17,13 +17,13 @@ public:
 
     virtual void update() {}
     virtual void draw() {}
-    virtual void on_key_pressed(const Event::KeyboardButton&) {}
-    virtual void on_key_released(const Event::KeyboardButton&) {}
-    virtual void on_mouse_button_down(const Event::MouseButton&) {}
-    virtual void on_mouse_button_up(const Event::MouseButton&) {}
-    virtual void on_mouse_move(const Event::MouseMove&) {}
-    virtual void on_mouse_wheel(const Event::MouseWheel&) {}
-    virtual void on_window_resize(const Event::WindowResize& event) {}
+    void on_key_pressed(const Event::KeyboardButton&) override {}
+    void on_key_released(const Event::KeyboardButton&) override {}
+    void on_mouse_button_down(const Event::MouseButton&) override {}
+    void on_mouse_button_up(const Event::MouseButton&) override {}
+    void on_mouse_move(const Event::MouseMove&) override {}
+    void on_mouse_wheel(const Event::MouseWheel&) override {}
+    void on_window_resize(const Event::WindowResize&) override {}
 
     using SP = std::shared_ptr<SceneObject>;
 };

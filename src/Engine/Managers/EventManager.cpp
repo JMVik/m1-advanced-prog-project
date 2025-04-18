@@ -4,7 +4,7 @@
 
 #include "Engine/Managers/SceneManager.hpp"
 #include "Engine/Graphics/Sdl.hpp"
-#include "Engine/Event.hpp"
+#include "Engine/Events/Event.hpp"
 #include "Engine/Utils/Logs.hpp"
 
 EventManager* EventManager::s_instance = nullptr;

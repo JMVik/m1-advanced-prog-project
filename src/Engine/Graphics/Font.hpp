@@ -10,7 +10,7 @@
 class Font
 {
 public:
-    Font() = default;
+    explicit Font(const std::string& path);
     ~Font();
     Font(const Font&) = delete;
     Font& operator=(const Font&) = delete;

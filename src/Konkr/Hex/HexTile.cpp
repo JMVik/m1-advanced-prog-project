@@ -2,7 +2,7 @@
 
 #include <cassert>
 
-#include "Engine/Managers/SpriteManager.hpp"
+#include "Engine/Managers/ResourceManager.hpp"
 #include "Engine/Utils/Logs.hpp"
 
 HexTile::HexTile(const int q, const int r, const int s, const HexType type, const HexDecoration decoration, const int player)
@@ -29,12 +29,12 @@ bool HexTile::has_movable_decoration() const
 
 const Texture::SP& HexTile::get_sprite_tile() const
 {
-    return SpriteManager::get_sprite(sprite_names::from_sprite_type(m_sprite_tile));
+    return ResourceManager::get_sprite(sprite_names::from_sprite_type(m_sprite_tile));
 }
 
 const Texture::SP& HexTile::get_sprite_decoration() const
 {
-    return SpriteManager::get_sprite(sprite_names::from_sprite_type(m_sprite_decoration));
+    return ResourceManager::get_sprite(sprite_names::from_sprite_type(m_sprite_decoration));
 }
 
 std::vector<Texture::SP> HexTile::get_fence_sprites() const
@@ -43,7 +43,7 @@ std::vector<Texture::SP> HexTile::get_fence_sprites() const
     fence_sprites.reserve(m_fences.count());
     for (size_t i = 0; i < m_fences.size(); ++i)
         if (m_fences[i])
-            fence_sprites.push_back(SpriteManager::get_sprite(sprite_names::from_hex_direction(static_cast<HexDirection>(i))));
+            fence_sprites.push_back(ResourceManager::get_sprite(sprite_names::from_hex_direction(static_cast<HexDirection>(i))));
     return fence_sprites;
 }
 

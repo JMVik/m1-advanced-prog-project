@@ -1,6 +1,5 @@
 #include "Konkr/Scenes/GameScene.hpp"
 
-#include "Engine/Event.hpp"
 #include "Engine/Managers/EventManager.hpp"
 #include "Engine/Managers/SceneManager.hpp"
 #include "Engine/Utils/Logs.hpp"

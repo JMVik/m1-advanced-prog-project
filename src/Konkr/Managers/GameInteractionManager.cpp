@@ -23,7 +23,7 @@ void GameInteractionManager::on_mouse_button_up(const Event::MouseButton& event)
 void GameInteractionManager::on_mouse_move(const Event::MouseMove& event)
 {
     if (dragging && m_decoration_moving_sprite != nullptr)
-        m_decoration_moving_sprite->set_position(event.position.to<float>() - m_decoration_moving_sprite->get_size() / 2.0f);
+        m_decoration_moving_sprite->set_position(event.position.cast<float>() - m_decoration_moving_sprite->get_size() / 2.0f);
 }
 
 void GameInteractionManager::draw()
@@ -45,7 +45,7 @@ void GameInteractionManager::on_left_mouse_button_down(const Event::MouseButton&
     dragging = true;
     m_decoration_moving_sprite = std::make_shared<Sprite>(from_hex.get_sprite_decoration());
     m_decoration_moving_sprite->set_size(m_map->get_decoration_size(from_hex));
-    m_decoration_moving_sprite->set_position(event.position.to<float>() - m_decoration_moving_sprite->get_size() / 2.0f);
+    m_decoration_moving_sprite->set_position(event.position.cast<float>() - m_decoration_moving_sprite->get_size() / 2.0f);
     from_hex.disable_decoration = true;
 
     m_possible_hex_moves = m_game_manager->get_possible_hex_moves(from_hex);

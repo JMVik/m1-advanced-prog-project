@@ -6,7 +6,7 @@
 
 #include "Engine/Graphics/ShapeDrawer.hpp"
 #include "Engine/Inputs/Keyboard.hpp"
-#include "Engine/Managers/SpriteManager.hpp"
+#include "Engine/Managers/ResourceManager.hpp"
 #include "Engine/Managers/TimeManager.hpp"
 #include "Engine/Managers/WindowManager.hpp"
 #include "Engine/Utils/Logs.hpp"
@@ -61,14 +61,14 @@ void Map::on_key_pressed(const Event::KeyboardButton& event)
 
 void Map::on_window_resize(const Event::WindowResize& event)
 {
-    m_map_origin = event.size.to<float>() / 2.0f;
+    m_map_origin = event.size.cast<float>() / 2.0f;
     m_background_rect.w = event.size.x;
     m_background_rect.h = event.size.y;
 }
 
 std::optional<HexTile::REF> Map::get_hex_by_screen_coords(const Vector2i& mouse_pos)
 {
-    const Vector2f point = (mouse_pos.to<float>() - m_map_offset - m_map_origin) / m_hex_size;
+    const Vector2f point = (mouse_pos.cast<float>() - m_map_offset - m_map_origin) / m_hex_size;
 
     const float q = std::numbers::sqrt3_v<float> / 3.0f * point.x - 1.0f / 3.0f * point.y;
     const float r = 2.0f / 3.0f * point.y;
@@ -115,8 +115,8 @@ void Map::draw_hex(const HexTile& hex) const
         center_pixel.y - m_hex_size
     };
     const Vector2f size {
-        std::ceil(std::numbers::sqrt3_v<float> * m_hex_size) + 1.0f,
-        std::ceil(2.0f * m_hex_size) + 1.0f
+        std::ceil(std::numbers::sqrt3_v<float> * m_hex_size),
+        std::ceil(2.0f * m_hex_size)
     };
     const Texture::SP& sprite_tile = hex.get_sprite_tile();
     sprite_tile->draw(pixel_top_left, size);
@@ -130,7 +130,7 @@ void Map::draw_hex(const HexTile& hex) const
     }
     if (hex.highlighted)
     {
-        const Texture::SP& sprite_highlighted = SpriteManager::get_sprite(sprite_names::hightlighted);
+        const Texture::SP& sprite_highlighted = ResourceManager::get_sprite(sprite_names::hightlighted);
         sprite_highlighted->draw(pixel_top_left, size);
     }
     for (const Texture::SP& sprite : hex.get_fence_sprites())

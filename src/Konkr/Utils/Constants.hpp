@@ -71,14 +71,25 @@ namespace sprite_names
     inline const std::string fence_W = "Fence_W";
     inline const std::string fence_E = "Fence_E";
 
+    inline const std::string ui_rect_depth_red = "UI_Rect_Depth_Red";
+    inline const std::string ui_rect_red = "UI_Rect_Red";
+    inline const std::string ui_rect_depth_blue = "UI_Rect_Depth_Blue";
+    inline const std::string ui_rect_blue = "UI_Rect_Blue";
+    inline const std::string ui_rect_depth_white = "UI_Rect_Depth_White";
+    inline const std::string ui_rect_white = "UI_Rect_White";
+    inline const std::string ui_square_grey = "UI_Square_Grey";
+    inline const std::string ui_16_9_grey = "UI_16_9_Grey";
+
     const std::string& from_sprite_type(SpriteType type);
     const std::string& from_hex_direction(HexDirection direction);
 } // namespace sprite_names
 
 namespace constants
 {
-    inline const std::string path_font = RES_PATH + "/fonts/PixelifySans-regular.ttf";
-    inline const std::string path_sprite_sheet = RES_PATH + "/imgs/GameSpriteSheet.png";
+    inline const std::string main_font = "Kenney-Future";
+    inline const std::string path_font = RES_PATH + "/fonts/Kenney-Future.ttf";
+    inline const std::string path_game_sprite_sheet = RES_PATH + "/imgs/GameSpriteSheet.png";
+    inline const std::string path_ui_sprite_sheet = RES_PATH + "/imgs/UiSpriteSheet.png";
     inline const std::string path_hex_map1 = RES_PATH + "/maps/map01.map";
     inline const std::string path_hex_map4 = RES_PATH + "/maps/map04.map";
 
@@ -91,13 +102,15 @@ namespace constants
     inline constexpr float building_sprite_factor = 1.5f;
     inline constexpr float unit_sprite_factor = 1.0f;
 
-    inline const std::unordered_map<std::string, Recti> sprite_rects
+    float get_sprite_decoration_factor(SpriteType sprite);
+
+    inline const std::unordered_map<std::string, Recti> game_sprite_rects
     {
           { sprite_names::tile0,             Recti {4  , 290, 120, 140} },
 
           { sprite_names::tile1,             Recti {4  , 2  , 120, 140} },
           { sprite_names::tile1_decoration1, Recti {132, 2  , 120, 140} },
-          { sprite_names::tile1_decoration2, Recti {256, 0  , 128, 144} },
+          { sprite_names::tile1_decoration2, Recti {260, 2  , 120, 140} },
           { sprite_names::tower1,            Recti {0  , 720, 48 , 84 } },
           { sprite_names::city_hall1,        Recti {0  , 816, 75 , 75 } },
 
@@ -127,7 +140,17 @@ namespace constants
           { sprite_names::fence_E,           Recti {644, 146, 120, 140} },
     };
 
-    float get_sprite_decoration_factor(SpriteType sprite);
+    const std::unordered_map<std::string, Recti> ui_sprite_rects = 
+    {
+        { sprite_names::ui_rect_depth_red,   Recti {0  , 0  , 192, 64 } },
+        { sprite_names::ui_rect_red,         Recti {192, 0  , 192, 64 } },
+        { sprite_names::ui_rect_depth_blue,  Recti {0  , 64 , 192, 64 } },
+        { sprite_names::ui_rect_blue,        Recti {192, 64 , 192, 64 } },
+        { sprite_names::ui_rect_depth_white, Recti {0  , 128, 192, 64 } },
+        { sprite_names::ui_rect_white,       Recti {192, 128, 192, 64 } },
+        { sprite_names::ui_square_grey,      Recti {384, 0  , 128, 128} },
+        { sprite_names::ui_16_9_grey,        Recti {512, 0  , 256, 144} },
+    };
 } // namespace constants
 
 #endif // KONKR_CONSTANTS_HPP

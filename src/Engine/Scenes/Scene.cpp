@@ -10,6 +10,7 @@ void Scene::draw()
 {
     for (const SceneObject::SP& scene_object : m_scene_objects)
         scene_object->draw();
+    m_gui_manager.draw();
 }
 
 void Scene::on_key_pressed(const Event::KeyboardButton& event)
@@ -26,20 +27,23 @@ void Scene::on_key_released(const Event::KeyboardButton& event)
 
 void Scene::on_mouse_button_down(const Event::MouseButton& event)
 {
-    for (const SceneObject::SP& scene_object : m_scene_objects)
-        scene_object->on_mouse_button_down(event);
+    if (!m_gui_manager.handle_on_mouse_button_down(event))
+        for (const SceneObject::SP& scene_object : m_scene_objects)
+            scene_object->on_mouse_button_down(event);
 }
 
 void Scene::on_mouse_button_up(const Event::MouseButton& event)
 {
-    for (const SceneObject::SP& scene_object : m_scene_objects)
-        scene_object->on_mouse_button_up(event);
+    if (!m_gui_manager.handle_on_mouse_button_up(event))
+        for (const SceneObject::SP& scene_object : m_scene_objects)
+            scene_object->on_mouse_button_up(event);
 }
 
 void Scene::on_mouse_move(const Event::MouseMove& event)
 {
-    for (const SceneObject::SP& scene_object : m_scene_objects)
-        scene_object->on_mouse_move(event);
+    if (!m_gui_manager.handle_on_mouse_move(event))
+        for (const SceneObject::SP& scene_object : m_scene_objects)
+            scene_object->on_mouse_move(event);
 }
 
 void Scene::on_mouse_wheel(const Event::MouseWheel& event)
@@ -50,6 +54,12 @@ void Scene::on_mouse_wheel(const Event::MouseWheel& event)
 
 void Scene::on_window_resize(const Event::WindowResize& event)
 {
+    m_gui_manager.on_window_resize(event);
     for (const SceneObject::SP& scene_object : m_scene_objects)
         scene_object->on_window_resize(event);
+}
+
+void Scene::add_to_ui(const GuiWidget::SP& widget)
+{
+    m_gui_manager.add_to_main_panel(widget);
 }

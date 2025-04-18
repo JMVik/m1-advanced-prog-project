@@ -4,14 +4,15 @@
 #include <memory>
 #include <vector>
 
-#include "Engine/Event.hpp"
+#include "Engine/Events/IEventHandler.hpp"
 #include "Engine/Scenes/SceneObject.hpp"
+#include "Engine/Managers/GuiManager.hpp"
 
-class Scene
+class Scene : public IEventHandler
 {
 public:
     Scene() = default;
-    virtual ~Scene() = default;
+    ~Scene() override = default;
     Scene(const Scene&) = delete;
     Scene(Scene&&) = delete;
     Scene& operator=(const Scene&) = delete;
@@ -20,22 +21,24 @@ public:
     virtual void init() {}
     virtual void update();
     virtual void draw();
-    virtual void on_mouse_button_down(const Event::MouseButton& event);
-    virtual void on_mouse_button_up(const Event::MouseButton& event);
-    virtual void on_mouse_move(const Event::MouseMove& event);
-    virtual void on_key_pressed(const Event::KeyboardButton& event);
-    virtual void on_key_released(const Event::KeyboardButton& event);
-    virtual void on_mouse_wheel(const Event::MouseWheel& event);
-    virtual void on_window_resize(const Event::WindowResize& event);
+    void on_mouse_button_down(const Event::MouseButton& event) override;
+    void on_mouse_button_up(const Event::MouseButton& event) override;
+    void on_mouse_move(const Event::MouseMove& event) override;
+    void on_key_pressed(const Event::KeyboardButton& event) override;
+    void on_key_released(const Event::KeyboardButton& event) override;
+    void on_mouse_wheel(const Event::MouseWheel& event) override;
+    void on_window_resize(const Event::WindowResize& event) override;
 
     using UP = std::unique_ptr<Scene>;
 
 protected:
-    template<typename T, typename... Args>
-    std::shared_ptr<T> create_scene_object(Args&&... args) requires std::derived_from<T, SceneObject>;
+    template<typename T, typename... Args> std::shared_ptr<T> create_scene_object(Args&&... args) requires std::derived_from<T, SceneObject>;
+    template<typename T, typename... Args> std::shared_ptr<T> create_widget(Args&&... args) requires std::derived_from<T, GuiWidget>;
+    void add_to_ui(const GuiWidget::SP& widget);
 
 private:
     std::vector<SceneObject::SP> m_scene_objects;
+    GuiManager m_gui_manager{};
 };
 
 #include "Engine/Scenes/Scene.inl"

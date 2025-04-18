@@ -71,6 +71,6 @@ private:
     static constexpr bool is_event_subtype = is_in_parameter_pack<T>(static_cast<decltype(&m_data)>(nullptr));
 };
 
-#include "Engine/Event.inl"
+#include "Engine/Events/Event.inl"
 
 #endif // ENGINE_EVENT_HPP

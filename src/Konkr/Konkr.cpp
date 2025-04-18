@@ -8,18 +8,21 @@
 Konkr::Konkr()
 {
     m_is_init = sdl::init();
-    m_game_sprite_sheet = Texture::load_image(constants::path_sprite_sheet);
+    m_game_sprite_sheet = Texture::load_image(constants::path_game_sprite_sheet);
+    m_ui_sprite_sheet = Texture::load_image(constants::path_ui_sprite_sheet);
     m_window_manager = std::make_unique<WindowManager>();
     m_scene_manager = std::make_unique<SceneManager>();
     m_time_manager = std::make_unique<TimeManager>();
     m_event_manager = std::make_unique<EventManager>();
-    m_sprite_manager = std::make_unique<SpriteManager>();
-    m_sprite_manager->load_sprites(m_game_sprite_sheet, constants::sprite_rects);
+    m_resource_manager = std::make_unique<ResourceManager>();
+    m_resource_manager->load_sprites(m_game_sprite_sheet, constants::game_sprite_rects);
+    m_resource_manager->load_sprites(m_ui_sprite_sheet, constants::ui_sprite_rects);
+    m_resource_manager->load_font(constants::main_font, constants::path_font);
 }
 
 Konkr::~Konkr()
 {
-    m_sprite_manager.reset();
+    m_resource_manager.reset();
     sdl::quit();
 }
 

@@ -2,6 +2,16 @@
 
 #include "Engine/Utils/Logs.hpp"
 
+Font::Font(const std::string& path)
+{
+    m_font = TTF_OpenFont(path.c_str(), 24);
+    if (m_font == nullptr)
+    {
+        logs::error("TTF_OpenFont failed: {}", TTF_GetError());
+        return;
+    }
+}
+
 Font::~Font()
 {
     TTF_CloseFont(m_font);
