@@ -82,6 +82,9 @@ void GuiWidget::update_children_size_and_position() const
         case VerticalAlign::Center:
             new_position.y = m_position.y + (m_size.y / 2.0f - child->get_size().y / 2.0f);
             break;
+        case VerticalAlign::Bottom:
+            new_position.y = m_position.y + m_size.y - child->get_size().y;
+            break;
         }
         switch (child->m_horizontal_align)
         {

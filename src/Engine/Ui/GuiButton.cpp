@@ -7,11 +7,19 @@ void GuiButton::set_on_click_callback(std::function<void()> callback)
 
 void GuiButton::set_text(const Font::SP& font, std::string text)
 {
-    m_text = std::move(text);
-    if (m_text.empty())
-        m_text_texture = nullptr;
-    else
-        m_text_texture = font->create_text_texture(m_text, Color::White);
+    m_text.set_text(font, std::move(text));
+}
+
+void GuiButton::set_size(const Vector2f& size)
+{
+    GuiPanel::set_size(size);
+    m_text.set_size(size - m_text_padding * 2.0f);
+}
+
+void GuiButton::set_position(const Vector2f& position)
+{
+    GuiPanel::set_position(position);
+    m_text.set_position(position + m_text_padding);
 }
 
 bool GuiButton::handle_on_mouse_button_up(const Event::MouseButton& event)
@@ -20,6 +28,7 @@ bool GuiButton::handle_on_mouse_button_up(const Event::MouseButton& event)
     {
         if (m_on_click_callback)
             m_on_click_callback();
+        m_highlighted = false;
         return true;
     }
     return false;
@@ -28,6 +37,5 @@ bool GuiButton::handle_on_mouse_button_up(const Event::MouseButton& event)
 void GuiButton::draw()
 {
     GuiPanel::draw();
-    if (m_text_texture)
-        m_text_texture->draw(m_position + m_size / 2.0f - m_text_texture->get_size() / 2.0f);
+    m_text.draw();
 }

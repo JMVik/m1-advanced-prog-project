@@ -1,13 +1,16 @@
 #include "Engine/Ui/GuiText.hpp"
 
-GuiText::GuiText(Font::SP font, std::string text, const Color text_color)
-    : m_text(std::move(text)), m_font(std::move(font)), m_text_color(text_color)
+void GuiText::set_text(const Font::SP& font, std::string text)
 {
-    m_texture = m_font->create_text_texture(m_text, m_text_color);
-    m_size = m_texture->get_size();
+    m_text = std::move(text);
+    if (m_text.empty())
+        m_text_texture = nullptr;
+    else
+        m_text_texture = font->create_text_texture(m_text, Color::White);
 }
 
 void GuiText::draw()
 {
-    m_texture->draw(m_position);
+    if (m_text_texture)
+        m_text_texture->draw(m_position, m_size);
 }

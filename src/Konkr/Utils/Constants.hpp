@@ -71,14 +71,12 @@ namespace sprite_names
     inline const std::string fence_W = "Fence_W";
     inline const std::string fence_E = "Fence_E";
 
-    inline const std::string ui_rect_depth_red = "UI_Rect_Depth_Red";
-    inline const std::string ui_rect_red = "UI_Rect_Red";
-    inline const std::string ui_rect_depth_blue = "UI_Rect_Depth_Blue";
-    inline const std::string ui_rect_blue = "UI_Rect_Blue";
-    inline const std::string ui_rect_depth_white = "UI_Rect_Depth_White";
-    inline const std::string ui_rect_white = "UI_Rect_White";
-    inline const std::string ui_square_grey = "UI_Square_Grey";
-    inline const std::string ui_16_9_grey = "UI_16_9_Grey";
+    inline const std::string ui_red_button_depth = "UI_Rect_Depth_Red";
+    inline const std::string ui_red_button = "UI_Rect_Red";
+    inline const std::string ui_blue_button_depth = "UI_Rect_Depth_Blue";
+    inline const std::string ui_blue_button = "UI_Rect_Blue";
+    inline const std::string ui_blue_button_highlighted = "UI_Rect_Blue_Highlighted";
+    inline const std::string ui_grey_panel = "UI_16_9_Grey";
 
     const std::string& from_sprite_type(SpriteType type);
     const std::string& from_hex_direction(HexDirection direction);
@@ -142,14 +140,12 @@ namespace constants
 
     const std::unordered_map<std::string, Recti> ui_sprite_rects = 
     {
-        { sprite_names::ui_rect_depth_red,   Recti {0  , 0  , 192, 64 } },
-        { sprite_names::ui_rect_red,         Recti {192, 0  , 192, 64 } },
-        { sprite_names::ui_rect_depth_blue,  Recti {0  , 64 , 192, 64 } },
-        { sprite_names::ui_rect_blue,        Recti {192, 64 , 192, 64 } },
-        { sprite_names::ui_rect_depth_white, Recti {0  , 128, 192, 64 } },
-        { sprite_names::ui_rect_white,       Recti {192, 128, 192, 64 } },
-        { sprite_names::ui_square_grey,      Recti {384, 0  , 128, 128} },
-        { sprite_names::ui_16_9_grey,        Recti {512, 0  , 256, 144} },
+        { sprite_names::ui_red_button_depth,        Recti {0  , 0  , 192, 64 } },
+        { sprite_names::ui_red_button,              Recti {192, 0  , 192, 64 } },
+        { sprite_names::ui_blue_button_depth,       Recti {0  , 64 , 192, 64 } },
+        { sprite_names::ui_blue_button,             Recti {192, 64 , 192, 64 } },
+        { sprite_names::ui_blue_button_highlighted, Recti {192, 128, 192, 64 } },
+        { sprite_names::ui_grey_panel,              Recti {512, 0  , 256, 144} },
     };
 } // namespace constants
 

@@ -8,22 +8,21 @@
 #include "Engine/Graphics/Font.hpp"
 #include "Engine/Graphics/Color.hpp"
 
-class GuiText final : public GuiWidget
+class GuiText : public GuiWidget
 {
 public:
-    explicit GuiText(Font::SP font, std::string text, Color text_color = {255, 255, 255, 255});
-
-    void draw() override;
-
-    [[nodiscard]] const Vector2f& get_size() const override { return m_texture->get_size(); }
+    GuiText() = default;
 
     using SP = std::shared_ptr<GuiText>;
 
+    void set_text(const Font::SP& font, std::string text);
+
+    void draw() override;
+
 protected:
     std::string m_text;
-    Font::SP m_font = nullptr;
     Color m_text_color;
-    Texture::SP m_texture = nullptr;
+    Texture::SP m_text_texture = nullptr;
 };
 
 #endif // ENGINE_GUI_TEXT_HPP

@@ -10,15 +10,17 @@
 void MenuScene::init()
 {
     const GuiPanel::SP panel = create_widget<GuiPanel>();
-    panel->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_16_9_grey));
-    panel->set_pref_size({640, 360});
+    panel->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_grey_panel));
+    panel->set_pref_size({ 640, 360 });
     panel->set_align(VerticalAlign::Center, HorizontalAlign::Center);
 
     const GuiButton::SP button = create_widget<GuiButton>();
-    button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_rect_blue));
+    button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
+    button->set_background_texture_highlighted(ResourceManager::get_sprite(sprite_names::ui_blue_button_highlighted));
     button->set_align(VerticalAlign::Center, HorizontalAlign::Center);
-    button->set_pref_size({288, 96});
+    button->set_pref_size({ 288, 96 });
     button->set_text(ResourceManager::get_font(constants::main_font), "Start Game");
+    button->set_text_padding({ 20, 20 });
     button->set_on_click_callback([] { SceneManager::change_scene(1); });
     panel->add_widget(button);
 
