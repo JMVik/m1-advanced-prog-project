@@ -3,6 +3,7 @@
 #include <algorithm>
 
 #include "Engine/Managers/WindowManager.hpp"
+#include "Engine/Utils/Logs.hpp"
 
 void GuiWidget::set_position(const Vector2f& position)
 {
@@ -34,28 +35,36 @@ bool GuiWidget::contains(const Vector2f& point) const
            point.y >= m_position.y && point.y <= m_position.y + m_size.y;
 }
 
-bool GuiWidget::handle_on_mouse_move(const Event::MouseMove& event)
+bool GuiWidget::is_on_interactable_element(const Vector2f& point) const
 {
-    return std::ranges::any_of(m_children, [&event](const SP& child)
+    if (m_interactable && contains(point))
+        return true;
+
+    return std::ranges::any_of(m_children, [&point](const SP& child)
     {
-        return child->handle_on_mouse_move(event);
+        return child->is_on_interactable_element(point);
     });
 }
 
-bool GuiWidget::handle_on_mouse_button_down(const Event::MouseButton& event)
+void GuiWidget::on_mouse_move(const Event::MouseMove& event)
 {
-    return std::ranges::any_of(m_children, [&event](const SP& child)
-    {
-        return child->handle_on_mouse_button_down(event);
-    });
+    for (const SP& child : m_children)
+        child->on_mouse_move(event);
+    m_highlighted = false;
+    if (contains(event.position.cast<float>()))
+        m_highlighted = true;
 }
 
-bool GuiWidget::handle_on_mouse_button_up(const Event::MouseButton& event)
+void GuiWidget::on_mouse_button_down(const Event::MouseButton& event)
 {
-    return std::ranges::any_of(m_children, [&event](const SP& child)
-    {
-        return child->handle_on_mouse_button_up(event);
-    });
+    for (const SP& child : m_children)
+        child->on_mouse_button_down(event);
+}
+
+void GuiWidget::on_mouse_button_up(const Event::MouseButton& event)
+{
+    for (const SP& child : m_children)
+        child->on_mouse_button_up(event);
 }
 
 void GuiWidget::add_widget(const SP& widget)

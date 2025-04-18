@@ -8,18 +8,20 @@
 #include "Engine/Ui/GuiText.hpp"
 #include "Engine/Graphics/Font.hpp"
 
-class GuiButton : public GuiPanel
+class GuiButton : public GuiWidget
 {
 public:
     GuiButton() = default;
 
     void set_size(const Vector2f& size) override;
     void set_position(const Vector2f& position) override;
-    void set_on_click_callback(std::function<void()> callback);
-    void set_text(const Font::SP& font, std::string text);
-    void set_text_padding(const Vector2f& padding) { m_text_padding = padding; }
+    virtual void set_on_click_callback(std::function<void()> callback);
+    virtual void set_text(const Font::SP& font, std::string text);
+    virtual void set_text_padding(const Vector2f& padding) { m_text_padding = padding; }
+    virtual void set_background_texture(Texture::SP texture) { m_background_texture = std::move(texture); }
+    virtual void set_background_texture_highlighted(Texture::SP sp) { m_background_texture_highlighted = std::move(sp); }
 
-    bool handle_on_mouse_button_up(const Event::MouseButton& event) override;
+    void on_mouse_button_up(const Event::MouseButton& event) override;
 
     void draw() override;
 
@@ -29,6 +31,8 @@ protected:
     std::function<void()> m_on_click_callback = nullptr;
     GuiText m_text;
     Vector2f m_text_padding{ 10.0f, 10.0f };
+    Texture::SP m_background_texture = nullptr;
+    Texture::SP m_background_texture_highlighted = nullptr;
 };
 
 #endif // ENGINE_GUI_BUTTON_HPP

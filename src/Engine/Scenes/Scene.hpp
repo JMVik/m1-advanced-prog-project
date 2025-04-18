@@ -8,7 +8,7 @@
 #include "Engine/Scenes/SceneObject.hpp"
 #include "Engine/Managers/GuiManager.hpp"
 
-class Scene : public IEventHandler
+class Scene : IEventHandler
 {
 public:
     Scene() = default;
@@ -21,13 +21,6 @@ public:
     virtual void init() {}
     virtual void update();
     virtual void draw();
-    void on_mouse_button_down(const Event::MouseButton& event) override;
-    void on_mouse_button_up(const Event::MouseButton& event) override;
-    void on_mouse_move(const Event::MouseMove& event) override;
-    void on_key_pressed(const Event::KeyboardButton& event) override;
-    void on_key_released(const Event::KeyboardButton& event) override;
-    void on_mouse_wheel(const Event::MouseWheel& event) override;
-    void on_window_resize(const Event::WindowResize& event) override;
 
     using UP = std::unique_ptr<Scene>;
 
@@ -37,8 +30,18 @@ protected:
     void add_to_ui(const GuiWidget::SP& widget);
 
 private:
+    void on_mouse_button_down(const Event::MouseButton& event) override;
+    void on_mouse_button_up(const Event::MouseButton& event) override;
+    void on_mouse_move(const Event::MouseMove& event) override;
+    void on_key_pressed(const Event::KeyboardButton& event) override;
+    void on_key_released(const Event::KeyboardButton& event) override;
+    void on_mouse_wheel(const Event::MouseWheel& event) override;
+    void on_window_resize(const Event::WindowResize& event) override;
+
     std::vector<SceneObject::SP> m_scene_objects;
     GuiManager m_gui_manager{};
+
+    friend class SceneManager;
 };
 
 #include "Engine/Scenes/Scene.inl"

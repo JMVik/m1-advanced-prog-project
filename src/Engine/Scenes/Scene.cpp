@@ -27,23 +27,26 @@ void Scene::on_key_released(const Event::KeyboardButton& event)
 
 void Scene::on_mouse_button_down(const Event::MouseButton& event)
 {
-    if (!m_gui_manager.handle_on_mouse_button_down(event))
+    m_gui_manager.on_mouse_button_down(event);
+    if (!m_gui_manager.is_on_interactable_ui_element(event.position.cast<float>()))
         for (const SceneObject::SP& scene_object : m_scene_objects)
             scene_object->on_mouse_button_down(event);
 }
 
 void Scene::on_mouse_button_up(const Event::MouseButton& event)
 {
-    if (!m_gui_manager.handle_on_mouse_button_up(event))
+    m_gui_manager.on_mouse_button_up(event);
+    if (!m_gui_manager.is_on_interactable_ui_element(event.position.cast<float>()))
         for (const SceneObject::SP& scene_object : m_scene_objects)
             scene_object->on_mouse_button_up(event);
 }
 
 void Scene::on_mouse_move(const Event::MouseMove& event)
 {
-    if (!m_gui_manager.handle_on_mouse_move(event))
+    m_gui_manager.on_mouse_move(event);
+    if (!m_gui_manager.is_on_interactable_ui_element(event.position.cast<float>()))
         for (const SceneObject::SP& scene_object : m_scene_objects)
-            scene_object->on_mouse_move(event);
+            scene_object->on_mouse_move(event);        
 }
 
 void Scene::on_mouse_wheel(const Event::MouseWheel& event)

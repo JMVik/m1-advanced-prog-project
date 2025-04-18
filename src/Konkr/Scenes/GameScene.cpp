@@ -40,29 +40,3 @@ void GameScene::draw()
 {
     Scene::draw();
 }
-
-void GameScene::on_mouse_button_down(const Event::MouseButton& event)
-{
-    Scene::on_mouse_button_down(event);
-    logs::message("Mouse pressed: {} {}", event.position.x, event.position.y);
-}
-
-void GameScene::on_mouse_button_up(const Event::MouseButton& event)
-{
-    Scene::on_mouse_button_up(event);
-    logs::message("Mouse released: {} {}", event.position.x, event.position.y);
-}
-
-void GameScene::on_key_pressed(const Event::KeyboardButton& event)
-{
-    Scene::on_key_pressed(event);
-    logs::message("Key pressed: {}", engine_utils::keyboard_key_to_string(event.key));
-    if (event.key == Keyboard::Key::G)
-        SceneManager::change_scene(0);
-}
-
-void GameScene::on_mouse_wheel(const Event::MouseWheel& event)
-{
-    Scene::on_mouse_wheel(event);
-    logs::message("Mouse wheel: {}", event.vertical_delta);
-}

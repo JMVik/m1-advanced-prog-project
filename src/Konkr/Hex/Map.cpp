@@ -68,7 +68,7 @@ void Map::on_window_resize(const Event::WindowResize& event)
 
 std::optional<HexTile::REF> Map::get_hex_by_screen_coords(const Vector2i& mouse_pos)
 {
-    const Vector2f point = (mouse_pos.cast<float>() - m_map_offset - m_map_origin) / m_hex_size;
+    const Vector2f point = (mouse_pos.cast<float>() + m_map_offset - m_map_origin) / m_hex_size;
 
     const float q = std::numbers::sqrt3_v<float> / 3.0f * point.x - 1.0f / 3.0f * point.y;
     const float r = 2.0f / 3.0f * point.y;

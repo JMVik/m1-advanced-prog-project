@@ -5,19 +5,24 @@ void GuiManager::draw()
     m_main_panel.draw();
 }
 
-bool GuiManager::handle_on_mouse_move(const Event::MouseMove& event)
+bool GuiManager::is_on_interactable_ui_element(const Vector2f& point) const
 {
-    return m_main_panel.handle_on_mouse_move(event);
+    return m_main_panel.is_on_interactable_element(point);
 }
 
-bool GuiManager::handle_on_mouse_button_down(const Event::MouseButton& event)
+void GuiManager::on_mouse_move(const Event::MouseMove& event)
 {
-    return m_main_panel.handle_on_mouse_button_down(event);
+    m_main_panel.on_mouse_move(event);
 }
 
-bool GuiManager::handle_on_mouse_button_up(const Event::MouseButton& event)
+void GuiManager::on_mouse_button_down(const Event::MouseButton& event)
 {
-    return m_main_panel.handle_on_mouse_button_up(event);
+    m_main_panel.on_mouse_button_down(event);
+}
+
+void GuiManager::on_mouse_button_up(const Event::MouseButton& event)
+{
+    m_main_panel.on_mouse_button_up(event);
 }
 
 void GuiManager::on_window_resize(const Event::WindowResize& event)

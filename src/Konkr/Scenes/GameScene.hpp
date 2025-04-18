@@ -13,11 +13,6 @@ public:
     void update() override;
     void draw() override;
 
-    void on_mouse_button_down(const Event::MouseButton& event) override;
-    void on_mouse_button_up(const Event::MouseButton& event) override;
-    void on_key_pressed(const Event::KeyboardButton& event) override;
-    void on_mouse_wheel(const Event::MouseWheel& event) override;
-
 private:
     Map::SP m_map;
     GameManager::SP m_game_manager;
