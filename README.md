@@ -22,7 +22,7 @@ mkdir -p build
 cd build
 cmake ..
 cmake --build .
-./ProgAvancee
+./Konkr
 ```
 
 ## Map format
