@@ -23,12 +23,6 @@ void GuiWidget::set_size(const Vector2f& size)
     update_children_size_and_position();
 }
 
-void GuiWidget::set_align(const VerticalAlign vertical, const HorizontalAlign horizontal)
-{
-    m_vertical_align = vertical;
-    m_horizontal_align = horizontal;
-}
-
 bool GuiWidget::contains(const Vector2f& point) const
 {
     return point.x >= m_position.x && point.x <= m_position.x + m_size.x &&
@@ -79,28 +73,74 @@ void GuiWidget::draw()
         child->draw();
 }
 
-void GuiWidget::update_children_size_and_position() const
+void GuiWidget::update_children_size() const
 {
     for (const SP& child : m_children)
     {
-        child->set_size(WindowManager::get_size().cast<float>() / child->m_size_factor);
-
-        Vector2f new_position{};
-        switch (child->m_vertical_align)
-        {
-        case VerticalAlign::Center:
-            new_position.y = m_position.y + (m_size.y / 2.0f - child->get_size().y / 2.0f);
-            break;
-        case VerticalAlign::Bottom:
-            new_position.y = m_position.y + m_size.y - child->get_size().y;
-            break;
-        }
-        switch (child->m_horizontal_align)
-        {
-        case HorizontalAlign::Center:
-            new_position.x = m_position.x + (m_size.x / 2.0f - child->get_size().x / 2.0f);
-            break;
-        }
-        child->set_position(new_position);
+        if (child->m_stretch_size != Vector2f::Zero)
+            child->set_size(m_size * child->m_stretch_size);
+        else if (child->m_size_factor != Vector2f::Zero)
+            child->set_size(WindowManager::get_size().cast<float>() / child->m_size_factor);
     }
+}
+
+void GuiWidget::update_children_position() const
+{
+    //TODO: refacto
+
+    if (m_align_items == AlignItems::Row)
+    {
+        float accumulated_height = 0.0f;
+        for (const SP& child : m_children)
+        {
+            Vector2f new_position{};
+            new_position.y = m_position.y + accumulated_height;
+            switch (child->m_horizontal_align)
+            {
+            case HorizontalAnchor::Center:
+                new_position.x = m_position.x + (m_size.x / 2.0f - child->get_size().x / 2.0f);
+                break;
+            }
+            child->set_position(new_position);
+            accumulated_height += child->get_size().y + m_items_padding.y;
+        }
+    }
+    else
+    {
+        for (const SP& child : m_children)
+        {
+            Vector2f new_position{};
+            switch (child->m_vertical_align)
+            {
+            case VerticalAnchor::Center:
+                new_position.y = m_position.y + (m_size.y / 2.0f - child->get_size().y / 2.0f);
+                break;
+            case VerticalAnchor::Bottom:
+                new_position.y = m_position.y + m_size.y - child->get_size().y;
+                break;
+            case VerticalAnchor::Top:
+                new_position.y = m_position.y;
+                break;
+            }
+            switch (child->m_horizontal_align)
+            {
+            case HorizontalAnchor::Center:
+                new_position.x = m_position.x + (m_size.x / 2.0f - child->get_size().x / 2.0f);
+                break;
+            case HorizontalAnchor::Right:
+                new_position.x = m_position.x + m_size.x - child->get_size().x;
+                break;
+            case HorizontalAnchor::Left:
+                new_position.x = m_position.x;
+                break;
+            }
+            child->set_position(new_position);
+        }
+    }
+}
+
+void GuiWidget::update_children_size_and_position() const
+{
+    update_children_size();
+    update_children_position();
 }

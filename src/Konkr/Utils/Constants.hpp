@@ -71,12 +71,13 @@ namespace sprite_names
     inline const std::string fence_W = "Fence_W";
     inline const std::string fence_E = "Fence_E";
 
-    inline const std::string ui_red_button_depth = "UI_Rect_Depth_Red";
-    inline const std::string ui_red_button = "UI_Rect_Red";
-    inline const std::string ui_blue_button_depth = "UI_Rect_Depth_Blue";
-    inline const std::string ui_blue_button = "UI_Rect_Blue";
-    inline const std::string ui_blue_button_highlighted = "UI_Rect_Blue_Highlighted";
-    inline const std::string ui_grey_panel = "UI_16_9_Grey";
+    inline const std::string ui_red_button_depth = "UiRedButtonDepth";
+    inline const std::string ui_red_button = "UiRedButton";
+    inline const std::string ui_red_button_highlighted = "UiRedButtonHighlighted";
+    inline const std::string ui_blue_button_depth = "UiBlueButtonDepth";
+    inline const std::string ui_blue_button = "UiBlueButton";
+    inline const std::string ui_blue_button_highlighted = "UiBlueButtonHighlighted";
+    inline const std::string ui_grey_panel = "UiGreyPanel";
 
     const std::string& from_sprite_type(SpriteType type);
     const std::string& from_hex_direction(HexDirection direction);
@@ -84,8 +85,8 @@ namespace sprite_names
 
 namespace constants
 {
-    inline const std::string main_font = "Kenney-Future";
-    inline const std::string path_font = RES_PATH + "/fonts/Kenney-Future.ttf";
+    inline const std::string main_font = "MainFont";
+    inline const std::string path_font = RES_PATH + "/fonts/PoetsenOne-Regular.ttf";
     inline const std::string path_game_sprite_sheet = RES_PATH + "/imgs/GameSpriteSheet.png";
     inline const std::string path_ui_sprite_sheet = RES_PATH + "/imgs/UiSpriteSheet.png";
     inline const std::string path_hex_map1 = RES_PATH + "/maps/map01.map";
@@ -102,50 +103,44 @@ namespace constants
 
     float get_sprite_decoration_factor(SpriteType sprite);
 
-    inline const std::unordered_map<std::string, Recti> game_sprite_rects
+    inline const std::unordered_map<std::string, std::pair<Recti, bool>> game_sprite_rects
     {
-          { sprite_names::tile0,             Recti {4  , 290, 120, 140} },
-
-          { sprite_names::tile1,             Recti {4  , 2  , 120, 140} },
-          { sprite_names::tile1_decoration1, Recti {132, 2  , 120, 140} },
-          { sprite_names::tile1_decoration2, Recti {260, 2  , 120, 140} },
-          { sprite_names::tower1,            Recti {0  , 720, 48 , 84 } },
-          { sprite_names::city_hall1,        Recti {0  , 816, 75 , 75 } },
-
-          { sprite_names::tile2,             Recti {4  , 146, 120, 140} },
-          { sprite_names::tower2,            Recti {48 , 720, 48 , 84 } },
-          { sprite_names::city_hall2,        Recti {80 , 816, 75 , 75 } },
-
-          { sprite_names::tile3,             Recti {132, 146, 120, 140} },
-          { sprite_names::tower3,            Recti {96 , 720, 48 , 84 } },
-          { sprite_names::city_hall3,        Recti {160, 816, 75 , 75 } },
-
-          { sprite_names::tile4,             Recti {260, 146, 120, 140} },
-          { sprite_names::tower4,            Recti {144, 720, 48 , 84 } },
-          { sprite_names::city_hall4,        Recti {240, 816, 75 , 75 } },
-
-          { sprite_names::villager,          Recti {0  , 912, 64 , 80 } },
-          { sprite_names::soldier,           Recti {80 , 912, 64 , 80 } },
-          { sprite_names::knight,            Recti {160, 912, 80 , 80 } },
-
-          { sprite_names::hightlighted,      Recti {644, 354, 120, 140} },
-
-          { sprite_names::fence_NW,          Recti {388, 2  , 120, 140} },
-          { sprite_names::fence_NE,          Recti {516, 2  , 120, 140} },
-          { sprite_names::fence_W,           Recti {644, 2  , 120, 140} },
-          { sprite_names::fence_SE,          Recti {388, 146, 120, 140} },
-          { sprite_names::fence_SW,          Recti {516, 146, 120, 140} },
-          { sprite_names::fence_E,           Recti {644, 146, 120, 140} },
+          { sprite_names::tile0,             { Recti {4  , 290, 120, 140}, false } },
+          { sprite_names::tile1,             { Recti {4  , 2  , 120, 140}, false } },
+          { sprite_names::tile1_decoration1, { Recti {132, 2  , 120, 140}, false } },
+          { sprite_names::tile1_decoration2, { Recti {260, 2  , 120, 140}, false } },
+          { sprite_names::tower1,            { Recti {0  , 720, 48 , 84 }, true  } },
+          { sprite_names::city_hall1,        { Recti {0  , 816, 75 , 75 }, true  } },
+          { sprite_names::tile2,             { Recti {4  , 146, 120, 140}, false } },
+          { sprite_names::tower2,            { Recti {48 , 720, 48 , 84 }, true  } },
+          { sprite_names::city_hall2,        { Recti {80 , 816, 75 , 75 }, true  } },
+          { sprite_names::tile3,             { Recti {132, 146, 120, 140}, false } },
+          { sprite_names::tower3,            { Recti {96 , 720, 48 , 84 }, true  } },
+          { sprite_names::city_hall3,        { Recti {160, 816, 75 , 75 }, true  } },
+          { sprite_names::tile4,             { Recti {260, 146, 120, 140}, false } },
+          { sprite_names::tower4,            { Recti {144, 720, 48 , 84 }, true  } },
+          { sprite_names::city_hall4,        { Recti {240, 816, 75 , 75 }, true  } },
+          { sprite_names::villager,          { Recti {0  , 912, 64 , 80 }, true  } },
+          { sprite_names::soldier,           { Recti {80 , 912, 64 , 80 }, true  } },
+          { sprite_names::knight,            { Recti {160, 912, 80 , 80 }, true  } },
+          { sprite_names::hightlighted,      { Recti {644, 354, 120, 140}, true  } },
+          { sprite_names::fence_NW,          { Recti {388, 2  , 120, 140}, true  } },
+          { sprite_names::fence_NE,          { Recti {516, 2  , 120, 140}, true  } },
+          { sprite_names::fence_W,           { Recti {644, 2  , 120, 140}, true  } },
+          { sprite_names::fence_SE,          { Recti {388, 146, 120, 140}, true  } },
+          { sprite_names::fence_SW,          { Recti {516, 146, 120, 140}, true  } },
+          { sprite_names::fence_E,           { Recti {644, 146, 120, 140}, true  } },
     };
 
-    const std::unordered_map<std::string, Recti> ui_sprite_rects = 
+    const std::unordered_map<std::string, std::pair<Recti, bool>> ui_sprite_rects = 
     {
-        { sprite_names::ui_red_button_depth,        Recti {0  , 0  , 192, 64 } },
-        { sprite_names::ui_red_button,              Recti {192, 0  , 192, 64 } },
-        { sprite_names::ui_blue_button_depth,       Recti {0  , 64 , 192, 64 } },
-        { sprite_names::ui_blue_button,             Recti {192, 64 , 192, 64 } },
-        { sprite_names::ui_blue_button_highlighted, Recti {192, 128, 192, 64 } },
-        { sprite_names::ui_grey_panel,              Recti {512, 0  , 256, 144} },
+        { sprite_names::ui_red_button_depth,        { Recti {0  , 0  , 192, 64 }, true } },
+        { sprite_names::ui_red_button,              { Recti {192, 0  , 192, 64 }, true } },
+        { sprite_names::ui_red_button_highlighted,  { Recti {192, 64 , 192, 64 }, true } },
+        { sprite_names::ui_blue_button_depth,       { Recti {0  , 128, 192, 64 }, true } },
+        { sprite_names::ui_blue_button,             { Recti {192, 128, 192, 64 }, true } },
+        { sprite_names::ui_blue_button_highlighted, { Recti {192, 192, 192, 64 }, true } },
+        { sprite_names::ui_grey_panel,              { Recti {512, 0  , 256, 144}, true } },
     };
 } // namespace constants
 

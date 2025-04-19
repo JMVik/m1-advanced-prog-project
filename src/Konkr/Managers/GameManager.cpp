@@ -17,22 +17,22 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const HexTile& fro
 {
     HexContainer& hexes = m_map->get_map();
 
-    // First, get all the hexes that the player owns 
+    // First, get all the hexes that the player owns.
     std::vector<HexTile::REF> possibles_hex_moves = hexes.get_player_hexes(m_player_playing);
 
-    // Remove the hexes that are not reachable from the "from" hex
+    // Remove the hexes that are not reachable from the "from" hex.
     std::erase_if(possibles_hex_moves, [this, &from](const HexTile::REF& hex_ref)
     {
         return !path_exist_between(from, hex_ref.get());
     });
 
-    // For every possible hex move, get the neighbors that are not already in possibles_hex_moves and check if they are valid for a move
+    // For every possible hex move, get the neighbors that are not already in possibles_hex_moves and check if they are valid for a move.
     std::vector<HexTile::REF> hex_to_add{};
     for (HexTile::REF& possible_hex_move_ref : possibles_hex_moves)
     {
         std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(possible_hex_move_ref.get(), [&possibles_hex_moves, this](HexTile& neighbor)
         {
-            // The neighbor is valid for a move if it is not already in possibles_hex_moves, is a territory and is not owned by the player
+            // The neighbor is valid for a move if it is not already in possibles_hex_moves, is a territory and is not owned by the player.
             if (engine_utils::contains(possibles_hex_moves, [&neighbor](const HexTile::REF& hex_ref) { return hex_ref.get() == neighbor; }))
                 return false;
 
@@ -49,7 +49,7 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const HexTile& fro
     }
     possibles_hex_moves.insert(possibles_hex_moves.end(), hex_to_add.begin(), hex_to_add.end());
 
-    // Remove the hexes that the player own
+    // Remove the hexes that the player own.
     std::erase_if(possibles_hex_moves, [&from](const HexTile::REF& hex_ref)
     {
         return hex_ref.get().get_player() == from.get_player();
@@ -62,7 +62,7 @@ void GameManager::move_decoration(HexTile& from, HexTile& to) const
 {
     if (to.has_building())
     {
-        // If the tile has a building, we need to remove the fences of the neighbors that are owned by the player of the "to" tile
+        // If the tile has a building, we need to remove the fences of the neighbors that are owned by the player of the "to" tile.
         std::vector<HexTile::REF> neighbors = m_map->get_map().get_neighbors_if(to, [&to](const HexTile& hex)
         {
             return hex.get_player() == to.get_player();
@@ -132,7 +132,7 @@ void GameManager::compute_fences() const
     const std::vector<HexTile::REF> hexes_with_building = hexes.get_hexes_if([](const HexTile& hex) { return hex.has_building(); });
     for (const HexTile::REF& hex_with_building_ref : hexes_with_building)
     {
-        // Get the neighbors of the building and owned by the player
+        // Get the neighbors of the building and owned by the player.
         std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(hex_with_building_ref.get(), [&hex_with_building_ref](const HexTile& neighbor)
         {
             if (neighbor.get_player() != hex_with_building_ref.get().get_player())
@@ -147,7 +147,7 @@ void GameManager::compute_fences() const
             neighbor_ref.get().safe = true;
     }
 
-    // For every hex that are tagged "safe", check for every direction if the neighbor is safe or not. If it's the case then, we don't have to put a fence
+    // For every hex that are tagged "safe", check for every direction if the neighbor is safe or not. If it's the case then, we don't have to put a fence.
     const std::vector<HexTile::REF> hexes_safe = hexes.get_hexes_if([](const HexTile& hex) { return hex.safe; });
     for (const HexTile::REF& hex_ref : hexes_safe)
     {

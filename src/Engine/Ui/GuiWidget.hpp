@@ -6,7 +6,7 @@
 
 #include "Engine/Events/Event.hpp"
 #include "Engine/Math/Math.hpp"
-#include "Engine/Ui/Align.hpp"
+#include "Engine/Ui/GuiEnums.hpp"
 
 class GuiWidget
 {
@@ -21,11 +21,16 @@ public:
     using SP = std::shared_ptr<GuiWidget>;
 
     virtual void set_position(const Vector2f& position);
-    virtual void set_align(VerticalAlign vertical, HorizontalAlign horizontal);
+    virtual void set_anchor(const VerticalAnchor vertical, const HorizontalAnchor horizontal) { m_vertical_align = vertical; m_horizontal_align = horizontal; }
+    virtual void set_vertical_anchor(const VerticalAnchor vertical) { m_vertical_align = vertical; }
+    virtual void set_horizontal_anchor(const HorizontalAnchor horizontal) { m_horizontal_align = horizontal; }
+    virtual void set_align_items(const AlignItems alignment) { m_align_items = alignment; }
     virtual void set_pref_size(const Vector2f& size);
     virtual void set_size(const Vector2f& size);
-    void set_name(std::string name) { m_name = std::move(name); }
-    [[nodiscard]] const std::string& get_name() const { return m_name; }
+    virtual void set_stretch(const Vector2f& stretch_size) { m_stretch_size = stretch_size; }
+    virtual void set_vertical_stretch_size(const float stretch_size) { m_stretch_size.y = stretch_size; }
+    virtual void set_horizontal_stretch_size(const float stretch_size) { m_stretch_size.x = stretch_size; }
+    virtual void set_items_padding(const Vector2f& items_padding) { m_items_padding = items_padding; }
     [[nodiscard]] virtual const Vector2f& get_position() const { return m_position; }
     [[nodiscard]] virtual const Vector2f& get_size() const { return m_size; }
     [[nodiscard]] virtual bool contains(const Vector2f& point) const;
@@ -42,16 +47,20 @@ public:
 protected:
     Vector2f m_position;
     Vector2f m_size;
-    Vector2f m_size_factor;
+    Vector2f m_size_factor = Vector2f::Zero;
+    Vector2f m_stretch_size = Vector2f::Zero;
+    Vector2f m_items_padding = Vector2f::Zero;
     bool m_interactable = true;
     bool m_highlighted = false;
-    std::string m_name;
     std::vector<SP> m_children;
     GuiWidget* m_parent = nullptr;
-    VerticalAlign m_vertical_align = VerticalAlign::Float;
-    HorizontalAlign m_horizontal_align = HorizontalAlign::Float;
+    VerticalAnchor m_vertical_align = VerticalAnchor::Top;
+    HorizontalAnchor m_horizontal_align = HorizontalAnchor::Left;
+    AlignItems m_align_items = AlignItems::None;
 
 private:
+    void update_children_size() const;
+    void update_children_position() const;
     void update_children_size_and_position() const;
 };
 

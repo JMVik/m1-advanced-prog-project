@@ -18,7 +18,6 @@ namespace engine_utils
     {
         return std::ranges::find_if(vec, pred) != vec.end();
     }
-
 } // namespace utils
 
 #endif // ENGINE_UTILS_HPP

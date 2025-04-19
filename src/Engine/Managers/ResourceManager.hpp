@@ -14,7 +14,7 @@ public:
     static const Texture::SP& get_sprite(const std::string& name);
     static const Font::SP& get_font(const std::string& name);
 
-    void load_sprites(const Texture::SP& sprite_sheet, const std::unordered_map<std::string, Recti>& sprite_rects);
+    void load_sprites(const Texture::SP& sprite_sheet, const std::unordered_map<std::string, std::pair<Recti, bool>>& sprite_rects);
     void load_font(const std::string& name, const std::string& path);
 
     using UP = std::unique_ptr<ResourceManager>;

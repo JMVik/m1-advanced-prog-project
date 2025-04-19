@@ -6,7 +6,10 @@ void GuiText::set_text(const Font::SP& font, std::string text)
     if (m_text.empty())
         m_text_texture = nullptr;
     else
+    {
         m_text_texture = font->create_text_texture(m_text, Color::White);
+        m_size = m_text_texture->get_size();
+    }
 }
 
 void GuiText::draw()

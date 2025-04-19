@@ -120,7 +120,6 @@ void Map::draw_hex(const HexTile& hex) const
     };
     const Texture::SP& sprite_tile = hex.get_sprite_tile();
     sprite_tile->draw(pixel_top_left, size);
-
     if (hex.has_foreground())
     {
         const Texture::SP& sprite_decoration = hex.get_sprite_decoration();

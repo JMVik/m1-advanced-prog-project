@@ -9,6 +9,7 @@ public:
     EventManager();
 
     static bool close_app_asked();
+    static void close_window();
 
     void poll_events();
 

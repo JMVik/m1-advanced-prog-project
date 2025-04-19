@@ -4,7 +4,8 @@
 
 Font::Font(const std::string& path)
 {
-    m_font = TTF_OpenFont(path.c_str(), 24);
+    m_font = TTF_OpenFont(path.c_str(), 72);
+    TTF_SetFontHinting(m_font, TTF_HINTING_LIGHT);
     if (m_font == nullptr)
     {
         logs::error("TTF_OpenFont failed: {}", TTF_GetError());
@@ -19,7 +20,7 @@ Font::~Font()
 
 Texture::SP Font::create_text_texture(const std::string& text, const Color color) const
 {
-    SDL_Surface* surface = TTF_RenderText_Solid(m_font, text.c_str(), SDL_Color { color.r, color.g, color.b, color.a });
+    SDL_Surface* surface = TTF_RenderText_Blended(m_font, text.c_str(), SDL_Color { color.r, color.g, color.b, color.a });
     if (surface == nullptr)
     {
         logs::error("TTF_RenderText_Solid failed: {}", TTF_GetError());

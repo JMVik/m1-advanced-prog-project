@@ -13,6 +13,7 @@ void Timer::update()
     if (m_time >= m_delay)
     {
         m_time = 0.0f;
-        m_callback();
+        if (m_callback)
+            m_callback();
     }
 }

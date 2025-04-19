@@ -1,5 +1,7 @@
 #include "Engine/Scenes/Scene.hpp"
 
+#include "Engine/Managers/EventManager.hpp"
+
 void Scene::update()
 {
     for (const SceneObject::SP& scene_object : m_scene_objects)
@@ -11,6 +13,11 @@ void Scene::draw()
     for (const SceneObject::SP& scene_object : m_scene_objects)
         scene_object->draw();
     m_gui_manager.draw();
+}
+
+void Scene::quit_game()
+{
+    EventManager::close_window();
 }
 
 void Scene::on_key_pressed(const Event::KeyboardButton& event)

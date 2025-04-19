@@ -34,7 +34,6 @@ void GameInteractionManager::draw()
 
 void GameInteractionManager::on_left_mouse_button_down(const Event::MouseButton& event)
 {
-    logs::message("GIM");
     m_from_hex = m_map->get_hex_by_screen_coords(event.position);
     if (!m_from_hex.has_value())
         return;

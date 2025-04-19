@@ -1,8 +1,6 @@
 #ifndef ENGINE_GUI_BUTTON_HPP
 #define ENGINE_GUI_BUTTON_HPP
 
-#include "Engine/Ui/GuiPanel.hpp"
-
 #include <functional>
 
 #include "Engine/Ui/GuiText.hpp"
@@ -27,12 +25,13 @@ public:
 
     using SP = std::shared_ptr<GuiButton>;
 
-protected:
+private:
     std::function<void()> m_on_click_callback = nullptr;
     GuiText m_text;
     Vector2f m_text_padding{ 10.0f, 10.0f };
     Texture::SP m_background_texture = nullptr;
     Texture::SP m_background_texture_highlighted = nullptr;
+    const Vector2f s_text_offset_fix{ 0, -5 };
 };
 
 #endif // ENGINE_GUI_BUTTON_HPP

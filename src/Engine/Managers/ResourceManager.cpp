@@ -14,19 +14,22 @@ ResourceManager::ResourceManager()
     s_instance = this;
 }
 
-void ResourceManager::load_sprites(const Texture::SP& sprite_sheet, const std::unordered_map<std::string, Recti>& sprite_rects)
+void ResourceManager::load_sprites(const Texture::SP& sprite_sheet, const std::unordered_map<std::string, std::pair<Recti, bool>>& sprite_rects)
 {
-    for (const auto& [name, rect] : sprite_rects)
+    for (const auto& [name, pair] : sprite_rects)
     {
+        const auto& [rect, need_antialiasing] = pair;
+        if (!need_antialiasing)
+            SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "0");
         SDL_Rect sdl_rect = { rect.x, rect.y, rect.w, rect.h };
         SDL_Texture* texture = sdl::extract_texture_from_texture(sprite_sheet->get_texture(), sdl_rect);
-        SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND);
         if (texture == nullptr)
         {
             logs::error("Failed to create texture for sprite: {}", name);
             continue;
         }
         m_sprites[name] = std::make_shared<Texture>(texture);
+        SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "1");
     }
 }
 

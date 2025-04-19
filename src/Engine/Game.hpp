@@ -1,0 +1,35 @@
+#ifndef ENGINE_GAME_HPP
+#define ENGINE_GAME_HPP
+
+#include "Engine/Managers/EventManager.hpp"
+#include "Engine/Managers/SceneManager.hpp"
+#include "Engine/Managers/TimeManager.hpp"
+#include "Engine/Managers/WindowManager.hpp"
+#include "Engine/Managers/ResourceManager.hpp"
+
+class Game
+{
+public:
+    Game();
+    virtual ~Game();
+    Game(const Game&) = delete;
+    Game(Game&&) = delete;
+    Game& operator=(const Game&) = delete;
+    Game& operator=(Game&&) = delete;
+
+    [[nodiscard]] int run();
+
+    virtual void game_frame(){}
+
+protected:
+    ResourceManager::UP m_resource_manager = nullptr;
+    SceneManager::UP m_scene_manager = nullptr;
+
+private:
+    bool m_is_init = false;
+    WindowManager::UP m_window_manager = nullptr;
+    TimeManager::UP m_time_manager = nullptr;
+    EventManager::UP m_event_manager = nullptr;
+};
+
+#endif // ENGINE_GAME_HPP

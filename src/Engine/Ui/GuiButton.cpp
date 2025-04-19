@@ -19,7 +19,7 @@ void GuiButton::set_size(const Vector2f& size)
 void GuiButton::set_position(const Vector2f& position)
 {
     GuiWidget::set_position(position);
-    m_text.set_position(position + m_text_padding);
+    m_text.set_position(position + m_text_padding + s_text_offset_fix);
 }
 
 void GuiButton::on_mouse_button_up(const Event::MouseButton& event)

@@ -98,3 +98,8 @@ bool EventManager::close_app_asked()
 {
     return s_instance->m_close_app_asked;
 }
+
+void EventManager::close_window()
+{
+    s_instance->m_close_app_asked = true;
+}

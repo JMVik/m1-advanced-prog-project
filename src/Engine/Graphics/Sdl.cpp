@@ -35,6 +35,8 @@ bool sdl::init()
         return false;
     }
 
+    SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "1");
+
     if (TTF_Init() < 0)
     {
         logs::error("TTF_Init failed: {}", TTF_GetError());
@@ -73,6 +75,7 @@ SDL_Texture* sdl::extract_texture_from_texture(SDL_Texture* texture, const SDL_R
     SDL_SetRenderTarget(g_renderer, new_texture);
     SDL_RenderCopy(g_renderer, texture, &rect, nullptr);
     SDL_SetRenderTarget(g_renderer, nullptr);
+    SDL_SetTextureBlendMode(new_texture, SDL_BLENDMODE_BLEND);
     return new_texture;
 }
 

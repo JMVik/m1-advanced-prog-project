@@ -21,12 +21,13 @@ public:
     virtual void init() {}
     virtual void update();
     virtual void draw();
+    static void quit_game();
 
     using UP = std::unique_ptr<Scene>;
 
 protected:
-    template<typename T, typename... Args> std::shared_ptr<T> create_scene_object(Args&&... args) requires std::derived_from<T, SceneObject>;
-    template<typename T, typename... Args> std::shared_ptr<T> create_widget(Args&&... args) requires std::derived_from<T, GuiWidget>;
+    template<typename T, typename... Args> requires(std::derived_from<T, SceneObject>) std::shared_ptr<T> create_scene_object(Args&&... args) ;
+    template<typename T, typename... Args> requires(std::derived_from<T, GuiWidget>) std::shared_ptr<T> create_widget(Args&&... args);
     void add_to_ui(const GuiWidget::SP& widget);
 
 private:
