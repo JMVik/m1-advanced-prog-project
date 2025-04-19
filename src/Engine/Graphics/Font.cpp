@@ -4,7 +4,7 @@
 
 Font::Font(const std::string& path)
 {
-    m_font = TTF_OpenFont(path.c_str(), 72);
+    m_font = TTF_OpenFont(path.c_str(), 96);
     TTF_SetFontHinting(m_font, TTF_HINTING_LIGHT);
     if (m_font == nullptr)
     {

@@ -60,6 +60,7 @@ protected:
 
 private:
     void update_children_size() const;
+    [[nodiscard]] float compute_total_children_height() const;
     void update_children_position() const;
     void update_children_size_and_position() const;
 };

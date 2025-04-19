@@ -10,7 +10,7 @@ void MenuScene::init()
 {
     const GuiPanel::SP center_panel = create_widget<GuiPanel>();
     center_panel->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_grey_panel));
-    center_panel->set_pref_size({ 640, 480 });
+    center_panel->set_pref_size({ 480, 480 });
     center_panel->set_anchor(VerticalAnchor::Center, HorizontalAnchor::Center);
     center_panel->set_align_items(AlignItems::Row);
 

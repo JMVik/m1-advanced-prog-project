@@ -84,17 +84,26 @@ void GuiWidget::update_children_size() const
     }
 }
 
+float GuiWidget::compute_total_children_height() const
+{
+    float total_height = 0.0f;
+    for (const SP& child : m_children)
+        total_height += child->get_size().y + m_items_padding.y;
+    return total_height - m_items_padding.y; 
+}
+
 void GuiWidget::update_children_position() const
 {
     //TODO: refacto
 
     if (m_align_items == AlignItems::Row)
     {
-        float accumulated_height = 0.0f;
+        const float total_height = compute_total_children_height();
+        float y_position_accumulated = m_position.y + m_size.y / 2.0f - total_height / 2.0f;
         for (const SP& child : m_children)
         {
             Vector2f new_position{};
-            new_position.y = m_position.y + accumulated_height;
+            new_position.y = y_position_accumulated;
             switch (child->m_horizontal_align)
             {
             case HorizontalAnchor::Center:
@@ -102,7 +111,7 @@ void GuiWidget::update_children_position() const
                 break;
             }
             child->set_position(new_position);
-            accumulated_height += child->get_size().y + m_items_padding.y;
+            y_position_accumulated += child->get_size().y + m_items_padding.y;
         }
     }
     else
