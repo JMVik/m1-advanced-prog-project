@@ -1,5 +1,6 @@
 #include "Engine/Scenes/Scene.hpp"
 
+#include "Engine/Graphics/Cursor.hpp"
 #include "Engine/Managers/EventManager.hpp"
 
 void Scene::update()
@@ -34,6 +35,7 @@ void Scene::on_key_released(const Event::KeyboardButton& event)
 
 void Scene::on_mouse_button_down(const Event::MouseButton& event)
 {
+    Cursor::set_active_cursor(Cursor::Type::Dragging);
     m_gui_manager.on_mouse_button_down(event);
     if (!m_gui_manager.is_on_interactable_ui_element(event.position.cast<float>()))
         for (const SceneObject::SP& scene_object : m_scene_objects)
@@ -42,6 +44,7 @@ void Scene::on_mouse_button_down(const Event::MouseButton& event)
 
 void Scene::on_mouse_button_up(const Event::MouseButton& event)
 {
+    Cursor::set_active_cursor(Cursor::Type::Idle);
     m_gui_manager.on_mouse_button_up(event);
     if (!m_gui_manager.is_on_interactable_ui_element(event.position.cast<float>()))
         for (const SceneObject::SP& scene_object : m_scene_objects)
@@ -52,8 +55,14 @@ void Scene::on_mouse_move(const Event::MouseMove& event)
 {
     m_gui_manager.on_mouse_move(event);
     if (!m_gui_manager.is_on_interactable_ui_element(event.position.cast<float>()))
+    {
+        if (Cursor::get_active_cursor() != Cursor::Type::Dragging)
+            Cursor::set_active_cursor(Cursor::Type::Idle);
         for (const SceneObject::SP& scene_object : m_scene_objects)
-            scene_object->on_mouse_move(event);        
+            scene_object->on_mouse_move(event);
+    }
+    else
+        Cursor::set_active_cursor(Cursor::Type::Clickable);
 }
 
 void Scene::on_mouse_wheel(const Event::MouseWheel& event)

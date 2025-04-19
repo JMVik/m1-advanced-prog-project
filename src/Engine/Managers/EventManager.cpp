@@ -19,6 +19,16 @@ EventManager::EventManager()
     s_instance = this;
 }
 
+void EventManager::register_on_window_leave_event(std::function<void()> callback)
+{
+    s_instance->m_on_window_leave_event = std::move(callback);
+}
+
+void EventManager::register_on_window_enter_event(std::function<void()> callback)
+{
+    s_instance->m_on_window_enter_event = std::move(callback);
+}
+
 void EventManager::poll_events()
 {
     SDL_Event event;
@@ -88,6 +98,13 @@ void EventManager::poll_events()
                     }
                 });
             break;
+            case SDL_WINDOWEVENT_LEAVE:
+                if (m_on_window_leave_event)
+                    m_on_window_leave_event();
+            break;
+            case SDL_WINDOWEVENT_ENTER:
+                if (m_on_window_enter_event)
+                    m_on_window_enter_event();
             }
         break;
         }

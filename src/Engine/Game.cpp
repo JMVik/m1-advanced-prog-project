@@ -8,10 +8,12 @@ Game::Game()
     m_time_manager = std::make_unique<TimeManager>();
     m_event_manager = std::make_unique<EventManager>();
     m_resource_manager = std::make_unique<ResourceManager>();
+    m_cursor = std::make_unique<Cursor>();
 }
 
 Game::~Game()
 {
+    m_cursor.reset();
     m_resource_manager.reset();
     sdl::quit();
 }
@@ -26,10 +28,11 @@ int Game::run()
         m_time_manager->start_frame();
         m_window_manager->clear();
 
-        game_frame();
+        frame();
 
         m_event_manager->poll_events();
         m_scene_manager->scene_frame();
+        m_cursor->frame();
 
         m_window_manager->display();
         m_time_manager->end_frame();

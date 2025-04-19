@@ -25,7 +25,7 @@ public:
 
     using SP = std::shared_ptr<GuiButton>;
 
-private:
+protected:
     std::function<void()> m_on_click_callback = nullptr;
     GuiText m_text;
     Vector2f m_text_padding{ 10.0f, 10.0f };

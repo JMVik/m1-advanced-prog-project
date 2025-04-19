@@ -1,5 +1,6 @@
 #include "Konkr/Managers/GameInteractionManager.hpp"
 
+#include "Engine/Graphics/Cursor.hpp"
 #include "Engine/Utils/Logs.hpp"
 #include "Engine/Utils/Utils.hpp"
 
@@ -24,6 +25,12 @@ void GameInteractionManager::on_mouse_move(const Event::MouseMove& event)
 {
     if (dragging && m_decoration_moving_sprite != nullptr)
         m_decoration_moving_sprite->set_position(event.position.cast<float>() - m_decoration_moving_sprite->get_size() / 2.0f);
+    else
+    {
+        const std::optional<HexTile::REF> hex = m_map->get_hex_by_screen_coords(event.position);
+        if (hex.has_value() && hex.value().get().has_movable_decoration())
+            Cursor::set_active_cursor(Cursor::Type::Clickable);
+    }
 }
 
 void GameInteractionManager::draw()

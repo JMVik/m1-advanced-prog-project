@@ -6,6 +6,7 @@
 #include "Engine/Managers/TimeManager.hpp"
 #include "Engine/Managers/WindowManager.hpp"
 #include "Engine/Managers/ResourceManager.hpp"
+#include "Engine/Graphics/Cursor.hpp"
 
 class Game
 {
@@ -19,7 +20,7 @@ public:
 
     [[nodiscard]] int run();
 
-    virtual void game_frame(){}
+    virtual void frame(){}
 
 protected:
     ResourceManager::UP m_resource_manager = nullptr;
@@ -27,6 +28,7 @@ protected:
 
 private:
     bool m_is_init = false;
+    Cursor::UP m_cursor = nullptr;
     WindowManager::UP m_window_manager = nullptr;
     TimeManager::UP m_time_manager = nullptr;
     EventManager::UP m_event_manager = nullptr;

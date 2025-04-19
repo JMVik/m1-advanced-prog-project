@@ -9,7 +9,7 @@ class Konkr final : public Game
 public:
     Konkr();
 
-    void game_frame() override;
+    void frame() override;
 
 private:
     Texture::SP m_game_sprite_sheet = nullptr;

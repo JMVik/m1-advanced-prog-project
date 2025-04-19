@@ -14,6 +14,10 @@ Konkr::Konkr()
     m_resource_manager->load_sprites(m_ui_sprite_sheet, constants::ui_sprite_rects);
     m_resource_manager->load_font(constants::main_font, constants::path_font);
 
+    Cursor::register_cursor(Cursor::Type::Idle, ResourceManager::get_sprite(sprite_names::ui_cursor_idle));
+    Cursor::register_cursor(Cursor::Type::Clickable, ResourceManager::get_sprite(sprite_names::ui_cursor_clickable));
+    Cursor::register_cursor(Cursor::Type::Dragging, ResourceManager::get_sprite(sprite_names::ui_cursor_dragging));
+
     m_scene_manager->register_scene<MenuScene>();
     m_scene_manager->register_scene<GameScene>();
     SceneManager::change_scene(0);
@@ -25,7 +29,7 @@ Konkr::Konkr()
     });
 }
 
-void Konkr::game_frame()
+void Konkr::frame()
 {
     m_timer.update();
 }

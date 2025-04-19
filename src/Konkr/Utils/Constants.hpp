@@ -78,6 +78,9 @@ namespace sprite_names
     inline const std::string ui_blue_button = "UiBlueButton";
     inline const std::string ui_blue_button_highlighted = "UiBlueButtonHighlighted";
     inline const std::string ui_grey_panel = "UiGreyPanel";
+    inline const std::string ui_cursor_idle = "UiCursorIdle";
+    inline const std::string ui_cursor_clickable = "UiCursorClickable";
+    inline const std::string ui_cursor_dragging = "UiCursorDragging";
 
     const std::string& from_sprite_type(SpriteType type);
     const std::string& from_hex_direction(HexDirection direction);
@@ -141,6 +144,9 @@ namespace constants
         { sprite_names::ui_blue_button,             { Recti {192, 128, 192, 64 }, true } },
         { sprite_names::ui_blue_button_highlighted, { Recti {192, 192, 192, 64 }, true } },
         { sprite_names::ui_grey_panel,              { Recti {512, 0  , 256, 144}, true } },
+        { sprite_names::ui_cursor_idle,             { Recti {768, 0  , 64 , 64 }, true } },
+        { sprite_names::ui_cursor_clickable,        { Recti {832, 0  , 64 , 64 }, true } },
+        { sprite_names::ui_cursor_dragging,         { Recti {896, 0  , 64 , 64 }, true } },
     };
 } // namespace constants
 
