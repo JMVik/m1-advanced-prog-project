@@ -14,9 +14,13 @@ namespace
         while ((pos = str.find(delimiter)) != std::string::npos)
         {
             std::string token = str.substr(0, pos);
+            if (!token.empty() && token.back() == '\r')
+                token.pop_back();
             tokens.push_back(token);
             str.erase(0, pos + delimiter.length());
         }
+        if (!str.empty() && str.back() == '\r')
+            str.pop_back();
         tokens.push_back(str);
         return tokens;
     }
@@ -31,17 +35,17 @@ namespace
         return HexType::Unknown;
     }
 
-    HexDecoration string_to_hex_state(const std::string& state_str)
+    HexDecoration string_to_hex_decoration(const std::string& decoration_str)
     {
-        if (state_str == "V")
+        if (decoration_str == "V")
             return HexDecoration::Villager;
-        if (state_str == "C")
+        if (decoration_str == "C")
             return HexDecoration::Castle;
-        if (state_str == "T")
+        if (decoration_str == "T")
             return HexDecoration::Tower;
-        if (state_str == "S")
+        if (decoration_str == "S")
             return HexDecoration::Soldier;
-        if (state_str == "K")
+        if (decoration_str == "K")
             return HexDecoration::Knight;
         return HexDecoration::None;
     }
@@ -71,7 +75,7 @@ HexContainer map_reader::read_map(const std::string& file_path)
         const int s = std::stoi(tokens[2]);
         const int player = std::stoi(tokens[3]);
         const HexType type = string_to_hex_type(tokens[4]);
-        const HexDecoration state = string_to_hex_state(tokens[5]);
+        const HexDecoration state = string_to_hex_decoration(tokens[5]);
         if (q + r + s != 0)
         {
             logs::error("Invalid hex coordinates: {}, {}, {}", q, r, s);

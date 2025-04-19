@@ -2,6 +2,7 @@
 #define ENGINE_TEXTURE_HPP
 
 #include <memory>
+#include <string>
 
 #include "Engine/Graphics/Sdl.hpp"
 #include "Engine/Math/Math.hpp"

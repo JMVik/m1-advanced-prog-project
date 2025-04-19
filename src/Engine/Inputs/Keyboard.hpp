@@ -1,7 +1,7 @@
 #ifndef ENGINE_KEYBOARD_HPP
 #define ENGINE_KEYBOARD_HPP
 
-#include <string>
+#include <cstdint>
 
 class Keyboard
 {

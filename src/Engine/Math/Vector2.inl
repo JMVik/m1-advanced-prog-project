@@ -1,16 +1,3 @@
-template <typename T>
-template <typename U>
-constexpr Vector2<T>::Vector2(U x, U y)
-    : x(static_cast<T>(x)), y(static_cast<T>(y))
-{
-}
-
-template<typename T>
-constexpr Vector2<T>::Vector2(T x, T y)
-    : x(x), y(y)
-{
-}
-
 template<typename T>
 template<typename U>
 constexpr Vector2<U> Vector2<T>::cast() const

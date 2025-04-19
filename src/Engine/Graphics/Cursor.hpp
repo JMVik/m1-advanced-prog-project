@@ -19,7 +19,7 @@ public:
 
     static void register_cursor(Type type, Texture::SP texture);
     static void set_active_cursor(Type type);
-    static [[nodiscard]] Type get_active_cursor() { return s_instance->m_active_cursor; }
+    [[nodiscard]] static Type get_active_cursor() { return s_instance->m_active_cursor; }
 
     using UP = std::unique_ptr<Cursor>;
 

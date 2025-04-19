@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <numbers>
 #include <ranges>
+#include <cmath>
 
 #include "Engine/Graphics/ShapeDrawer.hpp"
 #include "Engine/Inputs/Keyboard.hpp"
