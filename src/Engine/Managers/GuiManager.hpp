@@ -19,6 +19,8 @@ public:
 
     void add_to_main_panel(const GuiWidget::SP& widget);
 
+    static bool debug_mode;
+
 private:
     GuiPanel m_main_panel{};
 };

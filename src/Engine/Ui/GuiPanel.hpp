@@ -12,6 +12,7 @@ public:
     virtual void set_background_texture(Texture::SP texture) { m_background_texture = std::move(texture); }
 
     void draw() override;
+    void draw_debug() override;
 
     using SP = std::shared_ptr<GuiPanel>;
 

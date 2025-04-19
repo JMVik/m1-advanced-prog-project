@@ -1,7 +1,9 @@
 #include "Konkr/Scenes/MenuScene.hpp"
 
+#include "Engine/Graphics/ShapeDrawer.hpp"
 #include "Engine/Managers/SceneManager.hpp"
 #include "Engine/Managers/ResourceManager.hpp"
+#include "Engine/Managers/WindowManager.hpp"
 #include "Engine/Utils/Logs.hpp"
 #include "Engine/Utils/Timer.hpp"
 #include "Konkr/Utils/Constants.hpp"
@@ -10,7 +12,7 @@ void MenuScene::init()
 {
     const GuiPanel::SP center_panel = create_widget<GuiPanel>();
     center_panel->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_grey_panel));
-    center_panel->set_pref_size({ 480, 480 });
+    center_panel->set_pref_size({ 720, 480 });
     center_panel->set_anchor(VerticalAnchor::Center, HorizontalAnchor::Center);
     center_panel->set_align_items(AlignItems::Row);
 
@@ -42,7 +44,8 @@ void MenuScene::init()
     buttons_panel->set_align_items(AlignItems::Row);
     buttons_panel->set_stretch({ 1.0f, 0.7f });
     buttons_panel->set_horizontal_anchor(HorizontalAnchor::Center);
-    buttons_panel->set_items_padding(Vector2f{ 20, 20 });
+    buttons_panel->set_padding_between_items({ 20, 20 });
+    buttons_panel->set_offset_start_items({ 0, -40 });
     buttons_panel->add_widget(play_button);
     buttons_panel->add_widget(exit_button);
     center_panel->add_widget(buttons_panel);
@@ -57,5 +60,7 @@ void MenuScene::update()
 
 void MenuScene::draw()
 {
+    const Vector2i window_size = WindowManager::get_size();
+    shape_drawer::draw_recti({ 0, 0, window_size.x, window_size.y }, {51, 153, 218, 255});
     Scene::draw();
 }

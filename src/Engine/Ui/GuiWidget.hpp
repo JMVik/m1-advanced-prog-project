@@ -5,13 +5,14 @@
 #include <vector>
 
 #include "Engine/Events/Event.hpp"
+#include "Engine/Graphics/Color.hpp"
 #include "Engine/Math/Math.hpp"
 #include "Engine/Ui/GuiEnums.hpp"
 
 class GuiWidget
 {
 public:
-    GuiWidget() = default;
+    GuiWidget();
     virtual ~GuiWidget() = default;
     GuiWidget(const GuiWidget&) = delete;
     GuiWidget& operator=(const GuiWidget&) = delete;
@@ -30,7 +31,8 @@ public:
     virtual void set_stretch(const Vector2f& stretch_size) { m_stretch_size = stretch_size; }
     virtual void set_vertical_stretch_size(const float stretch_size) { m_stretch_size.y = stretch_size; }
     virtual void set_horizontal_stretch_size(const float stretch_size) { m_stretch_size.x = stretch_size; }
-    virtual void set_items_padding(const Vector2f& items_padding) { m_items_padding = items_padding; }
+    virtual void set_padding_between_items(const Vector2f& padding_between_items) { m_padding_between_items = padding_between_items; }
+    virtual void set_offset_start_items(const Vector2f& offset_start_items) { m_offset_start_items = offset_start_items; }
     [[nodiscard]] virtual const Vector2f& get_position() const { return m_position; }
     [[nodiscard]] virtual const Vector2f& get_size() const { return m_size; }
     [[nodiscard]] virtual bool contains(const Vector2f& point) const;
@@ -43,13 +45,15 @@ public:
     void add_widget(const SP& widget);
 
     virtual void draw();
+    virtual void draw_debug();
 
 protected:
     Vector2f m_position;
     Vector2f m_size;
     Vector2f m_size_factor = Vector2f::Zero;
     Vector2f m_stretch_size = Vector2f::Zero;
-    Vector2f m_items_padding = Vector2f::Zero;
+    Vector2f m_padding_between_items = Vector2f::Zero;
+    Vector2f m_offset_start_items = Vector2f::Zero;
     bool m_interactable = true;
     bool m_highlighted = false;
     std::vector<SP> m_children;
@@ -57,6 +61,7 @@ protected:
     VerticalAnchor m_vertical_align = VerticalAnchor::Top;
     HorizontalAnchor m_horizontal_align = HorizontalAnchor::Left;
     AlignItems m_align_items = AlignItems::None;
+    Color m_debug_color;
 
 private:
     void update_children_size() const;

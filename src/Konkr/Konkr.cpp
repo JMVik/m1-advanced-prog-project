@@ -7,6 +7,7 @@
 
 Konkr::Konkr()
 {
+    //GuiManager::debug_mode = true;
     m_game_sprite_sheet = Texture::load_image(constants::path_game_sprite_sheet);
     m_ui_sprite_sheet = Texture::load_image(constants::path_ui_sprite_sheet);
 

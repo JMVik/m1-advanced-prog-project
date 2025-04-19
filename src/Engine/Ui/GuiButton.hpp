@@ -22,6 +22,7 @@ public:
     void on_mouse_button_up(const Event::MouseButton& event) override;
 
     void draw() override;
+    void draw_debug() override;
 
     using SP = std::shared_ptr<GuiButton>;
 

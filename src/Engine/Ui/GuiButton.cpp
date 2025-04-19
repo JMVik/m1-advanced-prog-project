@@ -1,5 +1,8 @@
 #include "Engine/Ui/GuiButton.hpp"
 
+#include "Engine/Graphics/ShapeDrawer.hpp"
+#include "Engine/Managers/GuiManager.hpp"
+
 void GuiButton::set_on_click_callback(std::function<void()> callback)
 {
     m_on_click_callback = std::move(callback);
@@ -19,7 +22,7 @@ void GuiButton::set_size(const Vector2f& size)
 void GuiButton::set_position(const Vector2f& position)
 {
     GuiWidget::set_position(position);
-    m_text.set_position(position + m_text_padding + s_text_offset_fix);
+    m_text.set_position(position + m_text_padding);
 }
 
 void GuiButton::on_mouse_button_up(const Event::MouseButton& event)
@@ -42,8 +45,14 @@ void GuiButton::draw()
             m_background_texture_highlighted->draw(m_position, m_size);
         else
             m_background_texture->draw(m_position, m_size);
-    }
-    else if (m_background_texture)
+    } else if (m_background_texture)
         m_background_texture->draw(m_position, m_size);
     m_text.draw();
+}
+
+void GuiButton::draw_debug()
+{
+    GuiWidget::draw_debug();
+    shape_drawer::draw_recti({ m_position.x, m_position.y, m_size.x, m_size.y }, m_debug_color);
+    m_text.draw_debug();
 }

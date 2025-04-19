@@ -18,6 +18,7 @@ public:
     void set_text(const Font::SP& font, std::string text);
 
     void draw() override;
+    void draw_debug() override;
 
 protected:
     std::string m_text;

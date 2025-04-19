@@ -2,8 +2,36 @@
 
 #include <algorithm>
 
+#include "Engine/Managers/GuiManager.hpp"
 #include "Engine/Managers/WindowManager.hpp"
 #include "Engine/Utils/Logs.hpp"
+
+namespace
+{
+    Color get_next_debug_color()
+    {
+        static constexpr Color debug_colors[] = {
+            Color::White,
+            Color::Red,
+            Color::Green,
+            Color::Blue,
+            Color::Yellow,
+            Color::Magenta,
+            Color::Cyan,
+            Color::Orange,
+            Color::Purple,
+            Color::Pink
+        };
+        static size_t index = 0;
+        index = (index + 1) % (sizeof(debug_colors) / sizeof(Color));
+        return debug_colors[index];
+    }
+}
+
+GuiWidget::GuiWidget()
+{
+    m_debug_color = get_next_debug_color();
+}
 
 void GuiWidget::set_position(const Vector2f& position)
 {
@@ -73,6 +101,12 @@ void GuiWidget::draw()
         child->draw();
 }
 
+void GuiWidget::draw_debug()
+{
+    for (const SP& child : m_children)
+        child->draw_debug();
+}
+
 void GuiWidget::update_children_size() const
 {
     for (const SP& child : m_children)
@@ -88,8 +122,8 @@ float GuiWidget::compute_total_children_height() const
 {
     float total_height = 0.0f;
     for (const SP& child : m_children)
-        total_height += child->get_size().y + m_items_padding.y;
-    return total_height - m_items_padding.y; 
+        total_height += child->get_size().y + m_padding_between_items.y;
+    return total_height - m_padding_between_items.y; 
 }
 
 void GuiWidget::update_children_position() const
@@ -99,7 +133,7 @@ void GuiWidget::update_children_position() const
     if (m_align_items == AlignItems::Row)
     {
         const float total_height = compute_total_children_height();
-        float y_position_accumulated = m_position.y + m_size.y / 2.0f - total_height / 2.0f;
+        float y_position_accumulated = m_position.y + m_size.y / 2.0f - total_height / 2.0f + m_offset_start_items.y;
         for (const SP& child : m_children)
         {
             Vector2f new_position{};
@@ -111,7 +145,7 @@ void GuiWidget::update_children_position() const
                 break;
             }
             child->set_position(new_position);
-            y_position_accumulated += child->get_size().y + m_items_padding.y;
+            y_position_accumulated += child->get_size().y + m_padding_between_items.y;
         }
     }
     else

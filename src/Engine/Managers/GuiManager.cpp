@@ -1,8 +1,13 @@
 #include "Engine/Managers/GuiManager.hpp"
 
+bool GuiManager::debug_mode = false;
+
 void GuiManager::draw()
 {
-    m_main_panel.draw();
+    if (debug_mode)
+        m_main_panel.draw_debug();
+    else
+        m_main_panel.draw();
 }
 
 bool GuiManager::is_on_interactable_ui_element(const Vector2f& point) const
