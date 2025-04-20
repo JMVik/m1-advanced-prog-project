@@ -3,7 +3,6 @@
 #include "Engine/Graphics/ShapeDrawer.hpp"
 #include "Engine/Managers/SceneManager.hpp"
 #include "Engine/Managers/ResourceManager.hpp"
-#include "Engine/Managers/WindowManager.hpp"
 #include "Engine/Utils/Logs.hpp"
 #include "Engine/Utils/Timer.hpp"
 #include "Konkr/Utils/Constants.hpp"

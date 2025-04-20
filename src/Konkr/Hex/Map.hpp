@@ -15,8 +15,11 @@ public:
     void update() override;
     void draw() override;
 
-    void on_mouse_wheel(const Event::MouseWheel& event) override;
     void on_key_pressed(const Event::KeyboardButton& event) override;
+    void on_mouse_wheel(const Event::MouseWheel& event) override;
+    void on_mouse_button_down(const Event::MouseButton& event) override;
+    void on_mouse_button_up(const Event::MouseButton& event) override;
+    void on_mouse_move(const Event::MouseMove& event) override;
     void on_window_resize(const Event::WindowResize& event) override;
 
     void set_map(HexContainer map) { m_map = std::move(map); }
@@ -35,6 +38,8 @@ private:
     Vector2f m_map_origin{};
     float m_hex_size{ constants::initial_hex_size };
     Recti m_background_rect{};
+    bool dragging = false;
+    Vector2f start_drag{};
 };
 
 #endif // KONKR_MAP_HPP

@@ -19,6 +19,8 @@ public:
     constexpr Vector2 operator-(const Vector2& other) const;
     constexpr Vector2 operator/(const Vector2& other) const;
     constexpr Vector2 operator*(const Vector2& other) const;
+    constexpr Vector2& operator+=(const Vector2& other);
+    constexpr Vector2& operator-=(const Vector2& other);
     constexpr Vector2 operator*(T factor) const;
     constexpr Vector2 operator/(T factor) const;
     constexpr Vector2 operator-(T factor) const;

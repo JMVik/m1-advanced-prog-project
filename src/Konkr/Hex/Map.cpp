@@ -55,6 +55,36 @@ void Map::on_key_pressed(const Event::KeyboardButton& event)
     }
 }
 
+void Map::on_mouse_button_down(const Event::MouseButton& event)
+{
+    if (event.button != Mouse::Left)
+        return;
+
+    const std::optional<HexTile::REF> hex = get_hex_by_screen_coords(event.position);
+    if (!hex.has_value() || (hex.has_value() && !hex.value().get().has_foreground()))
+    {
+        dragging = true;
+        start_drag = event.position.cast<float>();
+    }
+}
+
+void Map::on_mouse_button_up(const Event::MouseButton& event)
+{
+    if (event.button != Mouse::Left)
+        return;
+
+    dragging = false;
+}
+
+void Map::on_mouse_move(const Event::MouseMove& event)
+{
+    if (!dragging)
+        return;
+
+    m_map_offset -= event.position.cast<float>() - start_drag;
+    start_drag = event.position.cast<float>();
+}
+
 void Map::on_window_resize(const Event::WindowResize& event)
 {
     m_map_origin = event.size.cast<float>() / 2.0f;

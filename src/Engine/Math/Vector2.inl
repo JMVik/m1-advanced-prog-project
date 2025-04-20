@@ -36,6 +36,22 @@ Vector2<T> constexpr Vector2<T>::operator*(const Vector2& other) const
     return { x * other.x, y * other.y };
 }
 
+template <typename T>
+constexpr Vector2<T>& Vector2<T>::operator+=(const Vector2& other)
+{
+    x += other.x;
+    y += other.y;
+    return *this;
+}
+
+template <typename T>
+constexpr Vector2<T>& Vector2<T>::operator-=(const Vector2& other)
+{
+    x -= other.x;
+    y -= other.y;
+    return *this;
+}
+
 template<typename T>
 Vector2<T> constexpr Vector2<T>::operator*(T factor) const
 {
