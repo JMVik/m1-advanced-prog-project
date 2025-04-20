@@ -10,7 +10,7 @@
 class Map final : public SceneObject
 {
 public:
-    explicit Map(HexContainer map);
+    Map() = default;
 
     void update() override;
     void draw() override;
@@ -19,6 +19,7 @@ public:
     void on_key_pressed(const Event::KeyboardButton& event) override;
     void on_window_resize(const Event::WindowResize& event) override;
 
+    void set_map(HexContainer map) { m_map = std::move(map); }
     [[nodiscard]] std::optional<HexTile::REF> get_hex_by_screen_coords(const Vector2i& mouse_pos);
     [[nodiscard]] Vector2f get_decoration_size(const HexTile& hex) const;
     [[nodiscard]] HexContainer& get_map() { return m_map; }

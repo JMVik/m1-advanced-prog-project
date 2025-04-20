@@ -4,6 +4,8 @@
 #include <functional>
 #include <memory>
 
+#include "Engine/Events/Event.hpp"
+
 class EventManager
 {
 public:
@@ -13,6 +15,7 @@ public:
     static void close_window();
     static void register_on_window_enter_event(std::function<void()> callback);
     static void register_on_window_leave_event(std::function<void()> callback);
+    static void register_on_key_press_event(std::function<void(Event::KeyboardButton)> callback);
 
     void poll_events();
 
@@ -20,8 +23,9 @@ public:
 
 private:
     bool m_close_app_asked = false;
-    std::function<void()> m_on_window_enter_event = nullptr;
-    std::function<void()> m_on_window_leave_event = nullptr;
+    std::vector<std::function<void()>> m_on_window_enter_events;
+    std::vector<std::function<void()>> m_on_window_leave_events;
+    std::vector<std::function<void(Event::KeyboardButton)>> m_on_key_press_events;
 
     static EventManager* s_instance;
 };

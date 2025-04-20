@@ -12,11 +12,6 @@
 #include "Engine/Managers/WindowManager.hpp"
 #include "Engine/Utils/Logs.hpp"
 
-Map::Map(HexContainer map)
-    : m_map(std::move(map))
-{
-}
-
 void Map::update()
 {
     const float delta_time = TimeManager::get_delta_time();

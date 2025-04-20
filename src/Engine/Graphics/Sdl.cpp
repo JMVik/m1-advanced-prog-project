@@ -143,6 +143,12 @@ Keyboard::Key sdl::from_sdl_to_keyboard_key(const SDL_Scancode key)
         return Keyboard::Key::Up;
     case SDL_SCANCODE_DOWN:
         return Keyboard::Key::Down;
+    case SDL_SCANCODE_LALT:
+    case SDL_SCANCODE_RALT:
+        return Keyboard::Key::Alt;
+    case SDL_SCANCODE_LCTRL:
+    case SDL_SCANCODE_RCTRL:
+        return Keyboard::Key::Ctrl;
     default:
         return Keyboard::Key::NotRecognized;
     }
@@ -227,6 +233,10 @@ SDL_Scancode sdl::from_keyboard_key_to_sdl(const Keyboard::Key key)
         return SDL_SCANCODE_UP;
     case Keyboard::Key::Down:
         return SDL_SCANCODE_DOWN;
+    case Keyboard::Key::Alt:
+        return SDL_SCANCODE_LALT;
+    case Keyboard::Key::Ctrl:
+        return SDL_SCANCODE_LCTRL;
     default:
         return SDL_SCANCODE_UNKNOWN;
     }

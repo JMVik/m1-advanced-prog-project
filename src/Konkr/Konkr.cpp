@@ -7,7 +7,6 @@
 
 Konkr::Konkr()
 {
-    //GuiManager::debug_mode = true;
     m_game_sprite_sheet = Texture::load_image(constants::path_game_sprite_sheet);
     m_ui_sprite_sheet = Texture::load_image(constants::path_ui_sprite_sheet);
 
@@ -28,9 +27,17 @@ Konkr::Konkr()
     {
         WindowManager::change_title(std::format("Konkr | {} fps", static_cast<int>(1.0f / TimeManager::get_delta_time())));
     });
+
+    EventManager::register_on_key_press_event([this](const Event::KeyboardButton& event) { on_key_pressed(event); });
 }
 
 void Konkr::frame()
 {
     m_timer.update();
+}
+
+void Konkr::on_key_pressed(const Event::KeyboardButton& event)
+{
+    if (event.key == Keyboard::Key::Alt)
+        GuiManager::debug_mode = !GuiManager::debug_mode;
 }

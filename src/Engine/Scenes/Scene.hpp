@@ -8,7 +8,7 @@
 #include "Engine/Scenes/SceneObject.hpp"
 #include "Engine/Managers/GuiManager.hpp"
 
-class Scene : IEventHandler
+class Scene : public IEventHandler
 {
 public:
     Scene() = default;
@@ -30,7 +30,6 @@ protected:
     template<typename T, typename... Args> requires(std::derived_from<T, GuiWidget>) std::shared_ptr<T> create_widget(Args&&... args);
     void add_to_ui(const GuiWidget::SP& widget);
 
-private:
     void on_mouse_button_down(const Event::MouseButton& event) override;
     void on_mouse_button_up(const Event::MouseButton& event) override;
     void on_mouse_move(const Event::MouseMove& event) override;
@@ -39,6 +38,7 @@ private:
     void on_mouse_wheel(const Event::MouseWheel& event) override;
     void on_window_resize(const Event::WindowResize& event) override;
 
+private:
     std::vector<SceneObject::SP> m_scene_objects;
     GuiManager m_gui_manager{};
 

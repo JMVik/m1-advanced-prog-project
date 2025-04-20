@@ -21,12 +21,17 @@ EventManager::EventManager()
 
 void EventManager::register_on_window_leave_event(std::function<void()> callback)
 {
-    s_instance->m_on_window_leave_event = std::move(callback);
+    s_instance->m_on_window_leave_events.push_back(std::move(callback));
 }
 
 void EventManager::register_on_window_enter_event(std::function<void()> callback)
 {
-    s_instance->m_on_window_enter_event = std::move(callback);
+    s_instance->m_on_window_enter_events.push_back(std::move(callback));
+}
+
+void EventManager::register_on_key_press_event(std::function<void(Event::KeyboardButton)> callback)
+{
+    s_instance->m_on_key_press_events.push_back(std::move(callback));
 }
 
 void EventManager::poll_events()
@@ -79,6 +84,11 @@ void EventManager::poll_events()
                     .state = Event::State::Pressed
                 }
             });
+            for (const auto& m_on_key_press_event : s_instance->m_on_key_press_events)
+                m_on_key_press_event(Event::KeyboardButton {
+                    .key = sdl::from_sdl_to_keyboard_key(event.key.keysym.scancode),
+                    .state = Event::State::Pressed
+                });
             break;
         case SDL_KEYUP:
             SceneManager::dispatch_event(Event {
@@ -99,12 +109,13 @@ void EventManager::poll_events()
                 });
             break;
             case SDL_WINDOWEVENT_LEAVE:
-                if (m_on_window_leave_event)
+                for (const auto& m_on_window_leave_event : s_instance->m_on_window_leave_events)
                     m_on_window_leave_event();
             break;
             case SDL_WINDOWEVENT_ENTER:
-                if (m_on_window_enter_event)
+                for (const auto& m_on_window_enter_event : s_instance->m_on_window_enter_events)
                     m_on_window_enter_event();
+            break;
             }
         break;
         }
