@@ -38,6 +38,9 @@ void GuiButton::on_mouse_button_up(const Event::MouseButton& event)
 
 void GuiButton::draw()
 {
+    if (!m_visible)
+        return;
+
     GuiWidget::draw();
     if (m_highlighted)
     {

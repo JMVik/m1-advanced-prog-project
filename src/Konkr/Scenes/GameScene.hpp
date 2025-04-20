@@ -10,6 +10,7 @@ class GameScene final : public Scene
 {
 public:
     void init() override;
+    void on_enter() override;
     void update() override;
     void draw() override;
 

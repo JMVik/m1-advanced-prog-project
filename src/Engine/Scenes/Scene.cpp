@@ -3,6 +3,12 @@
 #include "Engine/Graphics/Cursor.hpp"
 #include "Engine/Managers/EventManager.hpp"
 
+void Scene::on_enter()
+{
+    for (const SceneObject::SP& scene_object : m_scene_objects)
+        scene_object->on_enter();
+}
+
 void Scene::update()
 {
     for (const SceneObject::SP& scene_object : m_scene_objects)

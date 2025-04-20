@@ -31,6 +31,7 @@ void SceneManager::change_scene(const int scene_index)
             .size = window_size
         }
     });
+    s_instance->m_current_scene->on_enter();
 }
 
 void SceneManager::scene_frame() const

@@ -11,7 +11,6 @@
 void GameScene::init()
 {
     m_map = create_scene_object<Map>();
-    m_map->set_map(map_reader::read_map(constants::path_hex_map4));
     m_game_manager = create_scene_object<GameManager>(m_map);
     m_game_ui = create_scene_object<GameInteractionManager>(m_map, m_game_manager);
 
@@ -30,6 +29,12 @@ void GameScene::init()
     panel->add_widget(button);
 
     add_to_ui(panel);
+}
+
+void GameScene::on_enter()
+{
+    m_map->set_map(map_reader::read_map(SceneManager::get_scene_data<std::string>(constants::menu_map_selected)));
+    Scene::on_enter();
 }
 
 void GameScene::update()

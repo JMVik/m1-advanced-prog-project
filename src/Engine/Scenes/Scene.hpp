@@ -19,6 +19,7 @@ public:
     Scene& operator=(Scene&&) = delete;
 
     virtual void init() {}
+    virtual void on_enter();
     virtual void update();
     virtual void draw();
     static void quit_game();

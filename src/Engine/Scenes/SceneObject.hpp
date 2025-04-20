@@ -15,6 +15,7 @@ public:
     SceneObject& operator=(const SceneObject&) = delete;
     SceneObject& operator=(SceneObject&&) = delete;
 
+    virtual void on_enter() {}
     virtual void update() {}
     virtual void draw() {}
     void on_key_pressed(const Event::KeyboardButton&) override {}

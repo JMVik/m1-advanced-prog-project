@@ -95,6 +95,8 @@ namespace constants
     inline const std::string path_hex_map1 = RES_PATH + "/maps/map01.map";
     inline const std::string path_hex_map4 = RES_PATH + "/maps/map04.map";
 
+    inline const std::string menu_map_selected = "menu_map_selected";
+
     inline constexpr Color background_color { 99, 197, 207, 255 };
     inline constexpr float initial_hex_size = 50.0f;
     inline constexpr float max_hex_size = 150.0f;

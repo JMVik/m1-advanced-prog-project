@@ -13,6 +13,12 @@ public:
     void on_window_resize(const Event::WindowResize& event) override;
 
 private:
+    void init_main_menu();
+    void init_play_menu();
+
+    GuiPanel::SP m_main_panel = nullptr;
+    GuiPanel::SP m_main_menu = nullptr;
+    GuiPanel::SP m_play_menu = nullptr;
     Recti m_background_rect{};
     static constexpr Color s_background_color = { 70, 160, 221, 255 };
 };

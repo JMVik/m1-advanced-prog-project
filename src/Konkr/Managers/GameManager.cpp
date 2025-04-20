@@ -1,7 +1,6 @@
 #include "Konkr/Managers/GameManager.hpp"
 
 #include "Engine/Managers/SceneManager.hpp"
-#include "Engine/Utils/Logs.hpp"
 
 #include <queue>
 
@@ -9,6 +8,11 @@
 
 GameManager::GameManager(Map::SP map)
     : m_map(std::move(map))
+{
+    
+}
+
+void GameManager::on_enter()
 {
     compute_fences();
 }
