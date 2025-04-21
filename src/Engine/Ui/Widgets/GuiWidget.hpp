@@ -8,6 +8,12 @@
 
 class GuiLayout;
 
+/// <summary>
+/// Base class for all GUI widgets.
+/// By default, it is interactable and visible.
+/// When you set the prefered size, it will be used to compute a size factor so when the window is resized,
+/// the widget will be resized accordingly.
+/// </summary>
 class GuiWidget
 {
 public:

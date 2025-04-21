@@ -73,14 +73,16 @@ namespace sprite_names
 
     inline const std::string ui_red_button_depth = "UiRedButtonDepth";
     inline const std::string ui_red_button = "UiRedButton";
-    inline const std::string ui_red_button_highlighted = "UiRedButtonHighlighted";
+    inline const std::string ui_red_button_hovered = "UiRedButtonHovered";
     inline const std::string ui_blue_button_depth = "UiBlueButtonDepth";
     inline const std::string ui_blue_button = "UiBlueButton";
-    inline const std::string ui_blue_button_highlighted = "UiBlueButtonHighlighted";
+    inline const std::string ui_blue_button_hovered = "UiBlueButtonHovered";
     inline const std::string ui_grey_panel = "UiGreyPanel";
     inline const std::string ui_cursor_idle = "UiCursorIdle";
     inline const std::string ui_cursor_clickable = "UiCursorClickable";
     inline const std::string ui_cursor_dragging = "UiCursorDragging";
+    inline const std::string ui_gearwheel = "UiGearwheel";
+    inline const std::string ui_gearwheel_hovered = "UiGearwheelHovered";
 
     const std::string& from_sprite_type(SpriteType type);
     const std::string& from_hex_direction(HexDirection direction);
@@ -141,14 +143,16 @@ namespace constants
     {
         { sprite_names::ui_red_button_depth,        { Recti {0  , 0  , 192, 64 }, true } },
         { sprite_names::ui_red_button,              { Recti {192, 0  , 192, 64 }, true } },
-        { sprite_names::ui_red_button_highlighted,  { Recti {192, 64 , 192, 64 }, true } },
+        { sprite_names::ui_red_button_hovered,      { Recti {192, 64 , 192, 64 }, true } },
         { sprite_names::ui_blue_button_depth,       { Recti {0  , 128, 192, 64 }, true } },
         { sprite_names::ui_blue_button,             { Recti {192, 128, 192, 64 }, true } },
-        { sprite_names::ui_blue_button_highlighted, { Recti {192, 192, 192, 64 }, true } },
+        { sprite_names::ui_blue_button_hovered,     { Recti {192, 192, 192, 64 }, true } },
         { sprite_names::ui_grey_panel,              { Recti {512, 0  , 256, 144}, true } },
         { sprite_names::ui_cursor_idle,             { Recti {768, 0  , 64 , 64 }, true } },
         { sprite_names::ui_cursor_clickable,        { Recti {832, 0  , 64 , 64 }, true } },
         { sprite_names::ui_cursor_dragging,         { Recti {896, 0  , 64 , 64 }, true } },
+        { sprite_names::ui_gearwheel,               { Recti {768, 64 , 64 , 64 }, true } },
+        { sprite_names::ui_gearwheel_hovered,       { Recti {832, 64 , 64 , 64 }, true } },
     };
 } // namespace constants
 

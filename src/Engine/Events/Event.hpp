@@ -21,31 +21,31 @@ public:
 
     struct MouseButton
     {
-        Mouse::Button button;
-        State state;
-        Vector2i position;
+        Mouse::Button button; // The button that was pressed or released
+        State state;          // Pressed or Released
+        Vector2i position;    // The position of the mouse when the button was pressed or released
     };
 
     struct MouseWheel
     {
-        int vertical_delta;
-        int horizontal_delta;
+        int vertical_delta;   // if < 0, scroll down; if > 0, scroll up
+        int horizontal_delta; // if < 0, scroll left; if > 0, scroll right
     };
 
     struct MouseMove
     {
-        Vector2i position;
+        Vector2i position; // The new position of the mouse
     };
 
     struct KeyboardButton
     {
-        Keyboard::Key key;
-        State state;
+        Keyboard::Key key; // The key that was pressed or released
+        State state;       // Pressed or Released
     };
 
     struct WindowResize
     {
-        Vector2i size;
+        Vector2i size; // The new size of the window
     };
 
     template<typename T> [[nodiscard]] constexpr bool is() const { return std::holds_alternative<T>(m_data); }

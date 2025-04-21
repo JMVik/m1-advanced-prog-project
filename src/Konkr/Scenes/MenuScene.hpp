@@ -7,7 +7,6 @@ class MenuScene final : public Scene
 {
 public:
     void init() override;
-    void update() override;
     void draw() override;
 
     void on_window_resize(const Event::WindowResize& event) override;

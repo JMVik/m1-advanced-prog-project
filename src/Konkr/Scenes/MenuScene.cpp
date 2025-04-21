@@ -21,11 +21,6 @@ void MenuScene::init()
     set_layout(m_main_layout);
 }
 
-void MenuScene::update()
-{
-    Scene::update();
-}
-
 void MenuScene::draw()
 {
     shape_drawer::draw_recti(m_background_rect, s_background_color);
@@ -43,7 +38,7 @@ void MenuScene::init_main_menu()
 {
     const GuiButton::SP play_button = create_widget<GuiButton>();
     play_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
-    play_button->set_background_texture_highlighted(ResourceManager::get_sprite(sprite_names::ui_blue_button_highlighted));
+    play_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_blue_button_hovered));
     play_button->set_pref_size({ 192, 64 });
     play_button->set_text(ResourceManager::get_font(constants::main_font), "Play");
     play_button->set_text_padding({ 40, 10 });
@@ -55,7 +50,7 @@ void MenuScene::init_main_menu()
 
     const GuiButton::SP editor_button = create_widget<GuiButton>();
     editor_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
-    editor_button->set_background_texture_highlighted(ResourceManager::get_sprite(sprite_names::ui_blue_button_highlighted));
+    editor_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_blue_button_hovered));
     editor_button->set_pref_size({ 192, 64 });
     editor_button->set_text_padding({ 40, 10 });
     editor_button->set_text(ResourceManager::get_font(constants::main_font), "Editor");
@@ -63,7 +58,7 @@ void MenuScene::init_main_menu()
 
     const GuiButton::SP exit_button = create_widget<GuiButton>();
     exit_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_red_button));
-    exit_button->set_background_texture_highlighted(ResourceManager::get_sprite(sprite_names::ui_red_button_highlighted));
+    exit_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_red_button_hovered));
     exit_button->set_pref_size({ 192, 64 });
     exit_button->set_text_padding({ 40, 10 });
     exit_button->set_text(ResourceManager::get_font(constants::main_font), "Exit");
@@ -90,31 +85,35 @@ void MenuScene::init_play_menu()
 
     const GuiButton::SP map1_button = create_widget<GuiButton>();
     map1_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
-    map1_button->set_background_texture_highlighted(ResourceManager::get_sprite(sprite_names::ui_blue_button_highlighted));
+    map1_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_blue_button_hovered));
     map1_button->set_pref_size({ 192, 64 });
     map1_button->set_text(ResourceManager::get_font(constants::main_font), "Map 1");
     map1_button->set_text_padding({ 40, 10 });
-    map1_button->set_on_click_callback([]
+    map1_button->set_on_click_callback([this]
     {
         SceneManager::set_scene_data(constants::menu_map_selected, constants::path_hex_map1);
         SceneManager::change_scene(1);
+        m_main_menu->show();
+        m_play_menu->hide();
     });
 
     const GuiButton::SP map4_button = create_widget<GuiButton>();
     map4_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
-    map4_button->set_background_texture_highlighted(ResourceManager::get_sprite(sprite_names::ui_blue_button_highlighted));
+    map4_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_blue_button_hovered));
     map4_button->set_pref_size({ 192, 64 });
     map4_button->set_text(ResourceManager::get_font(constants::main_font), "Map 4");
     map4_button->set_text_padding({ 40, 10 });
-    map4_button->set_on_click_callback([]
+    map4_button->set_on_click_callback([this]
     {
         SceneManager::set_scene_data(constants::menu_map_selected, constants::path_hex_map4);
         SceneManager::change_scene(1);
+        m_main_menu->show();
+        m_play_menu->hide();
     });
 
     const GuiButton::SP back_button = create_widget<GuiButton>();
     back_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
-    back_button->set_background_texture_highlighted(ResourceManager::get_sprite(sprite_names::ui_blue_button_highlighted));
+    back_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_blue_button_hovered));
     back_button->set_pref_size({ 192, 64 });
     back_button->set_text(ResourceManager::get_font(constants::main_font), "Back");
     back_button->set_text_padding({ 40, 10 });

@@ -11,12 +11,16 @@ class GameScene final : public Scene
 public:
     void init() override;
     void on_enter() override;
-    void update() override;
-    void draw() override;
 
     void on_key_pressed(const Event::KeyboardButton& event) override;
+    void init_game_ui(const GuiVerticalLayout::SP& main_layout);
+    void init_pause_menu(const GuiVerticalLayout::SP& main_layout);
 
 private:
+    void setup_ui();
+    void toggle_pause_menu();
+
+    GuiPanel::SP m_game_menu = nullptr;
     GuiPanel::SP m_pause_menu = nullptr;
     Map::SP m_map;
     GameManager::SP m_game_manager;

@@ -17,7 +17,7 @@ public:
     virtual void set_text(const Font::SP& font, std::string text);
     virtual void set_text_padding(const Vector2f& padding) { m_text_padding = padding; }
     virtual void set_background_texture(Texture::SP texture) { m_background_texture = std::move(texture); }
-    virtual void set_background_texture_highlighted(Texture::SP sp) { m_background_texture_highlighted = std::move(sp); }
+    virtual void set_background_texture_hovered(Texture::SP sp) { m_background_texture_hovered = std::move(sp); }
 
     void on_mouse_button_up(const Event::MouseButton& event) override;
 
@@ -31,7 +31,7 @@ protected:
     GuiText m_text;
     Vector2f m_text_padding{ 10.0f, 10.0f };
     Texture::SP m_background_texture = nullptr;
-    Texture::SP m_background_texture_highlighted = nullptr;
+    Texture::SP m_background_texture_hovered = nullptr;
     const Vector2f s_text_offset_fix{ 0, -5 };
 };
 

@@ -4,6 +4,10 @@
 #include "Engine/Ui/Widgets/GuiWidget.hpp"
 #include "Engine/Graphics/Texture.hpp"
 
+/// <summary>
+/// Represents a panel in the Gui i.e. a background for other widgets.
+/// By default, is not interactable.
+/// </summary>
 class GuiPanel : public GuiWidget
 {
 public:

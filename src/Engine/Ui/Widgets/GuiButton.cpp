@@ -42,8 +42,8 @@ void GuiButton::draw()
 
     if (m_hovered)
     {
-        if (m_background_texture_highlighted)
-            m_background_texture_highlighted->draw(m_position, m_size);
+        if (m_background_texture_hovered)
+            m_background_texture_hovered->draw(m_position, m_size);
         else if (m_background_texture)
             m_background_texture->draw(m_position, m_size);
     }
