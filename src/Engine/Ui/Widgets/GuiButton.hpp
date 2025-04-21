@@ -3,7 +3,7 @@
 
 #include <functional>
 
-#include "Engine/Ui/GuiText.hpp"
+#include "Engine/Ui/Widgets/GuiText.hpp"
 #include "Engine/Graphics/Font.hpp"
 
 class GuiButton : public GuiWidget

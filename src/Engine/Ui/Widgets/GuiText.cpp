@@ -1,7 +1,12 @@
-#include "Engine/Ui/GuiText.hpp"
+#include "Engine/Ui/Widgets/GuiText.hpp"
 
 #include "Engine/Graphics/ShapeDrawer.hpp"
 #include "Engine/Managers/GuiManager.hpp"
+
+GuiText::GuiText()
+{
+    m_interactable = false;
+}
 
 void GuiText::set_text(const Font::SP& font, std::string text)
 {

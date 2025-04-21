@@ -3,7 +3,7 @@
 
 #include <string>
 
-#include "Engine/Ui/GuiWidget.hpp"
+#include "Engine/Ui/Widgets/GuiWidget.hpp"
 #include "Engine/Graphics/Texture.hpp"
 #include "Engine/Graphics/Font.hpp"
 #include "Engine/Graphics/Color.hpp"
@@ -11,7 +11,7 @@
 class GuiText : public GuiWidget
 {
 public:
-    GuiText() = default;
+    GuiText();
 
     using SP = std::shared_ptr<GuiText>;
 

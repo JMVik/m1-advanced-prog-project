@@ -27,9 +27,10 @@ public:
     using UP = std::unique_ptr<Scene>;
 
 protected:
-    template<typename T, typename... Args> requires(std::derived_from<T, SceneObject>) std::shared_ptr<T> create_scene_object(Args&&... args) ;
+    template<typename T, typename... Args> requires(std::derived_from<T, SceneObject>) std::shared_ptr<T> create_scene_object(Args&&... args);
     template<typename T, typename... Args> requires(std::derived_from<T, GuiWidget>) std::shared_ptr<T> create_widget(Args&&... args);
-    void add_to_ui(const GuiWidget::SP& widget);
+    template<typename T, typename... Args> requires(std::derived_from<T, GuiLayout>) std::shared_ptr<T> create_layout(Args&&... args);
+    void set_layout(const GuiLayout::SP& layout);
 
     void on_mouse_button_down(const Event::MouseButton& event) override;
     void on_mouse_button_up(const Event::MouseButton& event) override;

@@ -4,24 +4,21 @@
 #include "Engine/Managers/SceneManager.hpp"
 #include "Engine/Managers/ResourceManager.hpp"
 #include "Engine/Utils/Logs.hpp"
-#include "Engine/Utils/Timer.hpp"
 #include "Konkr/Utils/Constants.hpp"
 
 void MenuScene::init()
 {
-    m_main_panel = create_widget<GuiPanel>();
-    m_main_panel->set_stretch({ 1.0f, 1.0f });
-    m_main_panel->set_align_items(AlignItems::Row);
-    add_to_ui(m_main_panel);
+    m_main_layout = create_layout<GuiVerticalLayout>();
 
     const GuiText::SP title = create_widget<GuiText>();
     title->set_text(ResourceManager::get_font(constants::main_font), "Konkr");
     title->set_stretch({ 0.35f, 0.2f });
-    title->set_horizontal_anchor(HorizontalAnchor::Center);
-    m_main_panel->add_widget(title);
+    m_main_layout->add_widget(title);
 
     init_main_menu();
     init_play_menu();
+
+    set_layout(m_main_layout);
 }
 
 void MenuScene::update()
@@ -48,17 +45,19 @@ void MenuScene::init_main_menu()
     play_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
     play_button->set_background_texture_highlighted(ResourceManager::get_sprite(sprite_names::ui_blue_button_highlighted));
     play_button->set_pref_size({ 192, 64 });
-    play_button->set_horizontal_anchor(HorizontalAnchor::Center);
     play_button->set_text(ResourceManager::get_font(constants::main_font), "Play");
     play_button->set_text_padding({ 40, 10 });
-    play_button->set_on_click_callback([this] { m_main_menu->set_visible(false); m_play_menu->set_visible(true); });
+    play_button->set_on_click_callback([this]
+    {
+        m_main_menu->hide();
+        m_play_menu->show();
+    });
 
     const GuiButton::SP editor_button = create_widget<GuiButton>();
     editor_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
     editor_button->set_background_texture_highlighted(ResourceManager::get_sprite(sprite_names::ui_blue_button_highlighted));
     editor_button->set_pref_size({ 192, 64 });
     editor_button->set_text_padding({ 40, 10 });
-    editor_button->set_horizontal_anchor(HorizontalAnchor::Center);
     editor_button->set_text(ResourceManager::get_font(constants::main_font), "Editor");
     editor_button->set_on_click_callback([] { SceneManager::change_scene(2); });
 
@@ -67,41 +66,27 @@ void MenuScene::init_main_menu()
     exit_button->set_background_texture_highlighted(ResourceManager::get_sprite(sprite_names::ui_red_button_highlighted));
     exit_button->set_pref_size({ 192, 64 });
     exit_button->set_text_padding({ 40, 10 });
-    exit_button->set_horizontal_anchor(HorizontalAnchor::Center);
     exit_button->set_text(ResourceManager::get_font(constants::main_font), "Exit");
     exit_button->set_on_click_callback([] { quit_game(); });
 
+    const GuiVerticalLayout::SP main_menu_layout = create_layout<GuiVerticalLayout>();
+    main_menu_layout->set_stretch({ 1.0f, 1.0f });
+    main_menu_layout->set_padding_between_items({ 0, 20 });
+    main_menu_layout->add_widget(play_button);
+    main_menu_layout->add_widget(editor_button);
+    main_menu_layout->add_widget(exit_button);
+
     m_main_menu = create_widget<GuiPanel>();
-    m_main_menu->set_align_items(AlignItems::Row);
     m_main_menu->set_stretch({ 1.0f, 0.8f });
-    m_main_menu->set_padding_between_items({ 20, 20 });
-    m_main_menu->set_offset_start_items({ 0, -20 });
-    m_main_menu->add_widget(play_button);
-    m_main_menu->add_widget(editor_button);
-    m_main_menu->add_widget(exit_button);
-    m_main_panel->add_widget(m_main_menu);
+    m_main_menu->set_layout(main_menu_layout);
+    m_main_layout->add_widget(m_main_menu);
 }
 
 void MenuScene::init_play_menu()
 {
-    m_play_menu = create_widget<GuiPanel>();
-    m_play_menu->set_align_items(AlignItems::Row);
-    m_play_menu->set_stretch({ 1.0f, 0.8f });
-    m_play_menu->set_horizontal_anchor(HorizontalAnchor::Center);
-    m_play_menu->set_visible(false);
-    
     const GuiText::SP select_map_text = create_widget<GuiText>();
     select_map_text->set_text(ResourceManager::get_font(constants::main_font), "Select a map");
     select_map_text->set_stretch({ 0.3f, 0.15f });
-    select_map_text->set_horizontal_anchor(HorizontalAnchor::Center);
-    m_play_menu->add_widget(select_map_text);
-
-    const GuiPanel::SP map_selection_panel = create_widget<GuiPanel>();
-    map_selection_panel->set_stretch({ 1.0f, 0.7f });
-    map_selection_panel->set_horizontal_anchor(HorizontalAnchor::Center);
-    map_selection_panel->set_align_items(AlignItems::Column);
-    map_selection_panel->set_padding_between_items({ 20, 20 });
-    m_play_menu->add_widget(map_selection_panel);
 
     const GuiButton::SP map1_button = create_widget<GuiButton>();
     map1_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
@@ -109,13 +94,11 @@ void MenuScene::init_play_menu()
     map1_button->set_pref_size({ 192, 64 });
     map1_button->set_text(ResourceManager::get_font(constants::main_font), "Map 1");
     map1_button->set_text_padding({ 40, 10 });
-    map1_button->set_vertical_anchor(VerticalAnchor::Center);
     map1_button->set_on_click_callback([]
     {
         SceneManager::set_scene_data(constants::menu_map_selected, constants::path_hex_map1);
         SceneManager::change_scene(1);
     });
-    map_selection_panel->add_widget(map1_button);
 
     const GuiButton::SP map4_button = create_widget<GuiButton>();
     map4_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
@@ -123,23 +106,39 @@ void MenuScene::init_play_menu()
     map4_button->set_pref_size({ 192, 64 });
     map4_button->set_text(ResourceManager::get_font(constants::main_font), "Map 4");
     map4_button->set_text_padding({ 40, 10 });
-    map4_button->set_vertical_anchor(VerticalAnchor::Center);
     map4_button->set_on_click_callback([]
     {
         SceneManager::set_scene_data(constants::menu_map_selected, constants::path_hex_map4);
         SceneManager::change_scene(1);
     });
-    map_selection_panel->add_widget(map4_button);
 
     const GuiButton::SP back_button = create_widget<GuiButton>();
     back_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
     back_button->set_background_texture_highlighted(ResourceManager::get_sprite(sprite_names::ui_blue_button_highlighted));
     back_button->set_pref_size({ 192, 64 });
     back_button->set_text(ResourceManager::get_font(constants::main_font), "Back");
-    back_button->set_horizontal_anchor(HorizontalAnchor::Center);
     back_button->set_text_padding({ 40, 10 });
-    back_button->set_on_click_callback([this] { m_main_menu->set_visible(true); m_play_menu->set_visible(false); });
-    m_play_menu->add_widget(back_button);
+    back_button->set_on_click_callback([this]
+    {
+        m_main_menu->show();
+        m_play_menu->hide();
+    });
 
-    m_main_panel->add_widget(m_play_menu);
+    const GuiHorizontalLayout::SP select_map_layout = create_layout<GuiHorizontalLayout>();
+    select_map_layout->set_stretch({ 1.0f, 0.7f });
+    select_map_layout->add_widget(map1_button);
+    select_map_layout->add_widget(map4_button);
+    select_map_layout->set_padding_between_items({ 20, 0 });
+
+    const GuiVerticalLayout::SP play_menu_layout = create_layout<GuiVerticalLayout>();
+    play_menu_layout->set_stretch({ 1.0f, 1.0f });
+    play_menu_layout->add_widget(select_map_text);
+    play_menu_layout->add_layout(select_map_layout);
+    play_menu_layout->add_widget(back_button);
+
+    m_play_menu = create_widget<GuiPanel>();
+    m_play_menu->set_stretch({ 1.0f, 0.8f });
+    m_play_menu->set_layout(play_menu_layout);
+    m_play_menu->hide();
+    m_main_layout->add_widget(m_play_menu);
 }

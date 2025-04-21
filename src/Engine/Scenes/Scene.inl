@@ -11,3 +11,9 @@ std::shared_ptr<T> Scene::create_widget(Args&&... args)
 {
     return std::make_shared<T>(std::forward<Args>(args)...);
 }
+
+template<typename T, typename ...Args> requires(std::derived_from<T, GuiLayout>)
+std::shared_ptr<T> Scene::create_layout(Args&&... args)
+{
+    return std::make_shared<T>(std::forward<Args>(args)...);
+}

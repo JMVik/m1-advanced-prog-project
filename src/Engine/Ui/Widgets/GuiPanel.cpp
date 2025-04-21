@@ -1,4 +1,4 @@
-#include "Engine/Ui/GuiPanel.hpp"
+#include "Engine/Ui/Widgets/GuiPanel.hpp"
 
 #include "Engine/Graphics/ShapeDrawer.hpp"
 #include "Engine/Managers/GuiManager.hpp"
@@ -15,6 +15,7 @@ void GuiPanel::draw()
 
     if (m_background_texture)
         m_background_texture->draw(m_position, m_size);
+
     GuiWidget::draw();
 }
 

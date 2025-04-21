@@ -39,6 +39,11 @@ void Scene::on_key_released(const Event::KeyboardButton& event)
         scene_object->on_key_released(event);
 }
 
+void Scene::set_layout(const GuiLayout::SP& layout)
+{
+    m_gui_manager.set_layout(layout);
+}
+
 void Scene::on_mouse_button_down(const Event::MouseButton& event)
 {
     Cursor::set_active_cursor(Cursor::Type::Dragging);
@@ -82,9 +87,4 @@ void Scene::on_window_resize(const Event::WindowResize& event)
     m_gui_manager.on_window_resize(event);
     for (const SceneObject::SP& scene_object : m_scene_objects)
         scene_object->on_window_resize(event);
-}
-
-void Scene::add_to_ui(const GuiWidget::SP& widget)
-{
-    m_gui_manager.add_to_main_panel(widget);
 }

@@ -1,7 +1,7 @@
 #ifndef ENGINE_GUI_PANEL_HPP
 #define ENGINE_GUI_PANEL_HPP
 
-#include "Engine/Ui/GuiWidget.hpp"
+#include "Engine/Ui/Widgets/GuiWidget.hpp"
 #include "Engine/Graphics/Texture.hpp"
 
 class GuiPanel : public GuiWidget

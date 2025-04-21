@@ -1,9 +1,11 @@
 #ifndef ENGINE_GUI_HPP
 #define ENGINE_GUI_HPP
 
-#include "Engine/Ui/GuiWidget.hpp"
-#include "Engine/Ui/GuiButton.hpp"
-#include "Engine/Ui/GuiText.hpp"
-#include "Engine/Ui/GuiPanel.hpp"
+#include "Engine/Ui/Widgets/GuiWidget.hpp"
+#include "Engine/Ui/Widgets/GuiButton.hpp"
+#include "Engine/Ui/Widgets/GuiText.hpp"
+#include "Engine/Ui/Widgets/GuiPanel.hpp"
+#include "Engine/Ui/Layouts/GuiVerticalLayout.hpp"
+#include "Engine/Ui/Layouts/GuiHorizontalLayout.hpp"
 
 #endif // ENGINE_GUI_HPP

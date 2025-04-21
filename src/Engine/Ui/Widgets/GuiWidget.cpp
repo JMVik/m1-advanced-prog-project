@@ -1,0 +1,143 @@
+#include "Engine/Ui/Widgets/GuiWidget.hpp"
+
+#include "Engine/Managers/WindowManager.hpp"
+#include "Engine/Ui/Layouts/GuiLayout.hpp"
+
+namespace
+{
+    Color get_next_debug_color()
+    {
+        static constexpr Color debug_colors[] = {
+            Color::White,
+            Color::Red,
+            Color::Green,
+            Color::Blue,
+            Color::Yellow,
+            Color::Magenta,
+            Color::Cyan,
+            Color::Orange,
+            Color::Purple,
+            Color::Pink
+        };
+        static size_t index = 0;
+        index = (index + 1) % (sizeof(debug_colors) / sizeof(Color));
+        return debug_colors[index];
+    }
+}
+
+GuiWidget::GuiWidget()
+{
+    m_debug_color = get_next_debug_color();
+}
+
+void GuiWidget::set_position(const Vector2f& position)
+{
+    m_position = position;
+    update_layout();
+}
+
+void GuiWidget::set_pref_size(const Vector2f& size)
+{
+    m_size = size;
+    m_pref_size_factor = WindowManager::get_size().cast<float>() / size;
+}
+
+void GuiWidget::set_layout(GuiLayout::SP layout)
+{
+    m_layout = std::move(layout);
+    m_layout->set_parent_widget(this);
+}
+
+void GuiWidget::update_layout()
+{
+    if (m_layout)
+        m_layout->update_layout();
+}
+
+void GuiWidget::hide()
+{
+    m_visible = false;
+    if (m_parent_layout)
+        m_parent_layout->update_layout();
+    else
+        update_layout();
+}
+
+void GuiWidget::show()
+{
+    m_visible = true;
+    if (m_parent_layout)
+        m_parent_layout->update_layout();
+    else
+        update_layout();
+}
+
+void GuiWidget::set_size(const Vector2f& size)
+{
+    m_size = size;
+    update_layout();
+}
+
+bool GuiWidget::contains(const Vector2f& point) const
+{
+    return point.x >= m_position.x && point.x <= m_position.x + m_size.x &&
+           point.y >= m_position.y && point.y <= m_position.y + m_size.y;
+}
+
+bool GuiWidget::is_on_interactable_element(const Vector2f& point) const
+{
+    if (m_interactable && contains(point))
+        return true;
+
+    if (m_layout)
+        return m_layout->is_on_interactable_element(point);
+
+    return false;
+}
+
+void GuiWidget::on_mouse_move(const Event::MouseMove& event)
+{
+    if (!m_visible)
+        return;
+
+    if (m_layout)
+        m_layout->on_mouse_move(event);
+    else 
+        m_hovered = contains(event.position.cast<float>());
+}
+
+void GuiWidget::on_mouse_button_down(const Event::MouseButton& event)
+{
+    if (!m_visible)
+        return;
+
+    if (m_layout)
+        m_layout->on_mouse_button_down(event);
+}
+
+void GuiWidget::on_mouse_button_up(const Event::MouseButton& event)
+{
+    if (!m_visible)
+        return;
+
+    if (m_layout)
+        m_layout->on_mouse_button_up(event);
+}
+
+void GuiWidget::draw()
+{
+    if (!m_visible)
+        return;
+
+    if (m_layout)
+        m_layout->draw();
+}
+
+void GuiWidget::draw_debug()
+{
+    if (!m_visible)
+        return;
+
+    if (m_layout)
+        m_layout->draw_debug();
+}

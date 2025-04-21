@@ -5,37 +5,37 @@ bool GuiManager::debug_mode = false;
 void GuiManager::draw()
 {
     if (debug_mode)
-        m_main_panel.draw_debug();
+        m_main_widget.draw_debug();
     else
-        m_main_panel.draw();
+        m_main_widget.draw();
 }
 
 bool GuiManager::is_on_interactable_ui_element(const Vector2f& point) const
 {
-    return m_main_panel.is_on_interactable_element(point);
+    return m_main_widget.is_on_interactable_element(point);
 }
 
 void GuiManager::on_mouse_move(const Event::MouseMove& event)
 {
-    m_main_panel.on_mouse_move(event);
+    m_main_widget.on_mouse_move(event);
 }
 
 void GuiManager::on_mouse_button_down(const Event::MouseButton& event)
 {
-    m_main_panel.on_mouse_button_down(event);
+    m_main_widget.on_mouse_button_down(event);
 }
 
 void GuiManager::on_mouse_button_up(const Event::MouseButton& event)
 {
-    m_main_panel.on_mouse_button_up(event);
+    m_main_widget.on_mouse_button_up(event);
 }
 
 void GuiManager::on_window_resize(const Event::WindowResize& event)
 {
-    m_main_panel.set_size(event.size.cast<float>());
+    m_main_widget.set_size(event.size.cast<float>());
 }
 
-void GuiManager::add_to_main_panel(const GuiWidget::SP& widget)
+void GuiManager::set_layout(const GuiLayout::SP& layout)
 {
-    m_main_panel.add_widget(widget);
+    m_main_widget.set_layout(layout);
 }
