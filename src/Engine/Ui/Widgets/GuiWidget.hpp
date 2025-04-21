@@ -26,7 +26,7 @@ public:
     virtual void set_stretch(const Vector2f& stretch_size) { m_stretch_size = stretch_size; }
     virtual void set_layout(std::shared_ptr<GuiLayout> layout);
     virtual void set_parent_layout(GuiLayout* parent_layout) { m_parent_layout = parent_layout; }
-    virtual void update_layout();
+    virtual void set_interactable(const bool interactable) { m_interactable = interactable; }
     virtual void hide();
     virtual void show();
     [[nodiscard]] virtual const Vector2f& get_position() const { return m_position; }
@@ -45,6 +45,8 @@ public:
     virtual void draw_debug();
 
 protected:
+    virtual void update_layout();
+
     Vector2f m_position;
     Vector2f m_size;
     Vector2f m_pref_size_factor = Vector2f::Zero;

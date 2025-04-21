@@ -14,10 +14,14 @@ public:
     void update() override;
     void draw() override;
 
+    void on_key_pressed(const Event::KeyboardButton& event) override;
+
 private:
+    GuiPanel::SP m_pause_menu = nullptr;
     Map::SP m_map;
     GameManager::SP m_game_manager;
     GameInteractionManager::SP m_game_ui;
+    bool m_pause = false;
 };
 
 #endif // KONKR_GAME_SCENE_HPP

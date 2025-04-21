@@ -36,6 +36,7 @@ bool sdl::init()
     }
 
     SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "1");
+    SDL_SetRenderDrawBlendMode(g_renderer, SDL_BLENDMODE_BLEND);
 
     if (TTF_Init() < 0)
     {
@@ -149,6 +150,8 @@ Keyboard::Key sdl::from_sdl_to_keyboard_key(const SDL_Scancode key)
     case SDL_SCANCODE_LCTRL:
     case SDL_SCANCODE_RCTRL:
         return Keyboard::Key::Ctrl;
+    case SDL_SCANCODE_ESCAPE:
+        return Keyboard::Key::Escape;
     default:
         return Keyboard::Key::NotRecognized;
     }
@@ -237,6 +240,8 @@ SDL_Scancode sdl::from_keyboard_key_to_sdl(const Keyboard::Key key)
         return SDL_SCANCODE_LALT;
     case Keyboard::Key::Ctrl:
         return SDL_SCANCODE_LCTRL;
+    case Keyboard::Key::Escape:
+        return SDL_SCANCODE_ESCAPE;
     default:
         return SDL_SCANCODE_UNKNOWN;
     }

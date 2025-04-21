@@ -86,7 +86,7 @@ bool GuiWidget::contains(const Vector2f& point) const
 
 bool GuiWidget::is_on_interactable_element(const Vector2f& point) const
 {
-    if (m_interactable && contains(point))
+    if (m_visible && m_interactable && contains(point))
         return true;
 
     if (m_layout)

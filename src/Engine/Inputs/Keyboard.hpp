@@ -42,7 +42,8 @@ public:
         Up,
         Down,
         Alt,
-        Ctrl
+        Ctrl,
+        Escape
     };
 
     static bool is_key_pressed(Key key);
