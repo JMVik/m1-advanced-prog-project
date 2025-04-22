@@ -64,7 +64,7 @@ void GuiHorizontalLayout::update_widgets_position_center() const
 
 void GuiHorizontalLayout::update_widgets_position_right() const
 {
-    float x_position_accumulated = m_parent_widget->get_position().x + m_parent_widget->get_size().x;
+    float x_position_accumulated = m_parent_widget->get_position().x + m_parent_widget->get_size().x - m_offset_start_items.x;
     for (const GuiWidget::SP& widget : visible_widgets())
     {
         Vector2f new_position{};

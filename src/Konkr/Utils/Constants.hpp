@@ -83,6 +83,8 @@ namespace sprite_names
     inline const std::string ui_cursor_dragging = "UiCursorDragging";
     inline const std::string ui_gearwheel = "UiGearwheel";
     inline const std::string ui_gearwheel_hovered = "UiGearwheelHovered";
+    inline const std::string ui_red_cross = "UiRedCross";
+    inline const std::string ui_red_cross_hovered = "UiRedCrossHovered";
 
     const std::string& from_sprite_type(SpriteType type);
     const std::string& from_hex_direction(HexDirection direction);
@@ -153,6 +155,8 @@ namespace constants
         { sprite_names::ui_cursor_dragging,         { Recti {896, 0  , 64 , 64 }, true } },
         { sprite_names::ui_gearwheel,               { Recti {768, 64 , 64 , 64 }, true } },
         { sprite_names::ui_gearwheel_hovered,       { Recti {832, 64 , 64 , 64 }, true } },
+        { sprite_names::ui_red_cross,               { Recti {768, 128, 64 , 64 }, true } },
+        { sprite_names::ui_red_cross_hovered,       { Recti {832, 128, 64 , 64 }, true } },
     };
 } // namespace constants
 

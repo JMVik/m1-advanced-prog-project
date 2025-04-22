@@ -2,6 +2,7 @@
 
 #include "Konkr/Scenes/MenuScene.hpp"
 #include "Konkr/Scenes/GameScene.hpp"
+#include "Konkr/Scenes/EditorScene.hpp"
 #include "Konkr/Utils/Constants.hpp"
 #include "Engine/Utils/Timer.hpp"
 
@@ -20,6 +21,7 @@ Konkr::Konkr()
 
     m_scene_manager->register_scene<MenuScene>();
     m_scene_manager->register_scene<GameScene>();
+    m_scene_manager->register_scene<EditorScene>();
     SceneManager::change_scene(0);
 
     m_timer.set_delay(1.0f);
