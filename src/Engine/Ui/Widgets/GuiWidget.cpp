@@ -2,26 +2,17 @@
 
 #include "Engine/Managers/WindowManager.hpp"
 #include "Engine/Ui/Layouts/GuiLayout.hpp"
+#include "Engine/Utils/Random.hpp"
 
 namespace
 {
     Color get_next_debug_color()
     {
-        static constexpr Color debug_colors[] = {
-            Color::White,
-            Color::Red,
-            Color::Green,
-            Color::Blue,
-            Color::Yellow,
-            Color::Magenta,
-            Color::Cyan,
-            Color::Orange,
-            Color::Purple,
-            Color::Pink
-        };
-        static size_t index = 0;
-        index = (index + 1) % (sizeof(debug_colors) / sizeof(Color));
-        return debug_colors[index];
+        return Color {
+            random::next<std::uint8_t>(0, 255),
+            random::next<std::uint8_t>(0, 255),
+            random::next<std::uint8_t>(0, 255),
+        255 };
     }
 }
 

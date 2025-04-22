@@ -40,7 +40,6 @@ void GameScene::setup_ui()
     set_layout(main_layout);
 }
 
-
 void GameScene::init_game_ui(const GuiVerticalLayout::SP& main_layout)
 {
     m_game_menu = create_widget<GuiPanel>();
