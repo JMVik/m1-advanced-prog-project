@@ -17,7 +17,6 @@ public:
     using SP = std::shared_ptr<GuiHorizontalLayout>;
 
 protected:
-    void update_widgets_size() const;
     void update_widgets_position() const;
     void update_widgets_position_left() const;
     void update_widgets_position_center() const;

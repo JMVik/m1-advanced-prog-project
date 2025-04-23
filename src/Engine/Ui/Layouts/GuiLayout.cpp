@@ -2,6 +2,7 @@
 
 #include <algorithm>
 
+#include "Engine/Managers/WindowManager.hpp"
 #include "Engine/Ui/Widgets/GuiPanel.hpp"
 #include "Engine/Ui/Widgets/GuiWidget.hpp"
 
@@ -66,4 +67,15 @@ void GuiLayout::on_mouse_button_up(const Event::MouseButton& event)
 {
     for (const GuiWidget::SP& widget : visible_widgets())
         widget->on_mouse_button_up(event);
+}
+
+void GuiLayout::update_widgets_size() const
+{
+    for (const GuiWidget::SP& widget : visible_widgets())
+    {
+        if (widget->get_strech() != Vector2f::Zero)
+            widget->set_size(m_parent_widget->get_size() * widget->get_strech());
+        else if (widget->get_pref_size_factor() != Vector2f::Zero)
+            widget->set_size(WindowManager::get_size().cast<float>() / widget->get_pref_size_factor());
+    }
 }

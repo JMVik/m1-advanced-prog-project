@@ -17,7 +17,10 @@ namespace
     }
 }
 
+int GuiWidget::s_id_counter = 0;
+
 GuiWidget::GuiWidget()
+    : m_id(s_id_counter++)
 {
     m_debug_color = get_next_debug_color();
 }

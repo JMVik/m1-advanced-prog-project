@@ -8,17 +8,6 @@ void GuiHorizontalLayout::update_layout()
     update_widgets_position();
 }
 
-void GuiHorizontalLayout::update_widgets_size() const
-{
-    for (const GuiWidget::SP& widget : visible_widgets())
-    {
-        if (widget->get_strech() != Vector2f::Zero)
-            widget->set_size(m_parent_widget->get_size() * widget->get_strech());
-        else if (widget->get_pref_size_factor() != Vector2f::Zero)
-            widget->set_size(WindowManager::get_size().cast<float>() / widget->get_pref_size_factor());
-    }
-}
-
 void GuiHorizontalLayout::update_widgets_position() const
 {
     switch (m_horizontal_start)

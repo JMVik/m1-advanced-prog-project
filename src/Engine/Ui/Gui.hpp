@@ -7,5 +7,6 @@
 #include "Engine/Ui/Widgets/GuiPanel.hpp"
 #include "Engine/Ui/Layouts/GuiVerticalLayout.hpp"
 #include "Engine/Ui/Layouts/GuiHorizontalLayout.hpp"
+#include "Engine/Ui/Layouts/GuiAnchorLayout.hpp"
 
 #endif // ENGINE_GUI_HPP

@@ -41,6 +41,7 @@ public:
 
 protected:
     [[nodiscard]] auto visible_widgets() const { return m_widgets | std::views::filter([](const GuiWidget::SP& widget) { return widget->is_visible(); }); }
+    virtual void update_widgets_size() const;
 
     std::vector<GuiWidget::SP> m_widgets{};
     Vector2f m_strech = Vector2f::Zero;

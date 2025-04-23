@@ -10,7 +10,7 @@ class GuiLayout;
 
 /// <summary>
 /// Base class for all GUI widgets.
-/// By default, it is interactable, visible and not clickable.
+/// By default, it is interactable, visible, not clickable and has a unique id.
 /// When you set the prefered size, it will be used to compute a size factor so when the window is resized,
 /// the widget will be resized accordingly.
 /// </summary>
@@ -26,6 +26,8 @@ public:
 
     using SP = std::shared_ptr<GuiWidget>;
 
+    virtual void show();
+    virtual void hide();
     virtual void set_position(const Vector2f& position);
     virtual void set_size(const Vector2f& size);
     virtual void set_pref_size(const Vector2f& size);
@@ -33,8 +35,7 @@ public:
     virtual void set_layout(std::shared_ptr<GuiLayout> layout);
     virtual void set_parent_layout(GuiLayout* parent_layout) { m_parent_layout = parent_layout; }
     virtual void set_interactable(const bool interactable) { m_interactable = interactable; }
-    virtual void hide();
-    virtual void show();
+    [[nodiscard]] int get_id() const { return m_id; }
     [[nodiscard]] virtual const Vector2f& get_position() const { return m_position; }
     [[nodiscard]] virtual const Vector2f& get_size() const { return m_size; }
     [[nodiscard]] virtual const Vector2f& get_strech() const { return m_stretch_size; }
@@ -65,6 +66,11 @@ protected:
     std::shared_ptr<GuiLayout> m_layout = nullptr;
     GuiLayout* m_parent_layout = nullptr;
     Color m_debug_color;
+
+private:
+    int m_id;
+
+    static int s_id_counter;
 };
 
 #endif // ENGINE_GUI_WIDGET_HPP

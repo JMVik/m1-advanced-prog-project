@@ -46,35 +46,35 @@ void EditorScene::init_editor_ui(const GuiVerticalLayout::SP& main_layout)
     m_editor_menu->set_stretch({ 1.0f, 1.0f });
     main_layout->add_widget(m_editor_menu);
 
-    const GuiVerticalLayout::SP game_editor_layout = create_layout<GuiVerticalLayout>();
-    game_editor_layout->set_stretch({ 1.0f, 1.0f });
-    m_editor_menu->set_layout(game_editor_layout);
+    const GuiAnchorLayout::SP editor_menu_layout = create_layout<GuiAnchorLayout>();
+    editor_menu_layout->set_stretch({ 1.0f, 1.0f });
+    m_editor_menu->set_layout(editor_menu_layout);
 
+    // TOP PANEL
     const GuiPanel::SP top_panel = create_widget<GuiPanel>();
     top_panel->set_stretch({ 1.0f, 0.075f });
-    game_editor_layout->add_widget(top_panel);
+    editor_menu_layout->add_widget(top_panel);
+    editor_menu_layout->set_anchor(top_panel, Horizontal::Center, Vertical::Top);
 
-    const GuiHorizontalLayout::SP game_editor_top_layout = create_layout<GuiHorizontalLayout>();
-    game_editor_top_layout->set_stretch({ 1.0f, 1.0f });
-    game_editor_top_layout->set_horizontal_start(Horizontal::Left);
-    game_editor_top_layout->set_offset_start_items({ 20, 0 });
-    top_panel->set_layout(game_editor_top_layout);
+    const GuiHorizontalLayout::SP editor_top_layout = create_layout<GuiHorizontalLayout>();
+    editor_top_layout->set_stretch({ 1.0f, 1.0f });
+    editor_top_layout->set_horizontal_start(Horizontal::Left);
+    editor_top_layout->set_offset_start_items({ 20, 0 });
+    top_panel->set_layout(editor_top_layout);
 
     const GuiButton::SP settings_button = create_widget<GuiButton>();
     settings_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_gearwheel));
     settings_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_gearwheel_hovered));
     settings_button->set_pref_size({ 32, 32 });
     settings_button->set_on_click_callback([this] { m_pause_menu->toggle_pause_menu(); });
-    game_editor_top_layout->add_widget(settings_button);
+    editor_top_layout->add_widget(settings_button);
 
-    const GuiPanel::SP middle_panel = create_widget<GuiPanel>();
-    middle_panel->set_stretch({ 1.0f, 0.825f });
-    game_editor_layout->add_widget(middle_panel);
-
+    // BOTTOM PANEL
     const GuiPanel::SP bottom_panel = create_widget<GuiPanel>();
     bottom_panel->set_background_color({ 0, 0, 0, 64 });
     bottom_panel->set_stretch({ 1.0f, 0.1f });
-    game_editor_layout->add_widget(bottom_panel);
+    editor_menu_layout->add_widget(bottom_panel);
+    editor_menu_layout->set_anchor(bottom_panel, Horizontal::Center, Vertical::Bottom);
 
     m_pause_menu->set_associated_widget(m_editor_menu);
 }
