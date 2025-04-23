@@ -8,9 +8,45 @@ void GuiAnchorLayout::update_layout()
     update_widgets_position();
 }
 
-void GuiAnchorLayout::set_anchor(const GuiWidget::SP& widget, Horizontal horizontal_anchor, Vertical vertical_anchor)
+void GuiAnchorLayout::add_widget(const GuiWidget::SP& widget)
+{
+    GuiLayout::add_widget(widget);
+}
+
+void GuiAnchorLayout::add_layout(const GuiLayout::SP& layout)
+{
+    GuiLayout::add_layout(layout);
+}
+
+void GuiAnchorLayout::add_widget(const GuiWidget::SP& widget, const Horizontal horizontal_anchor, const Vertical vertical_anchor)
+{
+    GuiLayout::add_widget(widget);
+    set_anchor(widget, horizontal_anchor, vertical_anchor);
+}
+
+void GuiAnchorLayout::add_layout(const GuiLayout::SP& layout, const Horizontal horizontal_anchor, const Vertical vertical_anchor)
+{
+    GuiLayout::add_layout(layout);
+    set_anchor(layout, horizontal_anchor, vertical_anchor);
+}
+
+void GuiAnchorLayout::set_anchor(const GuiWidget::SP& widget, const Horizontal horizontal_anchor, const Vertical vertical_anchor)
 {
     m_widget_anchors[widget->get_id()] = { horizontal_anchor, vertical_anchor };
+}
+
+void GuiAnchorLayout::set_anchor(const GuiLayout::SP& layout, const Horizontal horizontal_anchor, const Vertical vertical_anchor)
+{
+    const auto res = std::ranges::find_if(m_widgets, [&layout](const GuiWidget::SP& widget)
+    {
+        return widget->get_layout() == layout;
+    });
+    if (res == m_widgets.end())
+    {
+        logs::error("GuiLayout must be added in GuiAnchorLayout order to set the anchor.");
+        throw std::runtime_error("GuiLayout must be added in GuiAnchorLayout order to set the anchor.");
+    }
+    m_widget_anchors[(*res)->get_id()] = { horizontal_anchor, vertical_anchor };
 }
 
 void GuiAnchorLayout::update_widgets_position() const
