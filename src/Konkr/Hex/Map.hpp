@@ -14,6 +14,7 @@ public:
 
     void update() override;
     void draw() override;
+    void draw_hex(const HexTile& hex) const;
 
     void on_key_pressed(const Event::KeyboardButton& event) override;
     void on_mouse_wheel(const Event::MouseWheel& event) override;
@@ -23,15 +24,16 @@ public:
     void on_window_resize(const Event::WindowResize& event) override;
 
     void set_map(HexContainer map) { m_map = std::move(map); }
-    [[nodiscard]] std::optional<HexTile::REF> get_hex_by_screen_coords(const Vector2i& mouse_pos);
+    [[nodiscard]] std::optional<HexTile::REF> get_hex_by_screen_coords(const Vector2i& position);
+    [[nodiscard]] Vector3i get_hex_coords_by_screen_coords(const Vector2i& position) const;
     [[nodiscard]] Vector2f get_decoration_size(const HexTile& hex) const;
     [[nodiscard]] HexContainer& get_map() { return m_map; }
+    [[nodiscard]] bool is_dragging() const { return dragging; }
 
     using SP = std::shared_ptr<Map>;
 
 private:
     [[nodiscard]] Vector2f get_hex_center_pixel(const HexTile& hex) const;
-    void draw_hex(const HexTile& hex) const;
 
     HexContainer m_map;
     Vector2f m_map_offset{};

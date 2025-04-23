@@ -9,6 +9,7 @@ void EditorScene::init()
 {
     setup_ui();
     m_map = create_scene_object<Map>();
+    m_editor_manager = create_scene_object<EditorManager>(m_map);
 }
 
 void EditorScene::on_enter()
@@ -21,6 +22,8 @@ void EditorScene::on_enter()
 void EditorScene::on_key_pressed(const Event::KeyboardButton& event)
 {
     Scene::on_key_pressed(event);
+    if (event.key == Keyboard::Key::Escape)
+        m_pause_menu->toggle_pause_menu();
 }
 
 void EditorScene::setup_ui()
@@ -48,7 +51,7 @@ void EditorScene::init_editor_ui(const GuiVerticalLayout::SP& main_layout)
     m_editor_menu->set_layout(game_editor_layout);
 
     const GuiPanel::SP top_panel = create_widget<GuiPanel>();
-    top_panel->set_stretch({ 1.0f, 0.1f });
+    top_panel->set_stretch({ 1.0f, 0.075f });
     game_editor_layout->add_widget(top_panel);
 
     const GuiHorizontalLayout::SP game_editor_top_layout = create_layout<GuiHorizontalLayout>();
@@ -65,7 +68,7 @@ void EditorScene::init_editor_ui(const GuiVerticalLayout::SP& main_layout)
     game_editor_top_layout->add_widget(settings_button);
 
     const GuiPanel::SP middle_panel = create_widget<GuiPanel>();
-    middle_panel->set_stretch({ 1.0f, 0.8f });
+    middle_panel->set_stretch({ 1.0f, 0.825f });
     game_editor_layout->add_widget(middle_panel);
 
     const GuiPanel::SP bottom_panel = create_widget<GuiPanel>();

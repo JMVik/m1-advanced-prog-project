@@ -10,7 +10,7 @@ class GuiLayout;
 
 /// <summary>
 /// Base class for all GUI widgets.
-/// By default, it is interactable and visible.
+/// By default, it is interactable, visible and not clickable.
 /// When you set the prefered size, it will be used to compute a size factor so when the window is resized,
 /// the widget will be resized accordingly.
 /// </summary>
@@ -41,6 +41,7 @@ public:
     [[nodiscard]] virtual const Vector2f& get_pref_size_factor() const { return m_pref_size_factor; }
     [[nodiscard]] virtual bool contains(const Vector2f& point) const;
     [[nodiscard]] virtual bool is_on_interactable_element(const Vector2f& point) const;
+    [[nodiscard]] virtual bool is_on_clickable_element(const Vector2f& point) const;
     [[nodiscard]] virtual bool is_visible() const { return m_visible; }
 
     virtual void on_mouse_move(const Event::MouseMove& event);
@@ -60,6 +61,7 @@ protected:
     bool m_interactable = true;
     bool m_visible = true;
     bool m_hovered = false;
+    bool m_clickable = false;
     std::shared_ptr<GuiLayout> m_layout = nullptr;
     GuiLayout* m_parent_layout = nullptr;
     Color m_debug_color;

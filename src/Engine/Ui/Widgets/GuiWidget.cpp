@@ -9,10 +9,11 @@ namespace
     Color get_next_debug_color()
     {
         return Color {
-            random::next<std::uint8_t>(0, 255),
-            random::next<std::uint8_t>(0, 255),
-            random::next<std::uint8_t>(0, 255),
-        255 };
+            static_cast<std::uint8_t>(random::next(0, 255)),
+            static_cast<std::uint8_t>(random::next(0, 255)),
+            static_cast<std::uint8_t>(random::next(0, 255)),
+            255
+        };
     }
 }
 
@@ -82,6 +83,17 @@ bool GuiWidget::is_on_interactable_element(const Vector2f& point) const
 
     if (m_layout)
         return m_layout->is_on_interactable_element(point);
+
+    return false;
+}
+
+bool GuiWidget::is_on_clickable_element(const Vector2f& point) const
+{
+    if (m_visible && m_interactable && m_clickable && contains(point))
+        return true;
+
+    if (m_layout)
+        return m_layout->is_on_clickable_element(point);
 
     return false;
 }

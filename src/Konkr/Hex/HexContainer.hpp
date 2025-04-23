@@ -27,7 +27,8 @@ private:
 public:
     HexContainer() = default;
 
-    void add_hex(const HexTile& hex);
+    HexTile::REF add_hex(const HexTile& hex);
+    void remove_hex(const Vector3i& pos);
     std::optional<HexTile::REF> get_neighbor(const HexTile& from, HexDirection direction);
     std::vector<HexTile::REF> get_player_hexes(int player);
     std::vector<HexTile::REF> get_neighbors(const HexTile& from);

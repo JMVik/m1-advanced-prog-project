@@ -30,7 +30,8 @@ public:
     [[nodiscard]] std::vector<Texture::SP> get_fence_sprites() const;
     [[nodiscard]] bool has_foreground() const;
     [[nodiscard]] bool has_building() const;
-    [[nodiscard]] bool is(const int q, const int r, const int s) const { return m_position == Vector3i{ q, r, s }; }
+    [[nodiscard]] bool is(const Vector3i& coords) const { return m_position == coords; }
+    void set_position(const Vector3i& position) { m_position = position; }
     void set_decoration(HexDecoration decoration);
     void set_player(int player);
     void set_fence(HexDirection direction, bool value);
@@ -62,7 +63,7 @@ private:
     HexDecoration m_decoration;
     int m_player;
     std::bitset<6> m_fences{0};
-    SpriteType m_sprite_tile = SpriteType::Tile3;
+    SpriteType m_sprite_tile = SpriteType::Tile0;
     SpriteType m_sprite_decoration = SpriteType::None;
 };
 

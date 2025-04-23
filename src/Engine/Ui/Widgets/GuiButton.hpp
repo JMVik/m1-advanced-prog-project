@@ -9,7 +9,7 @@
 class GuiButton : public GuiWidget
 {
 public:
-    GuiButton() = default;
+    GuiButton();
 
     void set_size(const Vector2f& size) override;
     void set_position(const Vector2f& position) override;

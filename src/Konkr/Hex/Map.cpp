@@ -92,9 +92,20 @@ void Map::on_window_resize(const Event::WindowResize& event)
     m_background_rect.h = event.size.y;
 }
 
-std::optional<HexTile::REF> Map::get_hex_by_screen_coords(const Vector2i& mouse_pos)
+std::optional<HexTile::REF> Map::get_hex_by_screen_coords(const Vector2i& position)
 {
-    const Vector2f point = (mouse_pos.cast<float>() + m_map_offset - m_map_origin) / m_hex_size;
+    const Vector3i coords = get_hex_coords_by_screen_coords(position);
+
+    for (HexTile& hex : m_map | std::views::values)
+        if (hex.is(coords))
+            return std::ref(hex);
+
+    return std::nullopt;
+}
+
+Vector3i Map::get_hex_coords_by_screen_coords(const Vector2i& position) const
+{
+    const Vector2f point = (position.cast<float>() + m_map_offset - m_map_origin) / m_hex_size;
 
     const float q = std::numbers::sqrt3_v<float> / 3.0f * point.x - 1.0f / 3.0f * point.y;
     const float r = 2.0f / 3.0f * point.y;
@@ -115,11 +126,7 @@ std::optional<HexTile::REF> Map::get_hex_by_screen_coords(const Vector2i& mouse_
     else
         s_rounded = -q_rounded - r_rounded;
 
-    for (HexTile& hex : m_map | std::views::values)
-        if (hex.is(static_cast<int>(q_rounded), static_cast<int>(r_rounded), static_cast<int>(s_rounded)))
-            return std::ref(hex);
-
-    return std::nullopt;
+    return Vector3i{ static_cast<int>(q_rounded), static_cast<int>(r_rounded), static_cast<int>(s_rounded) };
 }
 
 Vector2f Map::get_decoration_size(const HexTile& hex) const

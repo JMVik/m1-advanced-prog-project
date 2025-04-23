@@ -64,10 +64,14 @@ std::string engine_utils::keyboard_key_to_string(const Keyboard::Key key)
         return "Up";
     case Keyboard::Key::Down:
         return "Down";
-    case Keyboard::Key::Alt:
-        return "Alt";
-    case Keyboard::Key::Ctrl:
-        return "Control";
+    case Keyboard::Key::L_Alt:
+        return "Left Alt";
+    case Keyboard::Key::R_Alt:
+        return "Right Alt";
+    case Keyboard::Key::L_Ctrl:
+        return "Left Control";
+    case Keyboard::Key::R_Ctrl:
+        return "Right Control";
     case Keyboard::Key::NotRecognized:
         return "Not recognized";
     default:

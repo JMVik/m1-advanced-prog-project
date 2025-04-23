@@ -2,6 +2,7 @@
 #define KONKR_EDITOR_SCENE_HPP
 
 #include "Engine/Scenes/Scene.hpp"
+#include "Konkr/Editor/EditorManager.hpp"
 #include "Konkr/Hex/Map.hpp"
 #include "Konkr/Widgets/PauseMenu.hpp"
 
@@ -20,6 +21,7 @@ private:
     GuiPanel::SP m_editor_menu = nullptr;
     PauseMenu::SP m_pause_menu = nullptr;
     Map::SP m_map = nullptr;
+    EditorManager::SP m_editor_manager = nullptr;
 };
 
 #endif // KONKR_EDITOR_SCENE_HPP

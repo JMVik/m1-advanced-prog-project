@@ -145,11 +145,13 @@ Keyboard::Key sdl::from_sdl_to_keyboard_key(const SDL_Scancode key)
     case SDL_SCANCODE_DOWN:
         return Keyboard::Key::Down;
     case SDL_SCANCODE_LALT:
+        return Keyboard::Key::L_Alt;
     case SDL_SCANCODE_RALT:
-        return Keyboard::Key::Alt;
+        return Keyboard::Key::R_Alt;
     case SDL_SCANCODE_LCTRL:
+        return Keyboard::Key::L_Ctrl;
     case SDL_SCANCODE_RCTRL:
-        return Keyboard::Key::Ctrl;
+        return Keyboard::Key::R_Ctrl;
     case SDL_SCANCODE_ESCAPE:
         return Keyboard::Key::Escape;
     default:
@@ -236,10 +238,14 @@ SDL_Scancode sdl::from_keyboard_key_to_sdl(const Keyboard::Key key)
         return SDL_SCANCODE_UP;
     case Keyboard::Key::Down:
         return SDL_SCANCODE_DOWN;
-    case Keyboard::Key::Alt:
+    case Keyboard::Key::L_Alt:
         return SDL_SCANCODE_LALT;
-    case Keyboard::Key::Ctrl:
+    case Keyboard::Key::R_Alt:
+        return SDL_SCANCODE_RALT;
+    case Keyboard::Key::L_Ctrl:
         return SDL_SCANCODE_LCTRL;
+    case Keyboard::Key::R_Ctrl:
+        return SDL_SCANCODE_RCTRL;
     case Keyboard::Key::Escape:
         return SDL_SCANCODE_ESCAPE;
     default:

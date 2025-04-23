@@ -12,6 +12,8 @@ public:
     void draw();
 
     [[nodiscard]] bool is_on_interactable_ui_element(const Vector2f& point) const;
+    [[nodiscard]] bool is_on_clickable_ui_element(const Vector2f& point) const;
+
     void on_mouse_move(const Event::MouseMove& event);
     void on_mouse_button_down(const Event::MouseButton& event);
     void on_mouse_button_up(const Event::MouseButton& event);

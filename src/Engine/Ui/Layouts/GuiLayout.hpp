@@ -33,6 +33,7 @@ public:
     virtual void add_widget(const GuiWidget::SP& widget);
     virtual void add_layout(const SP& layout);
     virtual bool is_on_interactable_element(const Vector2f& point);
+    virtual bool is_on_clickable_element(const Vector2f& point);
     virtual void on_mouse_move(const Event::MouseMove& event);
     virtual void on_mouse_button_down(const Event::MouseButton& event);
     virtual void on_mouse_button_up(const Event::MouseButton& event);

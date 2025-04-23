@@ -40,6 +40,6 @@ void Konkr::frame()
 
 void Konkr::on_key_pressed(const Event::KeyboardButton& event)
 {
-    if (event.key == Keyboard::Key::Alt)
+    if (event.key == Keyboard::Key::R_Alt)
         GuiManager::debug_mode = !GuiManager::debug_mode;
 }

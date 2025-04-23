@@ -22,12 +22,6 @@ namespace random
         std::uniform_real_distribution<T> distribution(min, max);
         return distribution(internal::random_engine);
     }
-
-    template<> inline std::uint8_t next(const std::uint8_t min, const std::uint8_t max)
-    {
-        std::uniform_int_distribution<> distribution(min, max);
-        return static_cast<std::uint8_t>(distribution(internal::random_engine));
-    }
 }
 
 #endif // ENGINE_RANDOM_HPP

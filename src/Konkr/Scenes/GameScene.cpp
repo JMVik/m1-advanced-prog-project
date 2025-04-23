@@ -51,7 +51,7 @@ void GameScene::init_game_ui(const GuiVerticalLayout::SP& main_layout)
     m_game_menu->set_layout(game_menu_layout);
 
     const GuiPanel::SP top_panel = create_widget<GuiPanel>();
-    top_panel->set_stretch({ 1.0f, 0.1f });
+    top_panel->set_stretch({ 1.0f, 0.075f });
     game_menu_layout->add_widget(top_panel);
 
     const GuiHorizontalLayout::SP game_menu_top_layout = create_layout<GuiHorizontalLayout>();
@@ -68,7 +68,7 @@ void GameScene::init_game_ui(const GuiVerticalLayout::SP& main_layout)
     game_menu_top_layout->add_widget(settings_button);
 
     const GuiPanel::SP middle_panel = create_widget<GuiPanel>();
-    middle_panel->set_stretch({ 1.0f, 0.8f });
+    middle_panel->set_stretch({ 1.0f, 0.825f });
     game_menu_layout->add_widget(middle_panel);
 
     const GuiPanel::SP bottom_panel = create_widget<GuiPanel>();

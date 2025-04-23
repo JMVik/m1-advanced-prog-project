@@ -13,6 +13,11 @@ void GuiButton::set_text(const Font::SP& font, std::string text)
     m_text.set_text(font, std::move(text));
 }
 
+GuiButton::GuiButton()
+{
+    m_clickable = true;
+}
+
 void GuiButton::set_size(const Vector2f& size)
 {
     m_size = size;

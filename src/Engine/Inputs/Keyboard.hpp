@@ -41,9 +41,11 @@ public:
         Right,
         Up,
         Down,
-        Alt,
-        Ctrl,
-        Escape
+        L_Alt,
+        R_Alt,
+        L_Ctrl,
+        R_Ctrl,
+        Escape,
     };
 
     static bool is_key_pressed(Key key);

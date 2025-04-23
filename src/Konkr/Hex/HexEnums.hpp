@@ -31,7 +31,8 @@ enum class HexDirection : std::uint8_t
     SouthEast
 };
 
-inline constexpr std::array AllHexDirections = {
+inline constexpr std::array AllHexDirections = 
+{
     HexDirection::East,
     HexDirection::NorthEast,
     HexDirection::NorthWest,

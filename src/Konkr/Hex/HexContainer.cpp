@@ -2,9 +2,15 @@
 
 #include <ranges>
 
-void HexContainer::add_hex(const HexTile& hex)
+HexTile::REF HexContainer::add_hex(const HexTile& hex)
 {
     m_hex_map.emplace(hex.get_position(), hex);
+    return std::ref(m_hex_map.at(hex.get_position()));
+}
+
+void HexContainer::remove_hex(const Vector3i& pos)
+{
+    m_hex_map.erase(pos);
 }
 
 std::optional<HexTile::REF> HexContainer::get_neighbor(const HexTile& from, HexDirection direction)
