@@ -3,6 +3,7 @@
 #include "Engine/Managers/SceneManager.hpp"
 
 #include <queue>
+#include <utility>
 
 #include "Engine/Utils/Random.hpp"
 #include "Engine/Utils/Utils.hpp"
@@ -178,15 +179,16 @@ void GameManager::setup_players()
     m_players.push_back(std::make_shared<Player>(1, "Joueur 1", Color(255, 0, 0, 255)));
     m_players.push_back(std::make_shared<Player>(2, "Joueur 2", Color(0, 0, 255, 255)));
 
-    m_player_playing = m_players[random::next(0, static_cast<int>(m_players.size() - 1))]->get_id();
+    m_player_playing = m_players[random::next(0, static_cast<int>(m_players.size() - 1))]->m_id;
+    m_player_ui->set_player_info(get_player_by_id(m_player_playing));
+    logs::message("Current player : {}", m_player_playing);
 }
 
-void GameManager::set_current_player(int player_id)
+Player::SP GameManager::get_player_by_id(const int id)
 {
-    m_player_playing = player_id;
-}
-
-int GameManager::get_current_player() const
-{
-    return m_player_playing;
+    for (const Player::SP& player : m_players)
+    {
+        if (player->m_id == id) return player;
+    }
+    return nullptr;
 }
