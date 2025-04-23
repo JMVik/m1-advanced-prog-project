@@ -4,7 +4,9 @@
 
 #include <queue>
 
+#include "Engine/Utils/Random.hpp"
 #include "Engine/Utils/Utils.hpp"
+#include "Konkr/Models/Player.hpp"
 
 GameManager::GameManager(Map::SP map)
     : m_map(std::move(map))
@@ -15,6 +17,7 @@ GameManager::GameManager(Map::SP map)
 void GameManager::on_enter()
 {
     compute_fences();
+    start_game();
 }
 
 std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const HexTile& from) const
@@ -163,4 +166,27 @@ void GameManager::compute_fences() const
             hex.set_fence(direction, need_fence);
         }
     }
+}
+
+void GameManager::start_game()
+{
+    setup_players();
+}
+
+void GameManager::setup_players()
+{
+    m_players.push_back(std::make_shared<Player>(1, "Joueur 1", Color(255, 0, 0, 255)));
+    m_players.push_back(std::make_shared<Player>(2, "Joueur 2", Color(0, 0, 255, 255)));
+
+    m_player_playing = m_players[random::next(0, static_cast<int>(m_players.size() - 1))]->get_id();
+}
+
+void GameManager::set_current_player(int player_id)
+{
+    m_player_playing = player_id;
+}
+
+int GameManager::get_current_player() const
+{
+    return m_player_playing;
 }
