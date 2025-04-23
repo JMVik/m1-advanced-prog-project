@@ -33,6 +33,9 @@ void GuiWidget::set_position(const Vector2f& position)
 
 void GuiWidget::set_pref_size(const Vector2f& size)
 {
+    if (size == Vector2f::Zero)
+        return;
+
     m_size = size;
     m_pref_size_factor = WindowManager::get_size().cast<float>() / size;
 }

@@ -27,8 +27,12 @@ public:
     virtual void set_stretch(const Vector2f& stretch) { m_strech = stretch; }
     virtual void set_pref_size(const Vector2f& size) { m_pref_size = size; }
     virtual void set_parent_widget(GuiWidget* widget) { m_parent_widget = widget; }
+    virtual void set_interactable(const bool interactable) { m_interactable = interactable; }
+    virtual void set_background_color(const Color& background_color) { m_background_color = background_color; }
     [[nodiscard]] virtual const Vector2f& get_stretch() const { return m_strech; }
     [[nodiscard]] virtual const Vector2f& get_pref_size() const { return m_pref_size; }
+    [[nodiscard]] virtual const Color& get_background_color() const { return m_background_color; }
+    [[nodiscard]] virtual bool is_interactable() const { return m_interactable; }
 
     virtual void add_widget(const GuiWidget::SP& widget);
     virtual void add_layout(const SP& layout);
@@ -46,6 +50,8 @@ protected:
     std::vector<GuiWidget::SP> m_widgets{};
     Vector2f m_strech = Vector2f::Zero;
     Vector2f m_pref_size = Vector2f::Zero;
+    bool m_interactable = false;
+    Color m_background_color = Color::None;
     GuiWidget* m_parent_widget = nullptr;
 };
 

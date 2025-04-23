@@ -28,10 +28,10 @@ void GuiLayout::add_layout(const SP& layout)
 {
     const GuiPanel::SP layout_widget = std::make_shared<GuiPanel>();
     layout_widget->set_layout(layout);
-    if (layout->get_stretch() != Vector2f::Zero)
-        layout_widget->set_stretch(layout->get_stretch());
-    else if (layout->get_pref_size() != Vector2f::Zero)
-        layout_widget->set_pref_size(layout->get_pref_size());
+    layout_widget->set_stretch(layout->get_stretch());
+    layout_widget->set_pref_size(layout->get_pref_size());
+    layout_widget->set_background_color(layout->get_background_color());
+    layout_widget->set_interactable(layout->is_interactable());
     add_widget(layout_widget);
 }
 
