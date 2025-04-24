@@ -4,7 +4,7 @@
 #include "Engine/Managers/ResourceManager.hpp"
 #include "Engine/Managers/SceneManager.hpp"
 #include "Engine/Utils/Logs.hpp"
-#include "Konkr/IO/MapReader.hpp"
+#include "Konkr/IO/MapFile.hpp"
 #include "Konkr/Utils/Constants.hpp"
 #include "Konkr/Widgets/PauseMenu.hpp"
 
@@ -19,7 +19,7 @@ void GameScene::init()
 
 void GameScene::on_enter()
 {
-    m_map->set_map(map_reader::read_map(SceneManager::get_scene_data<std::string>(constants::menu_map_selected)));
+    m_map->set_map(map_file::read_map(SceneManager::get_scene_data<std::string>(constants::menu_map_selected)));
     m_pause_menu->hide();
     m_game_menu->show();
     Scene::on_enter();

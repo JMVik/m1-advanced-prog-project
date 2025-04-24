@@ -1,7 +1,8 @@
-#include "Konkr/IO/MapReader.hpp"
+#include "Konkr/IO/MapFile.hpp"
 
 #include <fstream>
 #include <sstream>
+#include <filesystem>
 
 #include "Engine/Utils/Logs.hpp"
 
@@ -51,7 +52,7 @@ namespace
     }
 }
 
-HexContainer map_reader::read_map(const std::string& file_path)
+HexContainer map_file::read_map(const std::string& file_path)
 {
     std::ifstream file{ file_path };
     if (!file.is_open())
@@ -84,4 +85,23 @@ HexContainer map_reader::read_map(const std::string& file_path)
         container.add_hex(HexTile(q, r, s, type, state, player));
     }
     return container;
+}
+
+std::vector<std::string> map_file::find_map_files(const std::string& directory)
+{
+    std::vector<std::string> map_files;
+
+    try
+    {
+        for (const std::filesystem::directory_entry& entry : std::filesystem::directory_iterator(directory))
+            if (entry.is_regular_file() && entry.path().extension() == ".map")
+                map_files.push_back(entry.path().string());
+    }
+    catch (const std::filesystem::filesystem_error& e)
+    {
+        logs::error("Error accessing directory {}: {}", directory, e.what());
+        return map_files;
+    }
+            
+    return map_files;
 }
