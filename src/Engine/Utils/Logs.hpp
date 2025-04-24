@@ -41,7 +41,7 @@ namespace logs_internal
             if (context.m_format[context.m_index] == '{' && context.m_format_size > context.m_index + 1 && context.m_format[context.m_index + 1] == '}')
             {
                 context.m_index = context.m_index + 2;
-                context.m_stream << current;
+                context.m_stream << std::forward<T>(current);
                 format_log(context, std::forward<Args>(args)...);
             } 
             else

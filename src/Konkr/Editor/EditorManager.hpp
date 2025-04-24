@@ -3,11 +3,12 @@
 
 #include "Engine/Scenes/SceneObject.hpp"
 #include "Konkr/Hex/Map.hpp"
+#include "Konkr/Widgets/EditorWidget.hpp"
 
 class EditorManager final : public SceneObject
 {
 public:
-    explicit EditorManager(Map::SP map);
+    EditorManager(Map::SP map, EditorWidget::SP editor_widget);
 
     void draw() override;
     void on_mouse_move(const Event::MouseMove& event) override;
@@ -17,8 +18,9 @@ public:
     using SP = std::shared_ptr<EditorManager>;
 
 private:
-    Map::SP m_map;
-    HexTile m_hex_tile{0, 0, 0, HexType::Territory, HexDecoration::Castle, 1};
+    Map::SP m_map = nullptr;
+    EditorWidget::SP m_editor_widget = nullptr;
+    HexTile m_hex_tile{0, 0, 0, HexType::Territory, HexDecoration::None, 0};
     Vector3i m_hex_coords = Vector3i::One;
     Vector2f m_save_mouse_position = Vector2f::Zero;
     bool need_drawing = true;

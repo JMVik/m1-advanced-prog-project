@@ -2,9 +2,15 @@
 
 #include "Engine/Utils/Logs.hpp"
 
-EditorManager::EditorManager(Map::SP map)
-    : m_map(std::move(map))
+EditorManager::EditorManager(Map::SP map, EditorWidget::SP editor_widget)
+    : m_map(std::move(map)), m_editor_widget(std::move(editor_widget))
 {
+    m_editor_widget->set_on_options_changed([this](const HexOption& option)
+    {
+        m_hex_tile.set_type(option.type);
+        m_hex_tile.set_decoration(option.decoration);
+        m_hex_tile.set_player(option.player);
+    });
 }
 
 void EditorManager::draw()
@@ -38,5 +44,9 @@ void EditorManager::on_mouse_button_up(const Event::MouseButton& event)
         need_drawing = false;
     }
     else if (event.button == Mouse::Button::Left && (m_save_mouse_position - event.position.cast<float>()).abs() < s_mouse_move_error)
+    {
+        if (m_map->get_map().contains(m_hex_tile.get_position()))
+            m_map->get_map().remove_hex(m_hex_tile.get_position());
         m_map->get_map().add_hex(m_hex_tile);
+    }
 }

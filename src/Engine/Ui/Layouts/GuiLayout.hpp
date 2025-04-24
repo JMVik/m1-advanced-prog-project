@@ -35,7 +35,9 @@ public:
     [[nodiscard]] virtual bool is_interactable() const { return m_interactable; }
 
     virtual void add_widget(const GuiWidget::SP& widget);
+    virtual void add_widget(const GuiWidget::SP& widget, size_t index);
     virtual void add_layout(const SP& layout);
+    virtual void add_layout(const SP& layout, size_t index);
     virtual bool is_on_interactable_element(const Vector2f& point);
     virtual bool is_on_clickable_element(const Vector2f& point);
     virtual void on_mouse_move(const Event::MouseMove& event);

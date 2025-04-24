@@ -9,7 +9,7 @@ void EditorScene::init()
 {
     setup_ui();
     m_map = create_scene_object<Map>();
-    m_editor_manager = create_scene_object<EditorManager>(m_map);
+    m_editor_manager = create_scene_object<EditorManager>(m_map, m_editor_widget);
 }
 
 void EditorScene::on_enter()
@@ -53,8 +53,7 @@ void EditorScene::init_editor_ui(const GuiVerticalLayout::SP& main_layout)
     // TOP PANEL
     const GuiPanel::SP top_panel = create_widget<GuiPanel>();
     top_panel->set_stretch({ 1.0f, 0.075f });
-    editor_menu_layout->add_widget(top_panel);
-    editor_menu_layout->set_anchor(top_panel, Horizontal::Center, Vertical::Top);
+    editor_menu_layout->add_widget(top_panel, Horizontal::Center, Vertical::Top);
 
     const GuiHorizontalLayout::SP editor_top_layout = create_layout<GuiHorizontalLayout>();
     editor_top_layout->set_stretch({ 1.0f, 1.0f });
@@ -70,11 +69,8 @@ void EditorScene::init_editor_ui(const GuiVerticalLayout::SP& main_layout)
     editor_top_layout->add_widget(settings_button);
 
     // BOTTOM PANEL
-    const GuiPanel::SP bottom_panel = create_widget<GuiPanel>();
-    bottom_panel->set_background_color({ 0, 0, 0, 64 });
-    bottom_panel->set_stretch({ 1.0f, 0.1f });
-    editor_menu_layout->add_widget(bottom_panel);
-    editor_menu_layout->set_anchor(bottom_panel, Horizontal::Center, Vertical::Bottom);
+    m_editor_widget = create_widget<EditorWidget>();
+    editor_menu_layout->add_widget(m_editor_widget, Horizontal::Center, Vertical::Bottom);
 
     m_pause_menu->set_associated_widget(m_editor_menu);
 }

@@ -2,7 +2,7 @@
 #define ENGINE_GUI_VERTICAL_LAYOUT_HPP
 
 #include "Engine/Ui/Layouts/GuiLayout.hpp"
-#include "Engine/Ui/Layouts/GuiEnums.hpp"
+#include "Engine/Ui/GuiEnums.hpp"
 
 class GuiVerticalLayout : public GuiLayout
 {

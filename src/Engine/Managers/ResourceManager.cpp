@@ -29,6 +29,7 @@ void ResourceManager::load_sprites(const Texture::SP& sprite_sheet, const std::u
             continue;
         }
         m_sprites[name] = std::make_shared<Texture>(texture);
+        m_sprites[name]->set_name(name);
         SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "1");
     }
 }

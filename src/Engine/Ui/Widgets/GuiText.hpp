@@ -7,6 +7,7 @@
 #include "Engine/Graphics/Texture.hpp"
 #include "Engine/Graphics/Font.hpp"
 #include "Engine/Graphics/Color.hpp"
+#include "Engine/Ui/GuiEnums.hpp"
 
 class GuiText : public GuiWidget
 {
@@ -15,15 +16,21 @@ public:
 
     using SP = std::shared_ptr<GuiText>;
 
-    void set_text(const Font::SP& font, std::string text);
+    void set_size(const Vector2f& size) override;
+    void set_position(const Vector2f& position) override;
+    virtual void set_text(const Font::SP& font, std::string text);
+    virtual void set_horizontal_align(const Horizontal horizontal) { m_horizontal_start = horizontal; }
 
     void draw() override;
     void draw_debug() override;
 
 protected:
     std::string m_text;
+    Vector2f m_text_size;
+    Vector2f m_text_position;
     Color m_text_color;
     Texture::SP m_text_texture = nullptr;
+    Horizontal m_horizontal_start = Horizontal::Center;
 };
 
 #endif // ENGINE_GUI_TEXT_HPP

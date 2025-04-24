@@ -68,6 +68,12 @@ void HexTile::set_decoration(const HexDecoration decoration)
     update_sprites();
 }
 
+void HexTile::set_type(const HexType type)
+{
+    m_type = type;
+    update_sprites();
+}
+
 void HexTile::set_player(const int player)
 {
     m_player = player;

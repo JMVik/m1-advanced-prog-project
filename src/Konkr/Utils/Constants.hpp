@@ -85,6 +85,13 @@ namespace sprite_names
     inline const std::string ui_gearwheel_hovered = "UiGearwheelHovered";
     inline const std::string ui_red_cross = "UiRedCross";
     inline const std::string ui_red_cross_hovered = "UiRedCrossHovered";
+    inline const std::string ui_mouse = "UiMouse";
+    inline const std::string ui_mouse_left = "UiMouseLeft";
+    inline const std::string ui_mouse_right = "UiMouseRight";
+    inline const std::string ui_arrow_right = "UiArrowRight";
+    inline const std::string ui_arrow_right_hovered = "UiArrowRightHovered";
+    inline const std::string ui_arrow_left = "UiArrowLeft";
+    inline const std::string ui_arrow_left_hovered = "UiArrowLeftHovered";
 
     const std::string& from_sprite_type(SpriteType type);
     const std::string& from_hex_direction(HexDirection direction);
@@ -157,6 +164,13 @@ namespace constants
         { sprite_names::ui_gearwheel_hovered,       { Recti {832, 64 , 64 , 64 }, true } },
         { sprite_names::ui_red_cross,               { Recti {768, 128, 64 , 64 }, true } },
         { sprite_names::ui_red_cross_hovered,       { Recti {832, 128, 64 , 64 }, true } },
+        { sprite_names::ui_mouse,                   { Recti {774, 196, 68 , 88 }, true } },
+        { sprite_names::ui_mouse_left,              { Recti {854, 196, 68 , 88 }, true } },
+        { sprite_names::ui_mouse_right,             { Recti {934, 196, 68 , 88 }, true } },
+        { sprite_names::ui_arrow_right,             { Recti {772, 288, 40 , 64 }, true } },
+        { sprite_names::ui_arrow_right_hovered,     { Recti {820, 288, 40 , 64 }, true } },
+        { sprite_names::ui_arrow_left,              { Recti {868, 288, 40 , 64 }, true } },
+        { sprite_names::ui_arrow_left_hovered,      { Recti {916, 288, 40 , 64 }, true } },
     };
 } // namespace constants
 

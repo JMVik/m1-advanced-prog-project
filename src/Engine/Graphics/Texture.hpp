@@ -17,8 +17,10 @@ public:
     Texture(Texture&&) = delete;
     Texture& operator=(Texture&&) = delete;
 
+    void set_name(std::string name) { m_name = std::move(name); }
     [[nodiscard]] const Vector2f& get_size() const { return m_size; }
     [[nodiscard]] SDL_Texture* get_texture() const { return m_texture; }
+
     void draw(const Vector2f& position, const Vector2f& size) const;
     void draw(const Vector2f& position) const;
 
@@ -28,6 +30,7 @@ public:
 
 private:
     SDL_Texture* m_texture;
+    std::string m_name;
     Vector2f m_size;
 };
 

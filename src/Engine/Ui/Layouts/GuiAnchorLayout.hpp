@@ -3,7 +3,7 @@
 
 #include <unordered_map>
 
-#include "Engine/Ui/Layouts/GuiEnums.hpp"
+#include "Engine/Ui/GuiEnums.hpp"
 #include "Engine/Ui/Layouts/GuiLayout.hpp"
 
 class GuiAnchorLayout : public GuiLayout

@@ -2,9 +2,6 @@
 
 #include "Engine/Managers/ResourceManager.hpp"
 #include "Engine/Managers/SceneManager.hpp"
-#include "Engine/Ui/Layouts/GuiHorizontalLayout.hpp"
-#include "Engine/Ui/Layouts/GuiVerticalLayout.hpp"
-#include "Engine/Ui/Widgets/GuiButton.hpp"
 #include "Konkr/Utils/Constants.hpp"
 
 PauseMenu::PauseMenu()

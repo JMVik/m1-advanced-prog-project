@@ -1,7 +1,7 @@
 #ifndef KONKR_PAUSE_MENU_HPP
 #define KONKR_PAUSE_MENU_HPP
 
-#include "Engine/Ui/Widgets/GuiPanel.hpp"
+#include "Engine/Ui/Gui.hpp"
 
 class PauseMenu final : public GuiPanel
 {

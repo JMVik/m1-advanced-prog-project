@@ -33,6 +33,7 @@ public:
     [[nodiscard]] bool is(const Vector3i& coords) const { return m_position == coords; }
     void set_position(const Vector3i& position) { m_position = position; }
     void set_decoration(HexDecoration decoration);
+    void set_type(HexType type);
     void set_player(int player);
     void set_fence(HexDirection direction, bool value);
     void remove_fences();
