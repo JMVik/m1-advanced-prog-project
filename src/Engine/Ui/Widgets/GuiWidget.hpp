@@ -46,9 +46,12 @@ public:
     [[nodiscard]] virtual bool is_on_clickable_element(const Vector2f& point) const;
     [[nodiscard]] virtual bool is_visible() const { return m_visible; }
 
+    virtual void update();
     virtual void on_mouse_move(const Event::MouseMove& event);
     virtual void on_mouse_button_down(const Event::MouseButton& event);
     virtual void on_mouse_button_up(const Event::MouseButton& event);
+    virtual void on_key_pressed(const Event::KeyboardButton& event);
+    virtual void on_text_input(const Event::TextInput& event);
 
     virtual void draw();
     virtual void draw_debug();

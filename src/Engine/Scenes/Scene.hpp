@@ -96,6 +96,12 @@ protected:
     /// </summary>
     void on_window_resize(const Event::WindowResize& event) override;
 
+    /// <summary>
+    /// Called when there is a text input event.
+    /// You must call this method in the derived class.
+    /// </summary>
+    void on_text_input(const Event::TextInput& event) override;
+
 private:
     std::vector<SceneObject::SP> m_scene_objects;
     GuiManager m_gui_manager{};

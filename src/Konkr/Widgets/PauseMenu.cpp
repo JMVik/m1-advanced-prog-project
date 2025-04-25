@@ -39,7 +39,7 @@ PauseMenu::PauseMenu()
     back_menu_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_blue_button_hovered));
     back_menu_button->set_pref_size({ 144, 48 });
     back_menu_button->set_text_padding({ 20, 10 });
-    back_menu_button->set_text(ResourceManager::get_font(constants::main_font), "Back to Menu");
+    back_menu_button->set_text("Back to Menu");
     back_menu_button->set_on_click_callback([] { SceneManager::change_scene(0); });
     middle_panel->add_widget(back_menu_button);
 
@@ -48,7 +48,7 @@ PauseMenu::PauseMenu()
     quit_menu_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_red_button_hovered));
     quit_menu_button->set_pref_size({ 144, 48 });
     quit_menu_button->set_text_padding({ 20, 10 });
-    quit_menu_button->set_text(ResourceManager::get_font(constants::main_font), "Quit Game");
+    quit_menu_button->set_text("Quit Game");
     quit_menu_button->set_on_click_callback([] { Scene::quit_game(); });
     middle_panel->add_widget(quit_menu_button);
 

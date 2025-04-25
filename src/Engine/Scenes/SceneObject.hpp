@@ -25,6 +25,7 @@ public:
     void on_mouse_move(const Event::MouseMove&) override {}
     void on_mouse_wheel(const Event::MouseWheel&) override {}
     void on_window_resize(const Event::WindowResize&) override {}
+    void on_text_input(const Event::TextInput&) override {}
 
     using SP = std::shared_ptr<SceneObject>;
 };

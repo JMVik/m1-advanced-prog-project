@@ -104,6 +104,15 @@ bool GuiWidget::is_on_clickable_element(const Vector2f& point) const
     return false;
 }
 
+void GuiWidget::update()
+{
+    if (!m_visible)
+        return;
+
+    if (m_layout)
+        m_layout->update();
+}
+
 void GuiWidget::on_mouse_move(const Event::MouseMove& event)
 {
     if (!m_visible)
@@ -131,6 +140,24 @@ void GuiWidget::on_mouse_button_up(const Event::MouseButton& event)
 
     if (m_layout)
         m_layout->on_mouse_button_up(event);
+}
+
+void GuiWidget::on_key_pressed(const Event::KeyboardButton& event)
+{
+    if (!m_visible)
+        return;
+
+    if (m_layout)
+        m_layout->on_key_pressed(event);
+}
+
+void GuiWidget::on_text_input(const Event::TextInput& event)
+{
+    if (!m_visible)
+        return;
+
+    if (m_layout)
+        m_layout->on_text_input(event);
 }
 
 void GuiWidget::draw()

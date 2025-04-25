@@ -14,7 +14,7 @@ public:
     void set_size(const Vector2f& size) override;
     void set_position(const Vector2f& position) override;
     virtual void set_on_click_callback(std::function<void()> callback);
-    virtual void set_text(const Font::SP& font, std::string text);
+    virtual void set_text(std::string text);
     virtual void set_text_padding(const Vector2f& padding) { m_text_padding = padding; }
     virtual void set_background_texture(Texture::SP texture) { m_background_texture = std::move(texture); }
     virtual void set_background_texture_hovered(Texture::SP sp) { m_background_texture_hovered = std::move(sp); }

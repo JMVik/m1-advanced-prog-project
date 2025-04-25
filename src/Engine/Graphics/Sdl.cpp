@@ -154,6 +154,8 @@ Keyboard::Key sdl::from_sdl_to_keyboard_key(const SDL_Scancode key)
         return Keyboard::Key::R_Ctrl;
     case SDL_SCANCODE_ESCAPE:
         return Keyboard::Key::Escape;
+    case SDL_SCANCODE_BACKSPACE:
+        return Keyboard::Key::Backspace;
     default:
         return Keyboard::Key::NotRecognized;
     }
@@ -248,6 +250,8 @@ SDL_Scancode sdl::from_keyboard_key_to_sdl(const Keyboard::Key key)
         return SDL_SCANCODE_RCTRL;
     case Keyboard::Key::Escape:
         return SDL_SCANCODE_ESCAPE;
+    case Keyboard::Key::Backspace:
+        return SDL_SCANCODE_BACKSPACE;
     default:
         return SDL_SCANCODE_UNKNOWN;
     }

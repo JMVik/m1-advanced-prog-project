@@ -14,7 +14,9 @@ public:
     void on_mouse_move(const Event::MouseMove& event) override;
     void on_mouse_button_down(const Event::MouseButton& event) override;
     void on_mouse_button_up(const Event::MouseButton& event) override;
-    
+
+    void save_map(const std::string& map_name) const;
+
     using SP = std::shared_ptr<EditorManager>;
 
 private:

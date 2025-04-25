@@ -1,6 +1,7 @@
 #include "Konkr/Editor/EditorManager.hpp"
 
 #include "Engine/Utils/Logs.hpp"
+#include "Konkr/IO/MapFile.hpp"
 
 EditorManager::EditorManager(Map::SP map, EditorWidget::SP editor_widget)
     : m_map(std::move(map)), m_editor_widget(std::move(editor_widget))
@@ -50,3 +51,9 @@ void EditorManager::on_mouse_button_up(const Event::MouseButton& event)
         m_map->get_map().add_hex(m_hex_tile);
     }
 }
+
+void EditorManager::save_map(const std::string& map_name) const
+{
+    map_file::save_map(m_map->get_map(), map_name);
+}
+

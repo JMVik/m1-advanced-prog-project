@@ -9,6 +9,7 @@ class GuiManager
 public:
     GuiManager() = default;
 
+    void update();
     void draw();
 
     [[nodiscard]] bool is_on_interactable_ui_element(const Vector2f& point) const;
@@ -18,6 +19,9 @@ public:
     void on_mouse_button_down(const Event::MouseButton& event);
     void on_mouse_button_up(const Event::MouseButton& event);
     void on_window_resize(const Event::WindowResize& event);
+    void on_text_input(const Event::TextInput& event);
+    void on_key_pressed(const Event::KeyboardButton& event);
+
     void set_layout(const GuiLayout::SP& layout);
 
     static bool debug_mode;

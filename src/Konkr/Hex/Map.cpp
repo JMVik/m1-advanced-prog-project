@@ -27,7 +27,7 @@ void Map::update()
 
 void Map::draw()
 {
-    shape_drawer::draw_recti(m_background_rect, constants::background_color);
+    shape_drawer::draw_rect(m_background_rect, constants::background_color);
     for (const HexTile& hex : m_map | std::views::values)
         draw_hex(hex);
 }

@@ -9,6 +9,7 @@ namespace map_file
 {
     HexContainer read_map(const std::string& map_name);
     std::vector<std::string> find_map_files(const std::string& directory);
+    void save_map(const HexContainer& map, const std::string& map_name);
 }
 
 #endif // KONKR_MAP_FILE_HPP

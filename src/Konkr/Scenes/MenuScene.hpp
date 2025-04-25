@@ -9,10 +9,13 @@ public:
     void init() override;
     void draw() override;
 
+    void on_enter() override;
     void on_window_resize(const Event::WindowResize& event) override;
 
 private:
+    void setup_ui();
     void init_main_menu();
+    void create_map_grid();
     void init_play_menu();
     void init_editor_menu();
 
@@ -22,6 +25,7 @@ private:
     GuiPanel::SP m_play_menu = nullptr;
     GuiPanel::SP m_editor_menu = nullptr;
     GuiVerticalLayout::SP m_main_layout = nullptr;
+    GuiGridLayout::SP m_select_map_grid = nullptr;
     Recti m_background_rect{};
     bool m_go_to_editor = false;
     static constexpr Color s_background_color = { 70, 160, 221, 255 };

@@ -68,7 +68,7 @@ void EditorWidget::init_controls_layout() const
     place_panel->add_widget(mouse_left_img);
 
     const GuiText::SP place_text = std::make_shared<GuiText>();
-    place_text->set_text(ResourceManager::get_font(constants::main_font), "Place");
+    place_text->set_text("Place");
     place_text->set_stretch({ 0.6f, 1.0f });
     place_text->set_horizontal_align(Horizontal::Left);
     place_panel->add_widget(place_text);
@@ -85,7 +85,7 @@ void EditorWidget::init_controls_layout() const
     remove_panel->add_widget(mouse_right_img);
 
     const GuiText::SP remove_text = std::make_shared<GuiText>();
-    remove_text->set_text(ResourceManager::get_font(constants::main_font), "Remove");
+    remove_text->set_text("Remove");
     remove_text->set_stretch({ 0.6f, 1.0f });
     remove_text->set_horizontal_align(Horizontal::Left);
     remove_panel->add_widget(remove_text);

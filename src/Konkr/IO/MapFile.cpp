@@ -3,6 +3,8 @@
 #include <fstream>
 #include <sstream>
 #include <filesystem>
+#include <algorithm>
+#include <ranges>
 
 #include "Engine/Utils/Logs.hpp"
 
@@ -50,6 +52,40 @@ namespace
             return HexDecoration::Knight;
         return HexDecoration::None;
     }
+
+    std::string hex_decoration_to_string(const HexDecoration decoration)
+    {
+        switch (decoration)
+        {
+        case HexDecoration::Villager: 
+            return "V";
+        case HexDecoration::Castle:   
+            return "C";
+        case HexDecoration::Tower:    
+            return "T";
+        case HexDecoration::Soldier:  
+            return "S";
+        case HexDecoration::Knight:
+            return "K";
+        case HexDecoration::None:
+        default:                     
+            return "X"; 
+        }
+    }
+
+    std::string hex_type_to_string(const HexType type)
+    {
+        switch (type)
+        {
+        case HexType::Decoration:
+            return "D";
+        case HexType::Territory:
+            return "T";
+        case HexType::Unknown:
+        default:
+            return "X";
+        }
+    }
 }
 
 HexContainer map_file::read_map(const std::string& map_name)
@@ -85,6 +121,7 @@ HexContainer map_file::read_map(const std::string& map_name)
         }
         container.add_hex(HexTile(q, r, s, type, state, player));
     }
+    file.close();
     return container;
 }
 
@@ -105,4 +142,30 @@ std::vector<std::string> map_file::find_map_files(const std::string& directory)
     }
             
     return map_files;
+}
+
+void map_file::save_map(const HexContainer& map, const std::string& map_name)
+{
+    const std::string file_path = constants::path_maps + map_name + ".map";
+    std::ofstream file{ file_path };
+    if (!file.is_open())
+    {
+        logs::error("Failed to open map file for writing: {}", file_path);
+        return;
+    }
+    for (const HexTile& hex : map | std::views::values)
+    {
+        static constexpr auto format_coord = [](const int coord) -> std::string
+        {
+            return coord >= 0 ? '+' + std::to_string(coord) : std::to_string(coord);
+        };
+
+        file << format_coord(hex.q()) << ";"
+            << format_coord(hex.r()) << ";"
+            << format_coord(hex.s()) << ";"
+            << hex.get_player() << ";"
+            << hex_type_to_string(hex.get_type()) << ";"
+            << hex_decoration_to_string(hex.get_decoration()) << "\n";
+    }
+    file.close();
 }

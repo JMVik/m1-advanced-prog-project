@@ -14,6 +14,7 @@ Konkr::Konkr()
     m_resource_manager->load_sprites(m_game_sprite_sheet, constants::game_sprite_rects);
     m_resource_manager->load_sprites(m_ui_sprite_sheet, constants::ui_sprite_rects);
     m_resource_manager->load_font(constants::main_font, constants::path_font);
+    m_resource_manager->set_main_font(ResourceManager::get_font(constants::main_font));
 
     Cursor::register_cursor(Cursor::Type::Idle, ResourceManager::get_sprite(sprite_names::ui_cursor_idle));
     Cursor::register_cursor(Cursor::Type::Clickable, ResourceManager::get_sprite(sprite_names::ui_cursor_clickable));

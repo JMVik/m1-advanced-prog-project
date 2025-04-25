@@ -20,6 +20,7 @@ public:
     virtual void on_key_released(const Event::KeyboardButton& event) = 0;
     virtual void on_mouse_wheel(const Event::MouseWheel& event) = 0;
     virtual void on_window_resize(const Event::WindowResize& event) = 0;
+    virtual void on_text_input(const Event::TextInput& event) = 0;
 };
 
 #endif // ENGINE_I_EVENT_HANDLER_HPP

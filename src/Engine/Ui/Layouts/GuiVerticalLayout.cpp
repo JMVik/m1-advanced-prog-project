@@ -26,8 +26,7 @@ void GuiVerticalLayout::update_widgets_position() const
 
 void GuiVerticalLayout::update_widgets_position_top() const
 {
-    const float total_height = compute_total_widgets_height_with_padding();
-    float y_position_accumulated = m_parent_widget->get_position().y + m_parent_widget->get_size().y / 2.0f - total_height / 2.0f + m_offset_start_items.y;
+    float y_position_accumulated = m_parent_widget->get_position().y + m_offset_start_items.y;
     for (const GuiWidget::SP& widget : visible_widgets())
     {
         Vector2f new_position{};

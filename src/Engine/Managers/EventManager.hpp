@@ -17,17 +17,18 @@ public:
     static void register_on_window_leave_event(std::function<void()> callback);
     static void register_on_key_press_event(std::function<void(Event::KeyboardButton)> callback);
 
-    void poll_events();
-
     using UP = std::unique_ptr<EventManager>;
 
 private:
+    void poll_events();
+
     bool m_close_app_asked = false;
     std::vector<std::function<void()>> m_on_window_enter_events;
     std::vector<std::function<void()>> m_on_window_leave_events;
     std::vector<std::function<void(Event::KeyboardButton)>> m_on_key_press_events;
 
     static EventManager* s_instance;
+    friend class Game;
 };
 
 #endif // ENGINE_EVENT_MANAGER_HPP

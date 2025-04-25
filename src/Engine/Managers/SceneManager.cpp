@@ -62,4 +62,6 @@ void SceneManager::dispatch_event(const Event& event)
         s_instance->m_current_scene->on_mouse_move(event.get<Event::MouseMove>());
     else if (event.is<Event::WindowResize>())
         s_instance->m_current_scene->on_window_resize(event.get<Event::WindowResize>());
+    else if (event.is<Event::TextInput>())
+        s_instance->m_current_scene->on_text_input(event.get<Event::TextInput>());
 }

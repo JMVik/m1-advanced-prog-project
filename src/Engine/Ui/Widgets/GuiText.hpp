@@ -5,7 +5,6 @@
 
 #include "Engine/Ui/Widgets/GuiWidget.hpp"
 #include "Engine/Graphics/Texture.hpp"
-#include "Engine/Graphics/Font.hpp"
 #include "Engine/Graphics/Color.hpp"
 #include "Engine/Ui/GuiEnums.hpp"
 
@@ -13,13 +12,16 @@ class GuiText : public GuiWidget
 {
 public:
     GuiText();
+    void compute_text_size();
 
     using SP = std::shared_ptr<GuiText>;
 
     void set_size(const Vector2f& size) override;
+    void compute_text_position();
     void set_position(const Vector2f& position) override;
-    virtual void set_text(const Font::SP& font, std::string text);
+    virtual void set_text(std::string text);
     virtual void set_horizontal_align(const Horizontal horizontal) { m_horizontal_start = horizontal; }
+    virtual [[nodiscard]] const Vector2f& get_text_size() { return m_text_size; }
 
     void draw() override;
     void draw_debug() override;

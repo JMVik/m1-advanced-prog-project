@@ -16,12 +16,15 @@ public:
 
 private:
     void setup_ui();
+    void init_save_ui(const GuiVerticalLayout::SP& main_layout);
     void init_pause_menu(const GuiVerticalLayout::SP& main_layout);
     void init_editor_ui(const GuiVerticalLayout::SP& main_layout);
 
     GuiPanel::SP m_editor_menu = nullptr;
+    GuiPanel::SP m_save_menu = nullptr;
     PauseMenu::SP m_pause_menu = nullptr;
     Map::SP m_map = nullptr;
+    GuiTextInput::SP m_save_text_input = nullptr;
     EditorManager::SP m_editor_manager = nullptr;
     EditorWidget::SP m_editor_widget = nullptr;
 };

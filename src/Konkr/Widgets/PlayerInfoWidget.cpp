@@ -26,7 +26,7 @@ PlayerInfoWidget::PlayerInfoWidget()
     undo_button->set_stretch({ 0.9f, 0.75f });
     undo_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
     undo_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_blue_button_hovered));
-    undo_button->set_text(ResourceManager::get_font(constants::main_font), "Undo");
+    undo_button->set_text("Undo");
     undo_layout->add_widget(undo_button, Horizontal::Center, Vertical::Center);
 
     // 2nd panel : Player information
@@ -39,7 +39,7 @@ PlayerInfoWidget::PlayerInfoWidget()
     player_info_layout->add_layout(name_layout);
 
     m_name_label = std::make_shared<GuiText>();
-    m_name_label->set_text(ResourceManager::get_font(constants::main_font), "Joueur");
+    m_name_label->set_text("Joueur");
     m_name_label->set_stretch({ 0.5f, 1.0f });
     name_layout->add_widget(m_name_label, Horizontal::Center, Vertical::Center);
 
@@ -49,12 +49,12 @@ PlayerInfoWidget::PlayerInfoWidget()
     player_info_layout->add_layout(money_layout);
 
     m_total_money_label = std::make_shared<GuiText>();
-    m_total_money_label->set_text(ResourceManager::get_font(constants::main_font), "100");
+    m_total_money_label->set_text("100");
     m_total_money_label->set_stretch({ 0.45f, 1.0f });
     money_layout->add_widget(m_total_money_label);
 
     m_earned_money_label = std::make_shared<GuiText>();
-    m_earned_money_label->set_text(ResourceManager::get_font(constants::main_font), "2");
+    m_earned_money_label->set_text("2");
     m_earned_money_label->set_stretch({ 0.45f, 1.0f });
     money_layout->add_widget(m_earned_money_label);
 
@@ -72,13 +72,13 @@ PlayerInfoWidget::PlayerInfoWidget()
     end_turn_button->set_stretch({ 0.9f, 0.75f });
     end_turn_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
     end_turn_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_blue_button_hovered));
-    end_turn_button->set_text(ResourceManager::get_font(constants::main_font), "End");
+    end_turn_button->set_text("End");
     end_turn_layout->add_widget(end_turn_button, Horizontal::Center, Vertical::Center);
 }
 
 void PlayerInfoWidget::set_player_info(const Player::SP& player) const
 {
-    m_name_label->set_text(ResourceManager::get_font(constants::main_font), player->m_name);
-    m_total_money_label->set_text(ResourceManager::get_font(constants::main_font), std::to_string(player->m_money));
-    m_earned_money_label->set_text(ResourceManager::get_font(constants::main_font), "2");
+    m_name_label->set_text(player->m_name);
+    m_total_money_label->set_text(std::to_string(player->m_money));
+    m_earned_money_label->set_text("2");
 }

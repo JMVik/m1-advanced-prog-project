@@ -2,6 +2,11 @@
 
 bool GuiManager::debug_mode = false;
 
+void GuiManager::update()
+{
+    m_main_widget.update();
+}
+
 void GuiManager::draw()
 {
     if (debug_mode)
@@ -38,6 +43,16 @@ void GuiManager::on_mouse_button_up(const Event::MouseButton& event)
 void GuiManager::on_window_resize(const Event::WindowResize& event)
 {
     m_main_widget.set_size(event.size.cast<float>());
+}
+
+void GuiManager::on_text_input(const Event::TextInput& event)
+{
+    m_main_widget.on_text_input(event);
+}
+
+void GuiManager::on_key_pressed(const Event::KeyboardButton& event)
+{
+    m_main_widget.on_key_pressed(event);
 }
 
 void GuiManager::set_layout(const GuiLayout::SP& layout)

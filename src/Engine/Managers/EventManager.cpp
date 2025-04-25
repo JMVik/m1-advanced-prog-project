@@ -98,6 +98,13 @@ void EventManager::poll_events()
                 }
             });
             break;
+        case SDL_TEXTINPUT:
+            SceneManager::dispatch_event(Event {
+                Event::TextInput {
+                    .text = event.text.text
+                }
+            });
+            break;
         case SDL_WINDOWEVENT:
             switch (event.window.event)
             {

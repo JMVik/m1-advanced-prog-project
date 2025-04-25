@@ -38,7 +38,7 @@ SelectableOptions::SelectableOptions()
 
 void SelectableOptions::set_title(const std::string& title) const
 {
-    m_text_tile->set_text(ResourceManager::get_font(constants::main_font), title);
+    m_text_tile->set_text(title);
 }
 
 void SelectableOptions::set_options(const std::vector<std::string>& options)
@@ -46,7 +46,7 @@ void SelectableOptions::set_options(const std::vector<std::string>& options)
     for (const std::string& option : options)
     {
         const GuiText::SP text = std::make_shared<GuiText>();
-        text->set_text(ResourceManager::get_font(constants::main_font), option);
+        text->set_text(option);
         text->set_stretch({ 0.7f, 1.0f });
         m_options_layout->add_widget(text, 1);
         if (!m_selectable_options.empty())

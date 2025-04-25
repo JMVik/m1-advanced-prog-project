@@ -8,9 +8,9 @@ void GuiButton::set_on_click_callback(std::function<void()> callback)
     m_on_click_callback = std::move(callback);
 }
 
-void GuiButton::set_text(const Font::SP& font, std::string text)
+void GuiButton::set_text(std::string text)
 {
-    m_text.set_text(font, std::move(text));
+    m_text.set_text(std::move(text));
 }
 
 GuiButton::GuiButton()
@@ -65,6 +65,6 @@ void GuiButton::draw_debug()
     if (!m_visible)
         return;
 
-    shape_drawer::draw_recti({ m_position.x, m_position.y, m_size.x, m_size.y }, m_debug_color);
+    shape_drawer::draw_rect(Rectf{ m_position.x, m_position.y, m_size.x, m_size.y }, m_debug_color);
     m_text.draw_debug();
 }

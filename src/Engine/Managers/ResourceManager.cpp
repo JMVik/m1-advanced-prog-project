@@ -39,6 +39,11 @@ void ResourceManager::load_font(const std::string& name, const std::string& path
     m_fonts[name] = std::make_shared<Font>(path);
 }
 
+void ResourceManager::set_main_font(Font::SP font)
+{
+    m_main_font = std::move(font);
+}
+
 const Texture::SP& ResourceManager::get_sprite(const std::string& name)
 {
     if (!s_instance->m_sprites.contains(name))
@@ -57,4 +62,14 @@ const Font::SP& ResourceManager::get_font(const std::string& name)
         throw std::runtime_error("Font not found");
     }
     return s_instance->m_fonts[name];
+}
+
+const Font::SP& ResourceManager::get_main_font()
+{
+    if (s_instance->m_main_font == nullptr)
+    {
+        logs::error("Main font not set");
+        throw std::runtime_error("Main font not set");
+    }
+    return s_instance->m_main_font;
 }

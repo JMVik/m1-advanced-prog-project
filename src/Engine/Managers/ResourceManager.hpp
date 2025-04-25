@@ -13,6 +13,7 @@ public:
 
     static const Texture::SP& get_sprite(const std::string& name);
     static const Font::SP& get_font(const std::string& name);
+    static const Font::SP& get_main_font();
 
     /// <summary>
     /// Load sprites from a sprite sheet.
@@ -26,11 +27,17 @@ public:
     /// </summary>
     void load_font(const std::string& name, const std::string& path);
 
+    /// <summary>
+    /// Set the main font that will be used for the GUI.
+    /// </summary>
+    void set_main_font(Font::SP font);
+
     using UP = std::unique_ptr<ResourceManager>;
 
 private:
     std::unordered_map<std::string, Texture::SP> m_sprites{};
     std::unordered_map<std::string, Font::SP> m_fonts{};
+    Font::SP m_main_font = nullptr;
 
     static ResourceManager* s_instance;
 };

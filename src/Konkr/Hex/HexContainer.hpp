@@ -39,6 +39,8 @@ public:
     auto at(const Vector3i& pos) -> decltype(m_hex_map.at(pos)) { return m_hex_map.at(pos); }
     auto begin() -> decltype(m_hex_map.begin()) { return m_hex_map.begin(); }
     auto end() -> decltype(m_hex_map.end()) { return m_hex_map.end(); }
+    [[nodiscard]] auto begin() const -> decltype(m_hex_map.begin()) { return m_hex_map.begin(); }
+    [[nodiscard]] auto end() const -> decltype(m_hex_map.end()) { return m_hex_map.end(); }
 
     static constexpr std::array neighbor_directions = {
         Vector3i {1, 0, -1}, Vector3i {1, -1, 0}, Vector3i {0, -1, 1},

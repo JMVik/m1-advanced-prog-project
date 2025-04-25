@@ -1,11 +1,12 @@
 #ifndef ENGINE_EVENT_HPP
 #define ENGINE_EVENT_HPP
 
+#include <string>
+#include <variant>
+
 #include "Engine/Math/Math.hpp"
 #include "Engine/Inputs/Mouse.hpp"
 #include "Engine/Inputs/Keyboard.hpp"
-
-#include <variant>
 
 class Event
 {
@@ -48,6 +49,11 @@ public:
         Vector2i size; // The new size of the window
     };
 
+    struct TextInput
+    {
+        std::string text; // The text that was input
+    };
+
     template<typename T> [[nodiscard]] constexpr bool is() const { return std::holds_alternative<T>(m_data); }
     template<typename T> const T& get() const;
     template<typename T> void reset();
@@ -58,7 +64,8 @@ private:
         MouseWheel,
         MouseMove,
         KeyboardButton,
-        WindowResize
+        WindowResize,
+        TextInput
     > m_data;
 
     template <typename T, typename... Ts>

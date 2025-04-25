@@ -13,6 +13,7 @@ void Scene::update()
 {
     for (const SceneObject::SP& scene_object : m_scene_objects)
         scene_object->update();
+    m_gui_manager.update();
 }
 
 void Scene::draw()
@@ -31,6 +32,7 @@ void Scene::on_key_pressed(const Event::KeyboardButton& event)
 {
     for (const SceneObject::SP& scene_object : m_scene_objects)
         scene_object->on_key_pressed(event);
+    m_gui_manager.on_key_pressed(event);
 }
 
 void Scene::on_key_released(const Event::KeyboardButton& event)
@@ -89,4 +91,11 @@ void Scene::on_window_resize(const Event::WindowResize& event)
     m_gui_manager.on_window_resize(event);
     for (const SceneObject::SP& scene_object : m_scene_objects)
         scene_object->on_window_resize(event);
+}
+
+void Scene::on_text_input(const Event::TextInput& event)
+{
+    m_gui_manager.on_text_input(event);
+    for (const SceneObject::SP& scene_object : m_scene_objects)
+        scene_object->on_text_input(event);
 }

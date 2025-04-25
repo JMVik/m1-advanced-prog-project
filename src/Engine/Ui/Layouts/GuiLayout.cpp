@@ -6,6 +6,12 @@
 #include "Engine/Ui/Widgets/GuiPanel.hpp"
 #include "Engine/Ui/Widgets/GuiWidget.hpp"
 
+void GuiLayout::update()
+{
+    for (const GuiWidget::SP& widget : m_widgets)
+        widget->update();
+}
+
 void GuiLayout::draw()
 {
     for (const GuiWidget::SP& widget : m_widgets)
@@ -16,6 +22,11 @@ void GuiLayout::draw_debug()
 {
     for (const GuiWidget::SP& widget : m_widgets)
         widget->draw_debug();
+}
+
+void GuiLayout::clear()
+{
+    m_widgets.clear();
 }
 
 void GuiLayout::add_widget(const GuiWidget::SP& widget)
@@ -67,6 +78,18 @@ void GuiLayout::on_mouse_button_up(const Event::MouseButton& event)
 {
     for (const GuiWidget::SP& widget : visible_widgets())
         widget->on_mouse_button_up(event);
+}
+
+void GuiLayout::on_key_pressed(const Event::KeyboardButton& event)
+{
+    for (const GuiWidget::SP& widget : visible_widgets())
+        widget->on_key_pressed(event);
+}
+
+void GuiLayout::on_text_input(const Event::TextInput& event)
+{
+    for (const GuiWidget::SP& widget : visible_widgets())
+        widget->on_text_input(event);
 }
 
 void GuiLayout::update_widgets_size()

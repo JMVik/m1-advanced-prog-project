@@ -46,6 +46,7 @@ public:
         L_Ctrl,
         R_Ctrl,
         Escape,
+        Backspace,
     };
 
     static bool is_key_pressed(Key key);

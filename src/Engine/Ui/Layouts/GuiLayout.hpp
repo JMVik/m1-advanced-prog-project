@@ -22,6 +22,7 @@ public:
 
     using SP = std::shared_ptr<GuiLayout>;
 
+    virtual void update();
     virtual void draw();
     virtual void draw_debug();
 
@@ -35,13 +36,18 @@ public:
     [[nodiscard]] virtual const Color& get_background_color() const { return m_background_color; }
     [[nodiscard]] virtual bool is_interactable() const { return m_interactable; }
 
+    virtual void clear();
     virtual void add_widget(const GuiWidget::SP& widget);
     virtual void add_layout(const SP& layout);
     virtual bool is_on_interactable_element(const Vector2f& point);
     virtual bool is_on_clickable_element(const Vector2f& point);
+
     virtual void on_mouse_move(const Event::MouseMove& event);
     virtual void on_mouse_button_down(const Event::MouseButton& event);
     virtual void on_mouse_button_up(const Event::MouseButton& event);
+    virtual void on_key_pressed(const Event::KeyboardButton& event);
+    virtual void on_text_input(const Event::TextInput& event);
+
     virtual void update_layout() = 0;
 
 protected:
