@@ -43,8 +43,8 @@ void GuiAnchorLayout::set_anchor(const GuiLayout::SP& layout, const Horizontal h
     });
     if (res == m_widgets.end())
     {
-        logs::error("GuiLayout must be added in GuiAnchorLayout order to set the anchor.");
-        throw std::runtime_error("GuiLayout must be added in GuiAnchorLayout order to set the anchor.");
+        logs::error("GuiLayout must be added in GuiAnchorLayout in order to set the anchor.");
+        throw std::runtime_error("GuiLayout must be added in GuiAnchorLayout in order to set the anchor.");
     }
     m_widget_anchors[(*res)->get_id()] = { horizontal_anchor, vertical_anchor };
 }

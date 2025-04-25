@@ -46,13 +46,13 @@ void GameScene::init_game_ui(const GuiVerticalLayout::SP& main_layout)
     m_game_menu->set_stretch({ 1.0f, 1.0f });
     main_layout->add_widget(m_game_menu);
 
-    const GuiVerticalLayout::SP game_menu_layout = create_layout<GuiVerticalLayout>();
+    const GuiAnchorLayout::SP game_menu_layout = create_layout<GuiAnchorLayout>();
     game_menu_layout->set_stretch({ 1.0f, 1.0f });
     m_game_menu->set_layout(game_menu_layout);
 
     const GuiPanel::SP top_panel = create_widget<GuiPanel>();
     top_panel->set_stretch({ 1.0f, 0.075f });
-    game_menu_layout->add_widget(top_panel);
+    game_menu_layout->add_widget(top_panel, Horizontal::Center, Vertical::Top);
 
     const GuiHorizontalLayout::SP game_menu_top_layout = create_layout<GuiHorizontalLayout>();
     game_menu_top_layout->set_stretch({ 1.0f, 1.0f });
@@ -67,13 +67,9 @@ void GameScene::init_game_ui(const GuiVerticalLayout::SP& main_layout)
     settings_button->set_on_click_callback([this] { m_pause_menu->toggle_pause_menu(); });
     game_menu_top_layout->add_widget(settings_button);
 
-    const GuiPanel::SP middle_panel = create_widget<GuiPanel>();
-    middle_panel->set_stretch({ 1.0f, 0.825f });
-    game_menu_layout->add_widget(middle_panel);
-
     const PlayerInfoWidget::SP bottom_panel = create_widget<PlayerInfoWidget>();
     bottom_panel->set_stretch({ 1.0f, 0.1f });
-    game_menu_layout->add_widget(bottom_panel);
+    game_menu_layout->add_widget(bottom_panel, Horizontal::Center, Vertical::Bottom);
 
     m_game_manager->set_player_ui(bottom_panel);
 

@@ -10,7 +10,7 @@ class PlayerInfoWidget final : public GuiPanel
 public:
     PlayerInfoWidget();
 
-    void set_player_info(const Player::SP &player);
+    void set_player_info(const Player::SP &player) const;
 
     using SP = std::shared_ptr<PlayerInfoWidget>;
 

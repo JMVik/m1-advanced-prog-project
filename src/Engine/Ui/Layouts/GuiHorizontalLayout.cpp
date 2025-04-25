@@ -1,11 +1,42 @@
 #include "Engine/Ui/Layouts/GuiHorizontalLayout.hpp"
 
 #include "Engine/Managers/WindowManager.hpp"
+#include "Engine/Ui/Widgets/GuiPanel.hpp"
 
 void GuiHorizontalLayout::update_layout()
 {
     update_widgets_size();
     update_widgets_position();
+}
+
+void GuiHorizontalLayout::add_widget(const GuiWidget::SP& widget)
+{
+    GuiLayout::add_widget(widget);
+}
+
+void GuiHorizontalLayout::add_widget(const GuiWidget::SP& widget, const size_t index)
+{
+    widget->set_parent_layout(this);
+    if (index < m_widgets.size())
+        m_widgets.insert(m_widgets.begin() + index, widget);
+    else
+        m_widgets.push_back(widget);
+}
+
+void GuiHorizontalLayout::add_layout(const GuiLayout::SP& layout)
+{
+    GuiLayout::add_layout(layout);
+}
+
+void GuiHorizontalLayout::add_layout(const SP& layout, const size_t index)
+{
+    const GuiPanel::SP layout_widget = std::make_shared<GuiPanel>();
+    layout_widget->set_layout(layout);
+    layout_widget->set_stretch(layout->get_stretch());
+    layout_widget->set_pref_size(layout->get_pref_size());
+    layout_widget->set_background_color(layout->get_background_color());
+    layout_widget->set_interactable(layout->is_interactable());
+    add_widget(layout_widget, index);
 }
 
 void GuiHorizontalLayout::update_widgets_position() const

@@ -76,7 +76,8 @@ PlayerInfoWidget::PlayerInfoWidget()
     end_turn_layout->add_widget(end_turn_button, Horizontal::Center, Vertical::Center);
 }
 
-void PlayerInfoWidget::set_player_info(const Player::SP& player) {
+void PlayerInfoWidget::set_player_info(const Player::SP& player) const
+{
     m_name_label->set_text(ResourceManager::get_font(constants::main_font), player->m_name);
     m_total_money_label->set_text(ResourceManager::get_font(constants::main_font), std::to_string(player->m_money));
     m_earned_money_label->set_text(ResourceManager::get_font(constants::main_font), "2");

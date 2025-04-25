@@ -52,8 +52,9 @@ namespace
     }
 }
 
-HexContainer map_file::read_map(const std::string& file_path)
+HexContainer map_file::read_map(const std::string& map_name)
 {
+    const std::string file_path = constants::path_maps + map_name + ".map";
     std::ifstream file{ file_path };
     if (!file.is_open())
     {
@@ -95,7 +96,7 @@ std::vector<std::string> map_file::find_map_files(const std::string& directory)
     {
         for (const std::filesystem::directory_entry& entry : std::filesystem::directory_iterator(directory))
             if (entry.is_regular_file() && entry.path().extension() == ".map")
-                map_files.push_back(entry.path().string());
+                map_files.push_back(entry.path().stem().string());
     }
     catch (const std::filesystem::filesystem_error& e)
     {

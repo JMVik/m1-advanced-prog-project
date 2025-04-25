@@ -14,12 +14,13 @@ public:
     using SP = std::shared_ptr<GuiAnchorLayout>;
 
     void add_widget(const GuiWidget::SP& widget) override;
-    void add_widget(const GuiWidget::SP& widget, Horizontal horizontal_anchor, Vertical vertical_anchor);
+    virtual void add_widget(const GuiWidget::SP& widget, Horizontal horizontal_anchor, Vertical vertical_anchor);
     void add_layout(const GuiLayout::SP& layout) override;
-    void add_layout(const GuiLayout::SP& layout, Horizontal horizontal_anchor, Vertical vertical_anchor);
-    void set_anchor(const GuiWidget::SP& widget, Horizontal horizontal_anchor, Vertical vertical_anchor);
-    void set_anchor(const GuiLayout::SP& layout, Horizontal horizontal_anchor, Vertical vertical_anchor);
-    void set_offset_start_items(const Vector2f& offset) { m_offset_start_items = offset; }
+    virtual void add_layout(const GuiLayout::SP& layout, Horizontal horizontal_anchor, Vertical vertical_anchor);
+
+    virtual void set_anchor(const GuiWidget::SP& widget, Horizontal horizontal_anchor, Vertical vertical_anchor);
+    virtual void set_anchor(const GuiLayout::SP& layout, Horizontal horizontal_anchor, Vertical vertical_anchor);
+    virtual void set_offset_start_items(const Vector2f& offset) { m_offset_start_items = offset; }
 
 protected:
     void update_widgets_position() const;

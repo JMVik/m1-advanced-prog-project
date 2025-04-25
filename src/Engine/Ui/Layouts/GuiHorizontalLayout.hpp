@@ -9,12 +9,17 @@ class GuiHorizontalLayout : public GuiLayout
 public:
     void update_layout() override;
 
+    using SP = std::shared_ptr<GuiHorizontalLayout>;
+
+    void add_widget(const GuiWidget::SP& widget) override;
+    virtual void add_widget(const GuiWidget::SP& widget, size_t index);
+    void add_layout(const GuiLayout::SP& layout) override;
+    virtual void add_layout(const SP& layout, size_t index);
+
     void set_vertical_align(const Vertical align) { m_vertical_align = align; }
     void set_padding_between_items(const Vector2f& padding) { m_padding_between_items = padding; }
     void set_horizontal_start(const Horizontal align) { m_horizontal_start = align; }
     void set_offset_start_items(const Vector2f& offset) { m_offset_start_items = offset; }
-
-    using SP = std::shared_ptr<GuiHorizontalLayout>;
 
 protected:
     void update_widgets_position() const;

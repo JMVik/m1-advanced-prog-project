@@ -32,6 +32,9 @@ void GuiButton::set_position(const Vector2f& position)
 
 void GuiButton::on_mouse_button_up(const Event::MouseButton& event)
 {
+    if (!m_visible)
+        return;
+
     if (contains(event.position.cast<float>()))
     {
         if (m_on_click_callback)
@@ -59,6 +62,9 @@ void GuiButton::draw()
 
 void GuiButton::draw_debug()
 {
+    if (!m_visible)
+        return;
+
     shape_drawer::draw_recti({ m_position.x, m_position.y, m_size.x, m_size.y }, m_debug_color);
     m_text.draw_debug();
 }

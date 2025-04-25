@@ -2,6 +2,7 @@
 
 #include "Engine/Managers/ResourceManager.hpp"
 #include "Engine/Managers/SceneManager.hpp"
+#include "Konkr/IO/MapFile.hpp"
 #include "Konkr/Utils/Constants.hpp"
 #include "Konkr/Widgets/PauseMenu.hpp"
 
@@ -17,6 +18,8 @@ void EditorScene::on_enter()
     Scene::on_enter();
     m_pause_menu->hide();
     m_editor_menu->show();
+    if (!SceneManager::get_scene_data<bool>(constants::menu_map_new))
+        m_map->set_map(map_file::read_map(SceneManager::get_scene_data<std::string>(constants::menu_map_selected)));
 }
 
 void EditorScene::on_key_pressed(const Event::KeyboardButton& event)

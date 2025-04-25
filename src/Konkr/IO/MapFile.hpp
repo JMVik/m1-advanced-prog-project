@@ -7,7 +7,7 @@
 
 namespace map_file
 {
-    HexContainer read_map(const std::string& file_path);
+    HexContainer read_map(const std::string& map_name);
     std::vector<std::string> find_map_files(const std::string& directory);
 }
 

@@ -1,6 +1,7 @@
 #ifndef ENGINE_GUI_LAYOUT_HPP
 #define ENGINE_GUI_LAYOUT_HPP
 
+#include <algorithm>
 #include <memory>
 #include <vector>
 #include <ranges>
@@ -35,9 +36,7 @@ public:
     [[nodiscard]] virtual bool is_interactable() const { return m_interactable; }
 
     virtual void add_widget(const GuiWidget::SP& widget);
-    virtual void add_widget(const GuiWidget::SP& widget, size_t index);
     virtual void add_layout(const SP& layout);
-    virtual void add_layout(const SP& layout, size_t index);
     virtual bool is_on_interactable_element(const Vector2f& point);
     virtual bool is_on_clickable_element(const Vector2f& point);
     virtual void on_mouse_move(const Event::MouseMove& event);
@@ -46,8 +45,14 @@ public:
     virtual void update_layout() = 0;
 
 protected:
-    [[nodiscard]] auto visible_widgets() const { return m_widgets | std::views::filter([](const GuiWidget::SP& widget) { return widget->is_visible(); }); }
-    virtual void update_widgets_size() const;
+    [[nodiscard]] std::vector<GuiWidget::SP> visible_widgets() const
+    {
+        // Here we create a copy of the visible widgets because the tag visible of a widget can be changed while looping through the widgets.
+        std::vector<GuiWidget::SP> visible_widgets;
+        std::ranges::copy_if(m_widgets, std::back_inserter(visible_widgets), [](const GuiWidget::SP& widget) { return widget->is_visible(); });
+        return visible_widgets;
+    }
+    virtual void update_widgets_size();
 
     std::vector<GuiWidget::SP> m_widgets{};
     Vector2f m_strech = Vector2f::Zero;

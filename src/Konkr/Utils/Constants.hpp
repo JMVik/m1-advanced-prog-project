@@ -16,29 +16,23 @@
 enum class SpriteType : std::uint8_t
 {
     Tile0,
-
     Tile1,
     Tile1_Decoration1,
     Tile1_Decoration2,
     Tower1,
     CityHall1,
-
     Tile2,
     Tower2,
     CityHall2,
-
     Tile3,
     Tower3,
     CityHall3,
-
     Tile4,
     Tower4,
     CityHall4,
-
     Villager,
     Soldier,
     Knight,
-
     Highlighted,
     None,
 };
@@ -99,15 +93,18 @@ namespace sprite_names
 
 namespace constants
 {
+    /// Path to resources
     inline const std::string main_font = "MainFont";
     inline const std::string path_font = RES_PATH + "/fonts/PoetsenOne-Regular.ttf";
     inline const std::string path_game_sprite_sheet = RES_PATH + "/imgs/GameSpriteSheet.png";
     inline const std::string path_ui_sprite_sheet = RES_PATH + "/imgs/UiSpriteSheet.png";
-    inline const std::string path_hex_map1 = RES_PATH + "/maps/map01.map";
-    inline const std::string path_hex_map4 = RES_PATH + "/maps/map04.map";
+    inline const std::string path_maps = RES_PATH + "/maps/";
 
+    /// SceneManager variables
     inline const std::string menu_map_selected = "menu_map_selected";
+    inline const std::string menu_map_new = "menu_map_new";
 
+    /// Game variables
     inline constexpr Color background_color { 99, 197, 207, 255 };
     inline constexpr float initial_hex_size = 50.0f;
     inline constexpr float max_hex_size = 150.0f;

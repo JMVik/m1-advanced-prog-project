@@ -213,8 +213,11 @@ void EditorWidget::on_building_option_selected(const int index)
     {
         m_selectable_options_type->set_selected(0); // Territory
         m_selectable_options_unit->set_selected(0); // None
-        m_selectable_options_player->set_selected(1); // At least player 1
-        m_hex_option.player = 1;
+        if (m_hex_option.player == 0)
+        {
+            m_selectable_options_player->set_selected(1); // At least player 1
+            m_hex_option.player = 1;
+        }
     }
 
     if (m_on_options_changed)

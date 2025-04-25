@@ -9,5 +9,6 @@
 #include "Engine/Ui/Layouts/GuiVerticalLayout.hpp"
 #include "Engine/Ui/Layouts/GuiHorizontalLayout.hpp"
 #include "Engine/Ui/Layouts/GuiAnchorLayout.hpp"
+#include "Engine/Ui/Layouts/GuiGridLayout.hpp"
 
 #endif // ENGINE_GUI_HPP

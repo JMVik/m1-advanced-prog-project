@@ -18,7 +18,7 @@ GameManager::GameManager(Map::SP map)
 void GameManager::on_enter()
 {
     compute_fences();
-    start_game();
+    //start_game();
 }
 
 std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const HexTile& from) const
