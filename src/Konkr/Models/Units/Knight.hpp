@@ -1,5 +1,5 @@
-#ifndef KNIGHT_HPP
-#define KNIGHT_HPP
+#ifndef KONKR_KNIGHT_HPP
+#define KONKR_KNIGHT_HPP
 
 #include "Konkr/Models/Unit.hpp"
 
@@ -8,7 +8,8 @@ class Knight : public Unit
 public:
     explicit Knight(int playerId);
 
-    [[nodiscard]] int getPowerLevel() const override { return 3; }
+    [[nodiscard]] HexDecoration get_decoration() const override { return HexDecoration::Knight; }
+    [[nodiscard]] int getLevel() const override { return 3; }
 };
 
-#endif //KNIGHT_HPP
+#endif // KONKR_KNIGHT_HPP

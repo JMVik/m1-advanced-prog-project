@@ -1,5 +1,5 @@
-#ifndef ENTITY_HPP
-#define ENTITY_HPP
+#ifndef KONKR_ENTITY_HPP
+#define KONKR_ENTITY_HPP
 
 #include "Engine/Graphics/Texture.hpp"
 #include "Konkr/Utils/Constants.hpp"
@@ -12,17 +12,16 @@ public:
     [[nodiscard]] int getPlayerId() const { return m_playerId; }
     void setPlayerId(int playerId) { m_playerId = playerId; }
 
-    [[nodiscard]] HexDecoration get_decoration() const { return m_decoration; }
-
+    [[nodiscard]] virtual HexDecoration get_decoration() const { return HexDecoration::None; }
     [[nodiscard]] virtual bool isMovable() const = 0;
     [[nodiscard]] virtual bool providesSafety() const { return false; }
+    [[nodiscard]] virtual int getLevel() const = 0;
 
     using SP = std::shared_ptr<Entity>;
     // using WP = std::weak_ptr<Entity>;
 
 protected:
     int m_playerId;
-    HexDecoration m_decoration = HexDecoration::None;
 };
 
-#endif //ENTITY_HPP
+#endif // KONKR_ENTITY_HPP
