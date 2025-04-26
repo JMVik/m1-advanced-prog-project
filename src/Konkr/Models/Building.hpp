@@ -12,8 +12,6 @@ public:
 
     [[nodiscard]] bool isMovable() const override { return false; }
     [[nodiscard]] bool providesSafety() const override { return true; }
-
-    [[nodiscard]] virtual int getDefenseLevel() const = 0;
 };
 
 #endif // KONKR_BUILDING_HPP

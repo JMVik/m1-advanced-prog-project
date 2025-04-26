@@ -10,7 +10,6 @@ public:
     explicit Unit(int playerId);
 
     [[nodiscard]] bool isMovable() const override { return true; }
-    [[nodiscard]] virtual int getPowerLevel() const = 0;
 };
 
 #endif // KONKR_UNIT_HPP

@@ -15,6 +15,7 @@ public:
     [[nodiscard]] virtual HexDecoration get_decoration() const { return HexDecoration::None; }
     [[nodiscard]] virtual bool isMovable() const = 0;
     [[nodiscard]] virtual bool providesSafety() const { return false; }
+    [[nodiscard]] virtual int getLevel() const = 0;
 
     using SP = std::shared_ptr<Entity>;
     // using WP = std::weak_ptr<Entity>;

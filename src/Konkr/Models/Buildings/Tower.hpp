@@ -9,7 +9,7 @@ public:
     explicit Tower(int playerId);
 
     [[nodiscard]] HexDecoration get_decoration() const override { return HexDecoration::Tower; }
-    [[nodiscard]] int getDefenseLevel() const override { return 2; }
+    [[nodiscard]] int getLevel() const override { return 2; }
 };
 
 #endif // KONKR_TOWER_HPP

@@ -9,7 +9,7 @@ public:
     explicit Soldier(int playerId);
 
     [[nodiscard]] HexDecoration get_decoration() const override { return HexDecoration::Soldier; }
-    [[nodiscard]] int getPowerLevel() const override { return 2; }
+    [[nodiscard]] int getLevel() const override { return 2; }
 };
 
 #endif // KONKR_SOLDIER_HPP
