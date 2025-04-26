@@ -22,7 +22,7 @@ public:
 private:
     Map::SP m_map = nullptr;
     EditorWidget::SP m_editor_widget = nullptr;
-    HexTile m_hex_tile{0, 0, 0, HexType::Territory, HexDecoration::None, 0};
+    HexTile m_hex_tile{0, 0, 0, HexType::Territory, nullptr, 0};
     Vector3i m_hex_coords = Vector3i::One;
     Vector2f m_save_mouse_position = Vector2f::Zero;
     bool need_drawing = true;

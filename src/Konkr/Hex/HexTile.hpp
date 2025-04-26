@@ -5,6 +5,7 @@
 #include "Engine/Math/Math.hpp"
 #include "Engine/Graphics/Texture.hpp"
 #include "Konkr/Utils/Constants.hpp"
+#include "Konkr/Models/Entity.hpp"
 
 #include <functional>
 #include <bitset>
@@ -13,17 +14,18 @@ class HexTile
 {
 public:
     HexTile() = default;
-    HexTile(int q, int r, int s, HexType type, HexDecoration decoration, int player);
+    HexTile(int q, int r, int s, HexType type, const Entity::SP& entity, int player);
 
     [[nodiscard]] const Vector3i& get_position() const { return m_position; }
     [[nodiscard]] int q() const { return m_position.x; }
     [[nodiscard]] int r() const { return m_position.y; }
     [[nodiscard]] int s() const { return m_position.z; }
     [[nodiscard]] HexType get_type() const { return m_type; }
-    [[nodiscard]] HexDecoration get_decoration() const { return m_decoration; }
     [[nodiscard]] int get_player() const { return m_player; }
     [[nodiscard]] SpriteType get_sprite_type_tile() const { return m_sprite_tile; }
     [[nodiscard]] SpriteType get_sprite_type_decoration() const { return m_sprite_decoration; }
+    [[nodiscard]] Entity::SP get_entity() const { return m_entity; }
+    [[nodiscard]] bool has_entity() const { return m_entity != nullptr; }
     [[nodiscard]] bool has_movable_decoration() const;
     [[nodiscard]] const Texture::SP& get_sprite_tile() const;
     [[nodiscard]] const Texture::SP& get_sprite_decoration() const;
@@ -31,8 +33,9 @@ public:
     [[nodiscard]] bool has_foreground() const;
     [[nodiscard]] bool has_building() const;
     [[nodiscard]] bool is(const Vector3i& coords) const { return m_position == coords; }
+    HexDecoration get_decoration() const;
     void set_position(const Vector3i& position) { m_position = position; }
-    void set_decoration(HexDecoration decoration);
+    void set_entity(const Entity::SP& entity);
     void set_type(HexType type);
     void set_player(int player);
     void set_fence(HexDirection direction, bool value);
@@ -61,11 +64,11 @@ private:
 
     Vector3i m_position;
     HexType m_type;
-    HexDecoration m_decoration;
     int m_player;
     std::bitset<6> m_fences{0};
     SpriteType m_sprite_tile = SpriteType::Tile0;
     SpriteType m_sprite_decoration = SpriteType::None;
+    Entity::SP m_entity;
 };
 
 #endif // KONKR_HEX_HPP

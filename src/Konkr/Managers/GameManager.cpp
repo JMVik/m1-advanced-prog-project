@@ -18,7 +18,7 @@ GameManager::GameManager(Map::SP map)
 void GameManager::on_enter()
 {
     compute_fences();
-    //start_game();
+    start_game();
 }
 
 std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const HexTile& from) const
@@ -81,11 +81,11 @@ void GameManager::move_decoration(HexTile& from, HexTile& to) const
             neighbor_ref.get().safe = false;
         }
     }
-    to.set_decoration(from.get_decoration());
+    to.set_entity(from.get_entity());
     to.set_player(m_player_playing);
     to.safe = false;
     to.remove_fences();
-    from.set_decoration(HexDecoration::None);
+    from.set_entity(nullptr);
     compute_fences();
 }
 
@@ -172,6 +172,7 @@ void GameManager::compute_fences() const
 void GameManager::start_game()
 {
     setup_players();
+    m_round_number = 1;
 }
 
 void GameManager::setup_players()
@@ -179,9 +180,8 @@ void GameManager::setup_players()
     m_players.push_back(std::make_shared<Player>(1, "Joueur 1", Color(255, 0, 0, 255)));
     m_players.push_back(std::make_shared<Player>(2, "Joueur 2", Color(0, 0, 255, 255)));
 
-    m_player_playing = m_players[random::next(0, static_cast<int>(m_players.size() - 1))]->m_id;
+    m_player_playing = 1; // m_players[random::next(0, static_cast<int>(m_players.size() - 1))]->m_id;
     m_player_ui->set_player_info(get_player_by_id(m_player_playing));
-    logs::message("Current player : {}", m_player_playing);
 }
 
 Player::SP GameManager::get_player_by_id(const int id)

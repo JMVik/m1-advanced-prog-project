@@ -24,10 +24,10 @@ public:
 
 private:
     [[nodiscard]] bool path_exist_between(const HexTile& from, const HexTile& to) const;
+    void compute_fences() const;
     void start_game();
     void setup_players();
     Player::SP get_player_by_id(int id);
-    void compute_fences() const;
 
     struct QueueItem
     {
@@ -43,7 +43,8 @@ private:
     Map::SP m_map;
     PlayerInfoWidget::SP m_player_ui;
     std::vector<Player::SP> m_players;
-    int m_player_playing{ 1 };
+    int m_player_playing;
+    int m_round_number{ 1 };
 };
 
 #endif // KONKR_GAME_MANAGER_HPP

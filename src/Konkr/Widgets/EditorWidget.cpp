@@ -3,6 +3,11 @@
 #include "Engine/Managers/ResourceManager.hpp"
 #include "Engine/Utils/Logs.hpp"
 #include "Konkr/Utils/Constants.hpp"
+#include "Konkr/Models/Units/Villager.hpp"
+#include "Konkr/Models/Units/Soldier.hpp"
+#include "Konkr/Models/Units/Knight.hpp"
+#include "Konkr/Models/Buildings/Tower.hpp"
+#include "Konkr/Models/Buildings/Castle.hpp"
 
 const std::vector<std::string> EditorWidget::s_type_options =
 {
@@ -132,7 +137,7 @@ void EditorWidget::on_type_option_selected(const int index)
     if (index == 1) // Decoration selected
     {
         m_hex_option.type = HexType::Decoration;
-        m_hex_option.decoration = HexDecoration::None;
+        m_hex_option.entity = nullptr;
         m_hex_option.player = 0;
         m_selectable_options_unit->set_selected(0); // None
         m_selectable_options_building->set_selected(0); // None
@@ -153,7 +158,7 @@ void EditorWidget::on_player_option_selected(const int index)
     {
         m_selectable_options_building->set_selected(0); // None
         m_selectable_options_unit->set_selected(0); // None
-        m_hex_option.decoration = HexDecoration::None;
+        m_hex_option.entity = nullptr;
     }        
 
     if (m_on_options_changed)
@@ -168,16 +173,16 @@ void EditorWidget::on_unit_option_selected(const int index)
     {
     default:
     case 0:
-        m_hex_option.decoration = HexDecoration::None;
+        m_hex_option.entity = nullptr;
         break;
     case 1:
-        m_hex_option.decoration = HexDecoration::Villager;
+        m_hex_option.entity = std::make_shared<Villager>(m_hex_option.player);
         break;
     case 2:
-        m_hex_option.decoration = HexDecoration::Soldier;
+        m_hex_option.entity = std::make_shared<Soldier>(m_hex_option.player);
         break;
     case 3:
-        m_hex_option.decoration = HexDecoration::Knight;
+        m_hex_option.entity = std::make_shared<Knight>(m_hex_option.player);
         break;
     }
 
@@ -199,13 +204,13 @@ void EditorWidget::on_building_option_selected(const int index)
     {
     default:
     case 0:
-        m_hex_option.decoration = HexDecoration::None;
+        m_hex_option.entity = nullptr;
         break;
     case 1:
-        m_hex_option.decoration = HexDecoration::Castle;
+        m_hex_option.entity = std::make_shared<Castle>(m_hex_option.player);;
         break;
     case 2:
-        m_hex_option.decoration = HexDecoration::Tower;
+        m_hex_option.entity = std::make_shared<Tower>(m_hex_option.player);;
         break;
     }
 

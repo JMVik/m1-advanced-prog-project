@@ -5,8 +5,8 @@
 #include "Engine/Managers/ResourceManager.hpp"
 #include "Engine/Utils/Logs.hpp"
 
-HexTile::HexTile(const int q, const int r, const int s, const HexType type, const HexDecoration decoration, const int player)
-    : m_position(q, r, s), m_type(type), m_decoration(decoration), m_player(player)
+HexTile::HexTile(const int q, const int r, const int s, const HexType type, const Entity::SP& entity, const int player)
+    : m_position(q, r, s), m_type(type), m_entity(entity), m_player(player)
 {
     assert(q + r + s == 0 && "Coordinates q+r+s must be equal to 0.");
     update_sprites();
@@ -16,15 +16,7 @@ HexTile::HexTile(const int q, const int r, const int s, const HexType type, cons
 
 bool HexTile::has_movable_decoration() const
 {
-    switch (m_decoration)
-    {
-    case HexDecoration::Villager:
-    case HexDecoration::Soldier:
-    case HexDecoration::Knight:
-        return true;
-    default: 
-        return false;
-    }
+    return has_entity() && m_entity->isMovable();
 }
 
 const Texture::SP& HexTile::get_sprite_tile() const
@@ -49,12 +41,12 @@ std::vector<Texture::SP> HexTile::get_fence_sprites() const
 
 bool HexTile::has_foreground() const
 {
-    return m_decoration != HexDecoration::None && m_sprite_decoration != SpriteType::None && !disable_decoration;
+    return has_entity() && m_entity->get_decoration() != HexDecoration::None && m_sprite_decoration != SpriteType::None && !disable_decoration;
 }
 
 bool HexTile::has_building() const
 {
-    return m_decoration == HexDecoration::Castle || m_decoration == HexDecoration::Tower;
+    return has_entity() && m_entity->providesSafety();
 }
 
 int HexTile::distance(const HexTile& from, const HexTile& to)
@@ -62,9 +54,14 @@ int HexTile::distance(const HexTile& from, const HexTile& to)
     return std::abs(from.q() - to.q()) + std::abs(from.r() - to.r()) + std::abs(from.s() - to.s());
 }
 
-void HexTile::set_decoration(const HexDecoration decoration)
+HexDecoration HexTile::get_decoration() const
 {
-    m_decoration = decoration;
+    return has_entity() ? m_entity->get_decoration() : HexDecoration::None;
+}
+
+void HexTile::set_entity(const Entity::SP& entity)
+{
+    m_entity = entity;
     update_sprites();
 }
 
@@ -124,7 +121,7 @@ void HexTile::update_sprites()
         break;
     }
 
-    switch (m_decoration)
+    switch (get_decoration())
     {
     case HexDecoration::Tower:
         switch (m_player)

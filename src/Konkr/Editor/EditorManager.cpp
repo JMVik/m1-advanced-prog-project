@@ -9,7 +9,7 @@ EditorManager::EditorManager(Map::SP map, EditorWidget::SP editor_widget)
     m_editor_widget->set_on_options_changed([this](const HexOption& option)
     {
         m_hex_tile.set_type(option.type);
-        m_hex_tile.set_decoration(option.decoration);
+        m_hex_tile.set_entity(option.entity);
         m_hex_tile.set_player(option.player);
     });
 }

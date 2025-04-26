@@ -3,12 +3,13 @@
 
 #include "Engine/Ui/Gui.hpp"
 #include "Konkr/Hex/HexEnums.hpp"
+#include "Konkr/Models/Entity.hpp"
 #include "Konkr/Widgets/SelectableOptions.hpp"
 
 struct HexOption
 {
     HexType type = HexType::Territory;
-    HexDecoration decoration = HexDecoration::None;
+    Entity::SP entity;
     int player = 0;
 };
 

@@ -7,6 +7,11 @@
 #include <ranges>
 
 #include "Engine/Utils/Logs.hpp"
+#include "Konkr/Models/Buildings/Castle.hpp"
+#include "Konkr/Models/Buildings/Tower.hpp"
+#include "Konkr/Models/Units/Knight.hpp"
+#include "Konkr/Models/Units/Soldier.hpp"
+#include "Konkr/Models/Units/Villager.hpp"
 
 namespace
 {
@@ -38,19 +43,19 @@ namespace
         return HexType::Unknown;
     }
 
-    HexDecoration string_to_hex_decoration(const std::string& decoration_str)
+    Entity::SP string_to_entity(const std::string& decoration_str, const int player)
     {
         if (decoration_str == "V")
-            return HexDecoration::Villager;
+            return std::make_shared<Villager>(player);
         if (decoration_str == "C")
-            return HexDecoration::Castle;
+            return std::make_shared<Castle>(player);
         if (decoration_str == "T")
-            return HexDecoration::Tower;
+            return std::make_shared<Tower>(player);
         if (decoration_str == "S")
-            return HexDecoration::Soldier;
+            return std::make_shared<Soldier>(player);
         if (decoration_str == "K")
-            return HexDecoration::Knight;
-        return HexDecoration::None;
+            return std::make_shared<Knight>(player);
+        return nullptr;
     }
 
     std::string hex_decoration_to_string(const HexDecoration decoration)
@@ -113,7 +118,7 @@ HexContainer map_file::read_map(const std::string& map_name)
         const int s = std::stoi(tokens[2]);
         const int player = std::stoi(tokens[3]);
         const HexType type = string_to_hex_type(tokens[4]);
-        const HexDecoration state = string_to_hex_decoration(tokens[5]);
+        const Entity::SP state = string_to_entity(tokens[5], player);
         if (q + r + s != 0)
         {
             logs::error("Invalid hex coordinates: {}, {}, {}", q, r, s);
