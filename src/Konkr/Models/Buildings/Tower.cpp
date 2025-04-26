@@ -1,7 +1,6 @@
-#include "Tower.hpp"
+#include "Konkr/Models/Buildings/Tower.hpp"
 
 Tower::Tower(int playerId)
     : Building(playerId)
 {
-    m_decoration = HexDecoration::Tower;
 }

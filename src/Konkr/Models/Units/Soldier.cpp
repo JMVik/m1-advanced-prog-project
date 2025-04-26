@@ -1,7 +1,6 @@
-#include "Soldier.hpp"
+#include "Konkr/Models/Units/Soldier.hpp"
 
 Soldier::Soldier(int playerId)
     : Unit(playerId)
 {
-    m_decoration = HexDecoration::Soldier;
 }

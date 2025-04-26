@@ -18,4 +18,4 @@ public:
   using SP = std::shared_ptr<Player>;
 };
 
-#endif
+#endif // KONKR_PLAYER_HPP
