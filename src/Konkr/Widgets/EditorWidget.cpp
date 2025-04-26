@@ -153,7 +153,9 @@ void EditorWidget::on_type_option_selected(const int index)
 void EditorWidget::on_player_option_selected(const int index)
 {
     m_hex_option.player = index;
-
+    m_hex_option.type = HexType::Territory;
+    
+    m_selectable_options_type->set_selected(0); // Territory
     if (index == 0)
     {
         m_selectable_options_building->set_selected(0); // None

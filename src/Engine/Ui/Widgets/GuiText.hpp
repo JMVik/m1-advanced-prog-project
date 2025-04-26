@@ -12,12 +12,10 @@ class GuiText : public GuiWidget
 {
 public:
     GuiText();
-    void compute_text_size();
 
     using SP = std::shared_ptr<GuiText>;
 
     void set_size(const Vector2f& size) override;
-    void compute_text_position();
     void set_position(const Vector2f& position) override;
     virtual void set_text(std::string text);
     virtual void set_horizontal_align(const Horizontal horizontal) { m_horizontal_start = horizontal; }
@@ -27,6 +25,9 @@ public:
     void draw_debug() override;
 
 protected:
+    virtual void compute_text_size();
+    virtual void compute_text_position();
+
     std::string m_text;
     Vector2f m_text_size;
     Vector2f m_text_position;

@@ -169,6 +169,13 @@ void Map::draw_hex(const HexTile& hex) const
         sprite->draw(pixel_top_left, size);
 }
 
+void Map::clear()
+{
+    m_map.clear();
+    m_map_offset = { 0.0f, 0.0f };
+    m_hex_size = constants::initial_hex_size;
+}
+
 Vector2f Map::get_hex_center_pixel(const HexTile& hex) const
 {
     static constexpr float f0 = std::numbers::sqrt3_v<float>;

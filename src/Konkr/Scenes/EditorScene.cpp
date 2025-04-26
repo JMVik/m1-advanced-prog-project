@@ -19,7 +19,9 @@ void EditorScene::on_enter()
     m_pause_menu->hide();
     m_save_menu->hide();
     m_editor_menu->show();
-    if (!SceneManager::get_scene_data<bool>(constants::menu_map_new))
+    if (SceneManager::get_scene_data<bool>(constants::menu_map_new))
+        m_map->clear();
+    else
         m_map->set_map(map_file::read_map(SceneManager::get_scene_data<std::string>(constants::menu_map_selected)));
 }
 

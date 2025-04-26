@@ -72,6 +72,10 @@ std::string engine_utils::keyboard_key_to_string(const Keyboard::Key key)
         return "Left Control";
     case Keyboard::Key::R_Ctrl:
         return "Right Control";
+    case Keyboard::Key::Backspace:
+        return "Backspace";
+    case Keyboard::Key::Escape:
+        return "Escape";
     case Keyboard::Key::NotRecognized:
         return "Not recognized";
     default:

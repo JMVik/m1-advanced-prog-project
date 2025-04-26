@@ -29,6 +29,7 @@ public:
     [[nodiscard]] Vector2f get_decoration_size(const HexTile& hex) const;
     [[nodiscard]] HexContainer& get_map() { return m_map; }
     [[nodiscard]] bool is_dragging() const { return dragging; }
+    void clear();
 
     using SP = std::shared_ptr<Map>;
 

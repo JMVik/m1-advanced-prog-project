@@ -11,8 +11,22 @@ class ResourceManager
 public:
     ResourceManager();
 
+    /// <summary>
+    /// Get a sprite by its name.
+    /// It has to be loaded before with the load_sprites() method.
+    /// </summary>
     static const Texture::SP& get_sprite(const std::string& name);
+
+    /// <summary>
+    /// Get a font by its name.
+    /// It has to be loaded before with the load_font() method.
+    /// </summary>
     static const Font::SP& get_font(const std::string& name);
+
+    /// <summary>
+    /// Get the main font.
+    /// It has to be set with the set_main_font() method.
+    /// </summary>
     static const Font::SP& get_main_font();
 
     /// <summary>

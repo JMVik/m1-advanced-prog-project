@@ -10,6 +10,10 @@
 #include "Engine/Math/Vector2.hpp"
 #include "Engine/Ui/Widgets/GuiWidget.hpp"
 
+/// <summary>
+/// Base class for all GUI layouts.
+/// A layout is a specific container that can contain other widgets or layouts.
+/// </summary>
 class GuiLayout
 {
 public:

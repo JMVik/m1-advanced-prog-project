@@ -32,7 +32,6 @@ protected:
     Vector2f m_text_padding{ 10.0f, 10.0f };
     Texture::SP m_background_texture = nullptr;
     Texture::SP m_background_texture_hovered = nullptr;
-    const Vector2f s_text_offset_fix{ 0, -5 };
 };
 
 #endif // ENGINE_GUI_BUTTON_HPP

@@ -15,7 +15,7 @@ void HexContainer::remove_hex(const Vector3i& pos)
 
 std::optional<HexTile::REF> HexContainer::get_neighbor(const HexTile& from, HexDirection direction)
 {
-    const Vector3i neighbor_pos = from.get_position() + neighbor_directions[static_cast<std::size_t>(direction)];;
+    const Vector3i neighbor_pos = from.get_position() + neighbor_directions[static_cast<std::size_t>(direction)];
     if (m_hex_map.contains(neighbor_pos))
         return std::ref(m_hex_map.at(neighbor_pos));
     return std::nullopt;
@@ -33,4 +33,9 @@ std::vector<HexTile::REF> HexContainer::get_player_hexes(const int player)
 std::vector<HexTile::REF> HexContainer::get_neighbors(const HexTile& from)
 {
     return get_neighbors_if(from, [](const HexTile&) { return true; });
+}
+
+void HexContainer::clear()
+{
+    m_hex_map.clear();
 }

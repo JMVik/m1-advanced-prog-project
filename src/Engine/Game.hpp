@@ -8,6 +8,11 @@
 #include "Engine/Managers/ResourceManager.hpp"
 #include "Engine/Graphics/Cursor.hpp"
 
+/// <summary>
+/// Base class for the game.
+/// You have access to some managers like the ResourceManager and the SceneManager which are
+/// used to load resources (sprites, fonts, etc.) and register scenes.
+/// </summary>
 class Game
 {
 public:
