@@ -1,12 +1,45 @@
+#include <utility>
+
 #include "Konkr/Managers/GameInteractionManager.hpp"
 
 #include "Engine/Graphics/Cursor.hpp"
+#include "Engine/Managers/ResourceManager.hpp"
 #include "Engine/Utils/Logs.hpp"
 #include "Engine/Utils/Utils.hpp"
 
 GameInteractionManager::GameInteractionManager(Map::SP map, GameManager::SP game_manager)
     : m_map(std::move(map)), m_game_manager(std::move(game_manager))
-{    
+{
+}
+
+void GameInteractionManager::set_player_ui(PlayerInfoWidget::SP player_ui)
+{
+    m_player_ui = std::move(player_ui);
+    if (m_player_ui)
+    {
+        m_player_ui->set_on_unit_selected_callback([this](const std::type_index unit_type) {
+            handle_unit_selection(unit_type);
+        });
+    }
+}
+
+void GameInteractionManager::handle_unit_selection(const std::type_index unit_type)
+{
+    m_selected_unit_type = unit_type;
+    logs::message("Unit selected: {}", std::string(unit_type.name()));
+
+    dragging = true;
+
+    for (HexTile::REF& hex_ref : m_possible_hex_moves)
+        hex_ref.get().highlighted = false;
+    m_possible_hex_moves.clear();
+
+    // if (unit_type != typeid(nullptr))
+    // {
+    //     m_possible_hex_moves = m_game_manager->get_possible_unit_placements(unit_type);
+    //     for (HexTile::REF& hex_ref : m_possible_hex_moves)
+    //         hex_ref.get().highlighted = true;
+    // }
 }
 
 void GameInteractionManager::on_mouse_button_down(const Event::MouseButton& event)

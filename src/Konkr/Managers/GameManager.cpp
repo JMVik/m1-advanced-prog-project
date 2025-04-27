@@ -12,7 +12,7 @@
 GameManager::GameManager(Map::SP map)
     : m_map(std::move(map))
 {
-    
+
 }
 
 void GameManager::on_enter()
@@ -184,7 +184,7 @@ void GameManager::setup_players()
     m_player_ui->set_player_info(get_player_by_id(m_player_playing));
 }
 
-Player::SP GameManager::get_player_by_id(const int id)
+Player::SP GameManager::get_player_by_id(const int id) const
 {
     for (const Player::SP& player : m_players)
     {

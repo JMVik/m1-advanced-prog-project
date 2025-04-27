@@ -72,6 +72,7 @@ void GameScene::init_game_ui(const GuiVerticalLayout::SP& main_layout)
     game_menu_layout->add_widget(bottom_panel, Horizontal::Center, Vertical::Bottom);
 
     m_game_manager->set_player_ui(bottom_panel);
+    m_game_ui->set_player_ui(bottom_panel);
 
     m_pause_menu->set_associated_widget(m_game_menu);
 }

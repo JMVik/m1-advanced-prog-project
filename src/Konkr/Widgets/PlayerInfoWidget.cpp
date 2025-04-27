@@ -1,5 +1,3 @@
-#include <utility>
-
 #include "Konkr/Widgets/PlayerInfoWidget.hpp"
 
 #include "Engine/Managers/ResourceManager.hpp"
@@ -7,6 +5,11 @@
 #include "Engine/Ui/Layouts/GuiHorizontalLayout.hpp"
 #include "Engine/Ui/Layouts/GuiVerticalLayout.hpp"
 #include "Engine/Ui/Widgets/GuiButton.hpp"
+#include "Engine/Utils/Logs.hpp"
+#include "Konkr/Models/Buildings/Tower.hpp"
+#include "Konkr/Models/Units/Knight.hpp"
+#include "Konkr/Models/Units/Soldier.hpp"
+#include "Konkr/Models/Units/Villager.hpp"
 #include "Konkr/Utils/Constants.hpp"
 
 PlayerInfoWidget::PlayerInfoWidget()
@@ -61,7 +64,32 @@ PlayerInfoWidget::PlayerInfoWidget()
     // 3rd panel : Unit picking
     const GuiHorizontalLayout::SP unit_layout = std::make_shared<GuiHorizontalLayout>();
     unit_layout->set_stretch({ 0.6f, 1.0f });
+    unit_layout->set_padding_between_items({ 10, 0 });
     main_layout->add_layout(unit_layout);
+
+    const GuiButton::SP villager_button = std::make_shared<GuiButton>();
+    villager_button->set_stretch({ 0.1f, 0.8f });
+    villager_button->set_background_texture(ResourceManager::get_sprite(sprite_names::villager));
+    villager_button->set_on_click_callback([this] { select_unit_type<Villager>(); });
+    unit_layout->add_widget(villager_button);
+
+    const GuiButton::SP soldier_button = std::make_shared<GuiButton>();
+    soldier_button->set_stretch({ 0.1f, 0.8f });
+    soldier_button->set_background_texture(ResourceManager::get_sprite(sprite_names::soldier));
+    soldier_button->set_on_click_callback([this] { select_unit_type<Soldier>(); });
+    unit_layout->add_widget(soldier_button);
+
+    const GuiButton::SP knight_button = std::make_shared<GuiButton>();
+    knight_button->set_stretch({ 0.1f, 0.8f });
+    knight_button->set_background_texture(ResourceManager::get_sprite(sprite_names::knight));
+    knight_button->set_on_click_callback([this] { select_unit_type<Knight>(); });
+    unit_layout->add_widget(knight_button);
+
+    const GuiButton::SP tower_button = std::make_shared<GuiButton>();
+    tower_button->set_stretch({ 0.1f, 0.8f });
+    tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower1));
+    tower_button->set_on_click_callback([this] { select_unit_type<Tower>(); });
+    unit_layout->add_widget(tower_button);
 
     // 4th panel : End turn button
     const GuiAnchorLayout::SP end_turn_layout = std::make_shared<GuiAnchorLayout>();

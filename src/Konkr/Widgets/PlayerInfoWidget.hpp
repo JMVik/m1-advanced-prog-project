@@ -1,6 +1,9 @@
 #ifndef KONKR_PLAYER_INFO_WIDGET_HPP
 #define KONKR_PLAYER_INFO_WIDGET_HPP
 
+#include <functional>
+#include <typeindex>
+
 #include "Engine/Ui/Widgets/GuiPanel.hpp"
 #include "Engine/Ui/Widgets/GuiText.hpp"
 #include "Konkr/Models/Player.hpp"
@@ -12,12 +15,23 @@ public:
 
     void set_player_info(const Player::SP &player) const;
 
+    void set_on_unit_selected_callback(std::function<void(std::type_index)> callback) { m_on_unit_selected_callback = std::move(callback); }
+
+    template<typename T>
+    void select_unit_type() const
+    {
+        if (m_on_unit_selected_callback)
+            m_on_unit_selected_callback(std::type_index(typeid(T)));
+    }
+
     using SP = std::shared_ptr<PlayerInfoWidget>;
 
 private:
     GuiText::SP m_name_label;
     GuiText::SP m_total_money_label;
     GuiText::SP m_earned_money_label;
+
+    std::function<void(std::type_index)> m_on_unit_selected_callback = nullptr;
 };
 
 #endif // KONKR_PLAYER_INFO_WIDGET_HPP
