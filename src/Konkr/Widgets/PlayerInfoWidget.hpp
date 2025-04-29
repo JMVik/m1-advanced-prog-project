@@ -13,7 +13,7 @@ class PlayerInfoWidget final : public GuiPanel
 public:
     PlayerInfoWidget();
 
-    void set_player_info(const Player::SP &player) const;
+    void set_player_info(const Player::SP &player);
 
     void set_on_unit_selected_callback(std::function<void(std::type_index)> callback) { m_on_unit_selected_callback = std::move(callback); }
 
@@ -35,6 +35,8 @@ public:
     using SP = std::shared_ptr<PlayerInfoWidget>;
 
 private:
+    Color m_background_color = { 0, 0, 0, 64 };
+
     GuiText::SP m_name_label;
     GuiText::SP m_total_money_label;
     GuiText::SP m_earned_money_label;

@@ -14,7 +14,7 @@
 
 PlayerInfoWidget::PlayerInfoWidget()
 {
-    GuiPanel::set_background_color({ 0, 0, 0, 64 });
+    GuiPanel::set_background_color(m_background_color);
 
     const GuiHorizontalLayout::SP main_layout = std::make_shared<GuiHorizontalLayout>();
     main_layout->set_stretch({ 1.0f, 1.0f });
@@ -105,8 +105,13 @@ PlayerInfoWidget::PlayerInfoWidget()
     end_turn_layout->add_widget(end_turn_button, Horizontal::Center, Vertical::Center);
 }
 
-void PlayerInfoWidget::set_player_info(const Player::SP& player) const
+void PlayerInfoWidget::set_player_info(const Player::SP& player)
 {
+    m_background_color = player->m_color;
+    m_background_color.a = 64;
+
+    GuiPanel::set_background_color(m_background_color);
+
     m_name_label->set_text(player->m_name);
     m_total_money_label->set_text(std::to_string(player->m_money));
     m_earned_money_label->set_text(std::to_string(player->m_money_per_turn));
