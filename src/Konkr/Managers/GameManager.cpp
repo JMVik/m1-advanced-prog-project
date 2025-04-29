@@ -8,6 +8,10 @@
 #include "Engine/Utils/Random.hpp"
 #include "Engine/Utils/Utils.hpp"
 #include "Konkr/Models/Player.hpp"
+#include "Konkr/Models/Buildings/Tower.hpp"
+#include "Konkr/Models/Units/Knight.hpp"
+#include "Konkr/Models/Units/Soldier.hpp"
+#include "Konkr/Models/Units/Villager.hpp"
 
 GameManager::GameManager(Map::SP map)
     : m_map(std::move(map))
@@ -21,7 +25,7 @@ void GameManager::on_enter()
     start_game();
 }
 
-std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const HexTile& from) const
+std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const std::optional<HexTile::REF>& from) const
 {
     HexContainer& hexes = m_map->get_map();
 
@@ -29,10 +33,13 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const HexTile& fro
     std::vector<HexTile::REF> possibles_hex_moves = hexes.get_player_hexes(m_player_playing);
 
     // Remove the hexes that are not reachable from the "from" hex.
-    std::erase_if(possibles_hex_moves, [this, &from](const HexTile::REF& hex_ref)
+    if (from.has_value())
     {
-        return !path_exist_between(from, hex_ref.get());
-    });
+        std::erase_if(possibles_hex_moves, [this, &from](const HexTile::REF& hex_ref)
+        {
+            return !path_exist_between(from.value().get(), hex_ref.get());
+        });
+    }
 
     // For every possible hex move, get the neighbors that are not already in possibles_hex_moves and check if they are valid for a move.
     std::vector<HexTile::REF> hex_to_add{};
@@ -58,9 +65,18 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const HexTile& fro
     possibles_hex_moves.insert(possibles_hex_moves.end(), hex_to_add.begin(), hex_to_add.end());
 
     // Remove the hexes that the player own.
-    std::erase_if(possibles_hex_moves, [&from](const HexTile::REF& hex_ref)
+    // if (from.has_value())
+    // {
+    //     std::erase_if(possibles_hex_moves, [&from](const HexTile::REF& hex_ref)
+    //     {
+    //         return hex_ref.get().get_player() == from.value().get().get_player();
+    //     });
+    // }
+
+    // Remove the hexes with buildings that the player own
+    std::erase_if(possibles_hex_moves, [this](const HexTile::REF& hex_ref)
     {
-        return hex_ref.get().get_player() == from.get_player();
+        return hex_ref.get().has_building() && hex_ref.get().get_player() == m_player_playing;
     });
 
     return possibles_hex_moves;
@@ -86,6 +102,40 @@ void GameManager::move_decoration(HexTile& from, HexTile& to) const
     to.safe = false;
     to.remove_fences();
     from.set_entity(nullptr);
+    compute_fences();
+}
+
+void GameManager::place_unit(HexTile& to, const std::type_index& unit_index) const
+{
+    if (to.has_building())
+    {
+        // If the tile has a building, we need to remove the fences of the neighbors that are owned by the player of the "to" tile.
+        std::vector<HexTile::REF> neighbors = m_map->get_map().get_neighbors_if(to, [&to](const HexTile& hex)
+        {
+            return hex.get_player() == to.get_player();
+        });
+        for (const HexTile::REF& neighbor_ref : neighbors)
+        {
+            neighbor_ref.get().remove_fences();
+            neighbor_ref.get().safe = false;
+        }
+    }
+
+    Entity::SP entity = nullptr;
+
+    if (unit_index == typeid(Villager))
+        entity = std::make_shared<Villager>(m_player_playing);
+    else if (unit_index == typeid(Soldier))
+        entity = std::make_shared<Soldier>(m_player_playing);
+    else if (unit_index == typeid(Knight))
+        entity = std::make_shared<Knight>(m_player_playing);
+    else if (unit_index == typeid(Tower))
+        entity = std::make_shared<Tower>(m_player_playing);
+
+    to.set_entity(entity);
+    to.set_player(m_player_playing);
+    to.safe = false;
+    to.remove_fences();
     compute_fences();
 }
 
@@ -173,6 +223,12 @@ void GameManager::start_game()
 {
     setup_players();
     m_round_number = 1;
+}
+
+void GameManager::end_turn()
+{
+    m_player_playing = (m_player_playing % m_players.size()) + 1;
+    m_player_ui->set_player_info(get_player_by_id(m_player_playing));
 }
 
 void GameManager::setup_players()

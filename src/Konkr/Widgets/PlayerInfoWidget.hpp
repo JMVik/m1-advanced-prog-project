@@ -24,6 +24,14 @@ public:
             m_on_unit_selected_callback(std::type_index(typeid(T)));
     }
 
+    void end_turn_callback(std::function<void()> callback) { m_end_turn_callback = std::move(callback); }
+
+    void send_end_turn_callback() const
+    {
+        if (m_end_turn_callback)
+            m_end_turn_callback();
+    }
+
     using SP = std::shared_ptr<PlayerInfoWidget>;
 
 private:
@@ -32,6 +40,7 @@ private:
     GuiText::SP m_earned_money_label;
 
     std::function<void(std::type_index)> m_on_unit_selected_callback = nullptr;
+    std::function<void()> m_end_turn_callback = nullptr;
 };
 
 #endif // KONKR_PLAYER_INFO_WIDGET_HPP

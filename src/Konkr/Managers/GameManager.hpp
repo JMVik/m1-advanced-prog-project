@@ -15,11 +15,14 @@ public:
 
     void on_enter() override;
 
-    [[nodiscard]] std::vector<HexTile::REF> get_possible_hex_moves(const HexTile& from) const;
+    [[nodiscard]] std::vector<HexTile::REF> get_possible_hex_moves(const std::optional<HexTile::REF>& from) const;
     void move_decoration(HexTile& from, HexTile& to) const;
+    void place_unit(HexTile& to, const std::type_index& unit_index) const;
     [[nodiscard]] bool can_move_decoration(const HexTile& hex) const;
 
     void set_player_ui(PlayerInfoWidget::SP ui) { m_player_ui = std::move(ui); }
+
+    void end_turn();
 
     using SP = std::shared_ptr<GameManager>;
 

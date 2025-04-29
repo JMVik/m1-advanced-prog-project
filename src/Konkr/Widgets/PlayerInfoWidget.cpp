@@ -101,6 +101,7 @@ PlayerInfoWidget::PlayerInfoWidget()
     end_turn_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
     end_turn_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_blue_button_hovered));
     end_turn_button->set_text("End");
+    end_turn_button->set_on_click_callback([this] { send_end_turn_callback(); });
     end_turn_layout->add_widget(end_turn_button, Horizontal::Center, Vertical::Center);
 }
 
