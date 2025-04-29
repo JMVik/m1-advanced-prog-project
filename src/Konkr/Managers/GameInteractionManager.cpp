@@ -21,7 +21,7 @@ void GameInteractionManager::set_player_ui(PlayerInfoWidget::SP player_ui)
     m_player_ui = std::move(player_ui);
     if (m_player_ui)
     {
-        m_player_ui->set_on_unit_selected_callback([this](const std::type_index unit_type) {
+        m_player_ui->set_on_unit_selected_callback([this](const EntityType unit_type) {
             handle_unit_selection(unit_type);
         });
         m_player_ui->end_turn_callback([this] {
@@ -30,9 +30,9 @@ void GameInteractionManager::set_player_ui(PlayerInfoWidget::SP player_ui)
     }
 }
 
-void GameInteractionManager::handle_unit_selection(const std::type_index unit_type)
+void GameInteractionManager::handle_unit_selection(const EntityType unit_type)
 {
-    if (unit_type == typeid(nullptr))
+    if (unit_type == EntityType::Unknown)
         return;
 
     m_selected_unit_type = unit_type;
@@ -41,14 +41,20 @@ void GameInteractionManager::handle_unit_selection(const std::type_index unit_ty
 
     SpriteType sprite_type = SpriteType::None;
 
-    if (unit_type == typeid(Villager)) {
-        sprite_type = SpriteType::Villager;
-    } else if (unit_type == typeid(Soldier)) {
-        sprite_type = SpriteType::Soldier;
-    } else if (unit_type == typeid(Knight)) {
-        sprite_type = SpriteType::Knight;
-    } else if (unit_type == typeid(Tower)) {
-        sprite_type = SpriteType::Tower1;
+    switch (m_selected_unit_type)
+    {
+        case EntityType::Villager:
+            sprite_type = SpriteType::Villager;
+            break;
+        case EntityType::Soldier:
+            sprite_type = SpriteType::Soldier;
+            break;
+        case EntityType::Knight:
+            sprite_type = SpriteType::Knight;
+            break;
+        case EntityType::Tower:
+            sprite_type = SpriteType::Tower1;
+            break;
     }
 
     m_decoration_moving_sprite = std::make_shared<Sprite>(ResourceManager::get_sprite(sprite_names::from_sprite_type(sprite_type)));
@@ -96,13 +102,13 @@ void GameInteractionManager::draw()
 
 void GameInteractionManager::on_left_mouse_button_down(const Event::MouseButton& event)
 {
-    if (m_selected_unit_type != typeid(nullptr))
+    if (m_selected_unit_type != EntityType::Unknown)
     {
         m_to_hex = m_map->get_hex_by_screen_coords(event.position);
         if (m_to_hex.has_value() && engine_utils::contains(m_possible_hex_moves, [this](const HexTile::REF& hex_ref) { return m_to_hex.value().get() == hex_ref.get(); }))
         {
             m_game_manager->place_unit(m_to_hex.value().get(), m_selected_unit_type);
-            m_selected_unit_type = typeid(nullptr);
+            m_selected_unit_type = EntityType::Unknown;
             m_decoration_moving_sprite = nullptr;
             for (HexTile::REF& hex_ref : m_possible_hex_moves)
                 hex_ref.get().highlighted = false;
@@ -131,7 +137,7 @@ void GameInteractionManager::on_left_mouse_button_down(const Event::MouseButton&
 
 void GameInteractionManager::on_left_mouse_button_up(const Event::MouseButton& event)
 {
-    if (m_selected_unit_type != typeid(nullptr))
+    if (m_selected_unit_type != EntityType::Unknown)
         return;
 
     dragging = false;

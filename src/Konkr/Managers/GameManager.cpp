@@ -103,30 +103,37 @@ void GameManager::move_decoration(HexTile& from, HexTile& to) const
     compute_fences();
 }
 
-void GameManager::place_unit(HexTile& to, const std::type_index& unit_index) const
+void GameManager::place_unit(HexTile& to, const EntityType& unit_type)
 {
     remove_fences_if_building(to);
 
     Entity::SP entity = nullptr;
 
-    if (unit_index == typeid(Villager))
-        entity = std::make_shared<Villager>(m_player_playing);
-    else if (unit_index == typeid(Soldier))
-        entity = std::make_shared<Soldier>(m_player_playing);
-    else if (unit_index == typeid(Knight))
-        entity = std::make_shared<Knight>(m_player_playing);
-    else if (unit_index == typeid(Tower))
-        entity = std::make_shared<Tower>(m_player_playing);
-
-    get_player_by_id(m_player_playing)->m_money -= entity->get_price();
-    get_player_by_id(m_player_playing)->m_money_per_turn -= compute_earn();
-    update_player_ui();
+    switch (unit_type)
+    {
+        case EntityType::Villager:
+            entity = std::make_shared<Villager>(m_player_playing);
+            break;
+        case EntityType::Soldier:
+            entity = std::make_shared<Soldier>(m_player_playing);
+            break;
+        case EntityType::Knight:
+            entity = std::make_shared<Knight>(m_player_playing);
+            break;
+        case EntityType::Tower:
+            entity = std::make_shared<Tower>(m_player_playing);
+            break;
+    }
 
     to.set_entity(entity);
     to.set_player(m_player_playing);
     to.safe = false;
     to.remove_fences();
     compute_fences();
+
+    get_player_by_id(m_player_playing)->m_money -= entity->get_price();
+    get_player_by_id(m_player_playing)->m_money_per_turn -= compute_earn();
+    update_player_ui();
 }
 
 bool GameManager::can_move_decoration(const HexTile& hex) const
@@ -215,8 +222,13 @@ void GameManager::start_game()
     m_round_number = 1;
 }
 
-void GameManager::update_player_ui() const {
-    m_player_ui->set_player_info(get_player_by_id(m_player_playing));
+void GameManager::update_player_ui()
+{
+    m_settings.player = get_player_by_id(m_player_playing);
+    std::vector<EntityType> entities;
+    //entities.push_back(EntityType::Villager);
+    m_settings.not_buyable_entities = entities;
+    m_player_ui->set_player_info(m_settings);
 }
 
 void GameManager::end_turn()
@@ -253,7 +265,7 @@ void GameManager::setup_players()
 
     m_player_playing = 1; // m_players[random::next(0, static_cast<int>(m_players.size() - 1))]->m_id;
     get_player_by_id(m_player_playing)->m_money_per_turn = compute_earn();
-    m_player_ui->set_player_info(get_player_by_id(m_player_playing));
+    update_player_ui();
 }
 
 Player::SP GameManager::get_player_by_id(const int id) const

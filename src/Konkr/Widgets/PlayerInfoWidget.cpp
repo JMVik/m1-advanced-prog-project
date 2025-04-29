@@ -67,28 +67,28 @@ PlayerInfoWidget::PlayerInfoWidget()
     unit_layout->set_padding_between_items({ 10, 0 });
     main_layout->add_layout(unit_layout);
 
-    const GuiButton::SP villager_button = std::make_shared<GuiButton>();
-    villager_button->set_stretch({ 0.1f, 0.8f });
-    villager_button->set_background_texture(ResourceManager::get_sprite(sprite_names::villager));
-    villager_button->set_on_click_callback([this] { select_unit_type<Villager>(); });
-    unit_layout->add_widget(villager_button);
+    m_villager_button = std::make_shared<GuiButton>();
+    m_villager_button->set_stretch({ 0.1f, 0.8f });
+    m_villager_button->set_background_texture(ResourceManager::get_sprite(sprite_names::villager));
+    m_villager_button->set_on_click_callback([this] { select_unit_type(EntityType::Villager); });
+    unit_layout->add_widget(m_villager_button);
 
     const GuiButton::SP soldier_button = std::make_shared<GuiButton>();
     soldier_button->set_stretch({ 0.1f, 0.8f });
     soldier_button->set_background_texture(ResourceManager::get_sprite(sprite_names::soldier));
-    soldier_button->set_on_click_callback([this] { select_unit_type<Soldier>(); });
+    soldier_button->set_on_click_callback([this] { select_unit_type(EntityType::Soldier); });
     unit_layout->add_widget(soldier_button);
 
     const GuiButton::SP knight_button = std::make_shared<GuiButton>();
     knight_button->set_stretch({ 0.1f, 0.8f });
     knight_button->set_background_texture(ResourceManager::get_sprite(sprite_names::knight));
-    knight_button->set_on_click_callback([this] { select_unit_type<Knight>(); });
+    knight_button->set_on_click_callback([this] { select_unit_type(EntityType::Knight); });
     unit_layout->add_widget(knight_button);
 
     const GuiButton::SP tower_button = std::make_shared<GuiButton>();
     tower_button->set_stretch({ 0.1f, 0.8f });
     tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower1));
-    tower_button->set_on_click_callback([this] { select_unit_type<Tower>(); });
+    tower_button->set_on_click_callback([this] { select_unit_type(EntityType::Tower); });
     unit_layout->add_widget(tower_button);
 
     // 4th panel : End turn button
@@ -105,14 +105,27 @@ PlayerInfoWidget::PlayerInfoWidget()
     end_turn_layout->add_widget(end_turn_button, Horizontal::Center, Vertical::Center);
 }
 
-void PlayerInfoWidget::set_player_info(const Player::SP& player)
+void PlayerInfoWidget::set_player_info(const PlayerInfoSettings& player_info)
 {
-    m_background_color = player->m_color;
+    m_background_color = player_info.player->m_color;
     m_background_color.a = 64;
 
     GuiPanel::set_background_color(m_background_color);
 
-    m_name_label->set_text(player->m_name);
-    m_total_money_label->set_text(std::to_string(player->m_money));
-    m_earned_money_label->set_text(std::to_string(player->m_money_per_turn));
+    m_name_label->set_text(player_info.player->m_name);
+    m_total_money_label->set_text(std::to_string(player_info.player->m_money));
+    m_earned_money_label->set_text(std::to_string(player_info.player->m_money_per_turn));
+
+    m_villager_button->set_background_texture(ResourceManager::get_sprite(sprite_names::villager));
+
+    for (const EntityType& entity : player_info.not_buyable_entities)
+    {
+        switch (entity)
+        {
+            case EntityType::Villager:
+                m_villager_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tile0));
+                m_villager_button->set_on_click_callback([]{});
+                break;
+        }
+    }
 }

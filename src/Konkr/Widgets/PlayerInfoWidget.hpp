@@ -4,24 +4,40 @@
 #include <functional>
 #include <typeindex>
 
+#include "Engine/Ui/Widgets/GuiButton.hpp"
 #include "Engine/Ui/Widgets/GuiPanel.hpp"
 #include "Engine/Ui/Widgets/GuiText.hpp"
 #include "Konkr/Models/Player.hpp"
+
+enum class EntityType
+{
+    Unknown,
+    Villager,
+    Soldier,
+    Knight,
+    Tower,
+    Castle
+};
+
+struct PlayerInfoSettings
+{
+    Player::SP player;
+    std::vector<EntityType> not_buyable_entities;
+};
 
 class PlayerInfoWidget final : public GuiPanel
 {
 public:
     PlayerInfoWidget();
 
-    void set_player_info(const Player::SP &player);
+    void set_player_info(const PlayerInfoSettings& player_info);
 
-    void set_on_unit_selected_callback(std::function<void(std::type_index)> callback) { m_on_unit_selected_callback = std::move(callback); }
+    void set_on_unit_selected_callback(std::function<void(EntityType)> callback) { m_on_unit_selected_callback = std::move(callback); }
 
-    template<typename T>
-    void select_unit_type() const
+    void select_unit_type(const EntityType type) const
     {
         if (m_on_unit_selected_callback)
-            m_on_unit_selected_callback(std::type_index(typeid(T)));
+            m_on_unit_selected_callback(type);
     }
 
     void end_turn_callback(std::function<void()> callback) { m_end_turn_callback = std::move(callback); }
@@ -41,8 +57,10 @@ private:
     GuiText::SP m_total_money_label;
     GuiText::SP m_earned_money_label;
 
-    std::function<void(std::type_index)> m_on_unit_selected_callback = nullptr;
+    std::function<void(EntityType)> m_on_unit_selected_callback = nullptr;
     std::function<void()> m_end_turn_callback = nullptr;
+
+    GuiButton::SP m_villager_button;
 };
 
 #endif // KONKR_PLAYER_INFO_WIDGET_HPP

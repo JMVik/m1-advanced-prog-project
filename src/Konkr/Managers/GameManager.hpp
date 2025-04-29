@@ -17,7 +17,7 @@ public:
 
     [[nodiscard]] std::vector<HexTile::REF> get_possible_hex_moves(const std::optional<HexTile::REF>& from) const;
     void move_decoration(HexTile& from, HexTile& to) const;
-    void place_unit(HexTile& to, const std::type_index& unit_index) const;
+    void place_unit(HexTile& to, const EntityType& unit_index);
     [[nodiscard]] bool can_move_decoration(const HexTile& hex) const;
 
     void set_player_ui(PlayerInfoWidget::SP ui) { m_player_ui = std::move(ui); }
@@ -32,7 +32,7 @@ private:
     int compute_earn() const;
     void compute_fences() const;
     void start_game();
-    void update_player_ui() const;
+    void update_player_ui();
     void setup_players();
     [[nodiscard]] Player::SP get_player_by_id(int id) const;
 
@@ -50,6 +50,7 @@ private:
     Map::SP m_map;
     PlayerInfoWidget::SP m_player_ui;
     std::vector<Player::SP> m_players;
+    PlayerInfoSettings m_settings;
     int m_player_playing { -1 };
     int m_round_number{ 1 };
 };
