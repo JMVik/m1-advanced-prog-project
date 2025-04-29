@@ -109,5 +109,5 @@ void PlayerInfoWidget::set_player_info(const Player::SP& player) const
 {
     m_name_label->set_text(player->m_name);
     m_total_money_label->set_text(std::to_string(player->m_money));
-    m_earned_money_label->set_text("2");
+    m_earned_money_label->set_text(std::to_string(player->m_money_per_turn));
 }

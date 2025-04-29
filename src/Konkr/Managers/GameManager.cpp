@@ -221,7 +221,17 @@ void GameManager::update_player_ui() const {
 void GameManager::end_turn()
 {
     m_player_playing = (m_player_playing % m_players.size()) + 1;
+    Player::SP next_player = get_player_by_id(m_player_playing);
+    next_player->m_money_per_turn = compute_earn();
+    next_player->m_money += next_player->m_money_per_turn;
     update_player_ui();
+}
+
+int GameManager::compute_earn() const
+{
+    HexContainer& hexes = m_map->get_map();
+    std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(m_player_playing);
+    return hexes_own_by_player.size();
 }
 
 void GameManager::setup_players()
@@ -230,6 +240,7 @@ void GameManager::setup_players()
     m_players.push_back(std::make_shared<Player>(2, "Joueur 2", Color(0, 0, 255, 255)));
 
     m_player_playing = 1; // m_players[random::next(0, static_cast<int>(m_players.size() - 1))]->m_id;
+    get_player_by_id(m_player_playing)->m_money_per_turn = compute_earn();
     m_player_ui->set_player_info(get_player_by_id(m_player_playing));
 }
 

@@ -29,6 +29,7 @@ public:
 private:
     [[nodiscard]] bool path_exist_between(const HexTile& from, const HexTile& to) const;
     void remove_fences_if_building(HexTile &to) const;
+    int compute_earn() const;
     void compute_fences() const;
     void start_game();
     void update_player_ui() const;

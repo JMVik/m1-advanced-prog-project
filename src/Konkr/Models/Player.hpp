@@ -14,6 +14,7 @@ public:
   std::string m_name;
   Color m_color;
   int m_money{100};
+  int m_money_per_turn{0};
 
   using SP = std::shared_ptr<Player>;
 };
