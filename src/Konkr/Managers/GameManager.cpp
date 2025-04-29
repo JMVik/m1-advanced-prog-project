@@ -64,26 +64,22 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const std::optiona
     }
     possibles_hex_moves.insert(possibles_hex_moves.end(), hex_to_add.begin(), hex_to_add.end());
 
-    // Remove the hexes that the player own.
-    // if (from.has_value())
-    // {
-    //     std::erase_if(possibles_hex_moves, [&from](const HexTile::REF& hex_ref)
-    //     {
-    //         return hex_ref.get().get_player() == from.value().get().get_player();
-    //     });
-    // }
-
     // Remove the hexes with buildings that the player own
     std::erase_if(possibles_hex_moves, [this](const HexTile::REF& hex_ref)
     {
         return hex_ref.get().has_building() && hex_ref.get().get_player() == m_player_playing;
     });
 
+    // Remove the hexes with units that the player own // TODO: Merge same level unit
+    std::erase_if(possibles_hex_moves, [this](const HexTile::REF& hex_ref)
+    {
+        return hex_ref.get().has_entity() && !hex_ref.get().has_building() && hex_ref.get().get_player() == m_player_playing;
+    });
+
     return possibles_hex_moves;
 }
 
-void GameManager::move_decoration(HexTile& from, HexTile& to) const
-{
+void GameManager::remove_fences_if_building(HexTile &to) const {
     if (to.has_building())
     {
         // If the tile has a building, we need to remove the fences of the neighbors that are owned by the player of the "to" tile.
@@ -97,6 +93,11 @@ void GameManager::move_decoration(HexTile& from, HexTile& to) const
             neighbor_ref.get().safe = false;
         }
     }
+}
+
+void GameManager::move_decoration(HexTile& from, HexTile& to) const
+{
+    remove_fences_if_building(to);
     to.set_entity(from.get_entity());
     to.set_player(m_player_playing);
     to.safe = false;
@@ -107,19 +108,7 @@ void GameManager::move_decoration(HexTile& from, HexTile& to) const
 
 void GameManager::place_unit(HexTile& to, const std::type_index& unit_index) const
 {
-    if (to.has_building())
-    {
-        // If the tile has a building, we need to remove the fences of the neighbors that are owned by the player of the "to" tile.
-        std::vector<HexTile::REF> neighbors = m_map->get_map().get_neighbors_if(to, [&to](const HexTile& hex)
-        {
-            return hex.get_player() == to.get_player();
-        });
-        for (const HexTile::REF& neighbor_ref : neighbors)
-        {
-            neighbor_ref.get().remove_fences();
-            neighbor_ref.get().safe = false;
-        }
-    }
+    remove_fences_if_building(to);
 
     Entity::SP entity = nullptr;
 
