@@ -9,7 +9,7 @@ public:
     explicit Castle(int playerId);
 
     [[nodiscard]] HexDecoration get_decoration() const override { return HexDecoration::Castle; }
-    [[nodiscard]] int getLevel() const override { return 3; }
+    [[nodiscard]] int get_level() const override { return 3; }
 };
 
 #endif // KONKR_CASTLE_HPP

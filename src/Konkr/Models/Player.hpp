@@ -13,7 +13,7 @@ public:
   int m_id;
   std::string m_name;
   Color m_color;
-  int m_money{10};
+  int m_money{100};
 
   using SP = std::shared_ptr<Player>;
 };

@@ -9,7 +9,8 @@ public:
     explicit Knight(int playerId);
 
     [[nodiscard]] HexDecoration get_decoration() const override { return HexDecoration::Knight; }
-    [[nodiscard]] int getLevel() const override { return 3; }
+    [[nodiscard]] int get_level() const override { return 3; }
+    [[nodiscard]] int get_price() const override { return 40; }
 };
 
 #endif // KONKR_KNIGHT_HPP

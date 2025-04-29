@@ -47,14 +47,11 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const std::optiona
     {
         std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(possible_hex_move_ref.get(), [&possibles_hex_moves, this](HexTile& neighbor)
         {
-            // The neighbor is valid for a move if it is not already in possibles_hex_moves, is a territory and is not owned by the player.
+            // The neighbor is valid for a move if it is not already in possibles_hex_moves and is a territory.
             if (engine_utils::contains(possibles_hex_moves, [&neighbor](const HexTile::REF& hex_ref) { return hex_ref.get() == neighbor; }))
                 return false;
 
             if (neighbor.get_type() != HexType::Territory)
-                return false;
-
-            if (neighbor.get_player() == m_player_playing)
                 return false;
 
             return true;
@@ -120,6 +117,9 @@ void GameManager::place_unit(HexTile& to, const std::type_index& unit_index) con
         entity = std::make_shared<Knight>(m_player_playing);
     else if (unit_index == typeid(Tower))
         entity = std::make_shared<Tower>(m_player_playing);
+
+    get_player_by_id(m_player_playing)->m_money -= entity->get_price();
+    update_player_ui();
 
     to.set_entity(entity);
     to.set_player(m_player_playing);
@@ -214,10 +214,14 @@ void GameManager::start_game()
     m_round_number = 1;
 }
 
+void GameManager::update_player_ui() const {
+    m_player_ui->set_player_info(get_player_by_id(m_player_playing));
+}
+
 void GameManager::end_turn()
 {
     m_player_playing = (m_player_playing % m_players.size()) + 1;
-    m_player_ui->set_player_info(get_player_by_id(m_player_playing));
+    update_player_ui();
 }
 
 void GameManager::setup_players()

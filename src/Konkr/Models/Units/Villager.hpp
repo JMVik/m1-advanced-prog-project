@@ -9,7 +9,8 @@ public:
     explicit Villager(int playerId);
 
     [[nodiscard]] HexDecoration get_decoration() const override { return HexDecoration::Villager; }
-    [[nodiscard]] int getLevel() const override { return 1; }
+    [[nodiscard]] int get_level() const override { return 1; }
+    [[nodiscard]] int get_price() const override { return 10; }
 
     using SP = std::shared_ptr<Villager>;
 };

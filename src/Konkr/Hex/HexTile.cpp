@@ -16,7 +16,7 @@ HexTile::HexTile(const int q, const int r, const int s, const HexType type, cons
 
 bool HexTile::has_movable_decoration() const
 {
-    return has_entity() && m_entity->isMovable();
+    return has_entity() && m_entity->is_movable();
 }
 
 const Texture::SP& HexTile::get_sprite_tile() const
@@ -46,7 +46,7 @@ bool HexTile::has_foreground() const
 
 bool HexTile::has_building() const
 {
-    return has_entity() && m_entity->providesSafety();
+    return has_entity() && m_entity->provides_safety();
 }
 
 int HexTile::distance(const HexTile& from, const HexTile& to)

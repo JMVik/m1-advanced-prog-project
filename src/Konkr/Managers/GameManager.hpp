@@ -31,6 +31,7 @@ private:
     void remove_fences_if_building(HexTile &to) const;
     void compute_fences() const;
     void start_game();
+    void update_player_ui() const;
     void setup_players();
     [[nodiscard]] Player::SP get_player_by_id(int id) const;
 

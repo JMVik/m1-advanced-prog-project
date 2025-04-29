@@ -10,8 +10,9 @@ public:
 
     explicit Building(int playerId);
 
-    [[nodiscard]] bool isMovable() const override { return false; }
-    [[nodiscard]] bool providesSafety() const override { return true; }
+    [[nodiscard]] bool is_movable() const override { return false; }
+    [[nodiscard]] bool provides_safety() const override { return true; }
+    [[nodiscard]] int get_price() const override { return 0; }
 };
 
 #endif // KONKR_BUILDING_HPP
