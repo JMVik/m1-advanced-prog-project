@@ -17,6 +17,7 @@ public:
     [[nodiscard]] virtual bool provides_safety() const { return false; }
     [[nodiscard]] virtual int get_level() const = 0;
     [[nodiscard]] virtual int get_price() const = 0;
+    [[nodiscard]] virtual int get_cost_per_turn() const = 0;
 
     using SP = std::shared_ptr<Entity>;
     // using WP = std::weak_ptr<Entity>;

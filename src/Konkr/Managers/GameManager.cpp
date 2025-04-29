@@ -119,6 +119,7 @@ void GameManager::place_unit(HexTile& to, const std::type_index& unit_index) con
         entity = std::make_shared<Tower>(m_player_playing);
 
     get_player_by_id(m_player_playing)->m_money -= entity->get_price();
+    get_player_by_id(m_player_playing)->m_money_per_turn -= compute_earn();
     update_player_ui();
 
     to.set_entity(entity);
@@ -231,7 +232,18 @@ int GameManager::compute_earn() const
 {
     HexContainer& hexes = m_map->get_map();
     std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(m_player_playing);
-    return hexes_own_by_player.size();
+
+    // Check all hexes own by current player if there is an entity in order to get total cost of the army
+    int earn = hexes_own_by_player.size();
+    for (const HexTile::REF& hex_ref : hexes_own_by_player)
+    {
+        if (hex_ref.get().has_entity())
+        {
+            earn -= hex_ref.get().get_entity()->get_cost_per_turn();
+        }
+    }
+
+    return earn;
 }
 
 void GameManager::setup_players()
