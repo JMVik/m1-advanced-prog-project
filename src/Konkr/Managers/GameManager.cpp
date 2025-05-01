@@ -176,6 +176,9 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, std::o
     to.safe = false;
     to.remove_fences();
 
+    if (dynamic_cast<Building*>(entity.get()))
+        to.safe = true;
+
     if (from.has_value())
         from->get().set_entity(nullptr);
 
