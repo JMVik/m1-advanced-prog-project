@@ -24,6 +24,7 @@ public:
 private:
     void on_left_mouse_button_down(const Event::MouseButton& event);
     void on_left_mouse_button_up(const Event::MouseButton& event);
+    void on_right_mouse_button_up(const Event::MouseButton& event);
 
     void handle_unit_selection(EntityType unit_type);
 

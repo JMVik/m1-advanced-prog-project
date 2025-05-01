@@ -9,7 +9,9 @@ public:
 
     explicit Unit(int playerId);
 
-    [[nodiscard]] bool is_movable() const override { return true; }
+    [[nodiscard]] bool is_movable() const override { return !has_moved_in_turn; }
+
+    bool has_moved_in_turn = false;
 };
 
 #endif // KONKR_UNIT_HPP

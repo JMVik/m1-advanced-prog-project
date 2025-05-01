@@ -16,7 +16,7 @@ public:
     void on_enter() override;
 
     [[nodiscard]] std::vector<HexTile::REF> get_possible_hex_moves(const std::optional<HexTile::REF>& from) const;
-    void move_decoration(HexTile& from, HexTile& to) const;
+    void move_decoration(HexTile& from, HexTile& to);
     void place_unit(HexTile& to, const EntityType& unit_index);
     [[nodiscard]] bool can_move_decoration(const HexTile& hex) const;
 
@@ -29,7 +29,8 @@ public:
 private:
     [[nodiscard]] bool path_exist_between(const HexTile& from, const HexTile& to) const;
     void remove_fences_if_building(HexTile &to) const;
-    int compute_earn() const;
+    [[nodiscard]] int compute_earn() const;
+    void apply_move_logic(const Entity::SP& entity, HexTile& to, std::optional<HexTile::REF> from = std::nullopt) const;
     void compute_fences() const;
     void start_game();
     void update_player_ui();

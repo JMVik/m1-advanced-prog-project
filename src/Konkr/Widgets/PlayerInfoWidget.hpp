@@ -61,6 +61,9 @@ private:
     std::function<void()> m_end_turn_callback = nullptr;
 
     GuiButton::SP m_villager_button;
+    GuiButton::SP m_soldier_button;
+    GuiButton::SP m_knight_button;
+    GuiButton::SP m_tower_button;
 };
 
 #endif // KONKR_PLAYER_INFO_WIDGET_HPP

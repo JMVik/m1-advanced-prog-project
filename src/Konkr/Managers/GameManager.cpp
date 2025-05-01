@@ -92,15 +92,11 @@ void GameManager::remove_fences_if_building(HexTile &to) const {
     }
 }
 
-void GameManager::move_decoration(HexTile& from, HexTile& to) const
+void GameManager::move_decoration(HexTile& from, HexTile& to)
 {
     remove_fences_if_building(to);
-    to.set_entity(from.get_entity());
-    to.set_player(m_player_playing);
-    to.safe = false;
-    to.remove_fences();
-    from.set_entity(nullptr);
-    compute_fences();
+    apply_move_logic(from.get_entity(), to, from);
+    update_player_ui();
 }
 
 void GameManager::place_unit(HexTile& to, const EntityType& unit_type)
@@ -125,15 +121,27 @@ void GameManager::place_unit(HexTile& to, const EntityType& unit_type)
             break;
     }
 
+    apply_move_logic(entity, to);
+    get_player_by_id(m_player_playing)->m_money -= entity->get_price();
+    update_player_ui();
+}
+
+void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, std::optional<HexTile::REF> from) const
+{
+    if (auto* unit = dynamic_cast<Unit*>(entity.get()); unit && to.get_player() != m_player_playing)
+        unit->has_moved_in_turn = true;
+
     to.set_entity(entity);
     to.set_player(m_player_playing);
     to.safe = false;
     to.remove_fences();
+
+    if (from.has_value())
+        from->get().set_entity(nullptr);
+
     compute_fences();
 
-    get_player_by_id(m_player_playing)->m_money -= entity->get_price();
-    get_player_by_id(m_player_playing)->m_money_per_turn -= compute_earn();
-    update_player_ui();
+    get_player_by_id(m_player_playing)->m_money_per_turn = compute_earn();
 }
 
 bool GameManager::can_move_decoration(const HexTile& hex) const
@@ -226,13 +234,29 @@ void GameManager::update_player_ui()
 {
     m_settings.player = get_player_by_id(m_player_playing);
     std::vector<EntityType> entities;
-    //entities.push_back(EntityType::Villager);
+    if (m_settings.player.get()->m_money < 40)
+        entities.push_back(EntityType::Knight);
+    if (m_settings.player.get()->m_money < 20)
+    {
+        entities.push_back(EntityType::Soldier);
+        entities.push_back(EntityType::Tower);
+    }
+    if (m_settings.player.get()->m_money < 10)
+        entities.push_back(EntityType::Villager);
     m_settings.not_buyable_entities = entities;
     m_player_ui->set_player_info(m_settings);
 }
 
 void GameManager::end_turn()
 {
+    HexContainer& hexes = m_map->get_map();
+    std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(m_player_playing);
+    for (const HexTile::REF& hex_ref : hexes_own_by_player)
+    {
+        if (auto* unit = dynamic_cast<Unit*>(hex_ref.get().get_entity().get()))
+            unit->has_moved_in_turn = false;
+    }
+
     m_player_playing = (m_player_playing % m_players.size()) + 1;
     Player::SP next_player = get_player_by_id(m_player_playing);
     next_player->m_money_per_turn = compute_earn();

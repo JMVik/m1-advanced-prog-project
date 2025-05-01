@@ -73,23 +73,23 @@ PlayerInfoWidget::PlayerInfoWidget()
     m_villager_button->set_on_click_callback([this] { select_unit_type(EntityType::Villager); });
     unit_layout->add_widget(m_villager_button);
 
-    const GuiButton::SP soldier_button = std::make_shared<GuiButton>();
-    soldier_button->set_stretch({ 0.1f, 0.8f });
-    soldier_button->set_background_texture(ResourceManager::get_sprite(sprite_names::soldier));
-    soldier_button->set_on_click_callback([this] { select_unit_type(EntityType::Soldier); });
-    unit_layout->add_widget(soldier_button);
+    m_soldier_button = std::make_shared<GuiButton>();
+    m_soldier_button->set_stretch({ 0.1f, 0.8f });
+    m_soldier_button->set_background_texture(ResourceManager::get_sprite(sprite_names::soldier));
+    m_soldier_button->set_on_click_callback([this] { select_unit_type(EntityType::Soldier); });
+    unit_layout->add_widget(m_soldier_button);
 
-    const GuiButton::SP knight_button = std::make_shared<GuiButton>();
-    knight_button->set_stretch({ 0.1f, 0.8f });
-    knight_button->set_background_texture(ResourceManager::get_sprite(sprite_names::knight));
-    knight_button->set_on_click_callback([this] { select_unit_type(EntityType::Knight); });
-    unit_layout->add_widget(knight_button);
+    m_knight_button = std::make_shared<GuiButton>();
+    m_knight_button->set_stretch({ 0.1f, 0.8f });
+    m_knight_button->set_background_texture(ResourceManager::get_sprite(sprite_names::knight));
+    m_knight_button->set_on_click_callback([this] { select_unit_type(EntityType::Knight); });
+    unit_layout->add_widget(m_knight_button);
 
-    const GuiButton::SP tower_button = std::make_shared<GuiButton>();
-    tower_button->set_stretch({ 0.1f, 0.8f });
-    tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower1));
-    tower_button->set_on_click_callback([this] { select_unit_type(EntityType::Tower); });
-    unit_layout->add_widget(tower_button);
+    m_tower_button = std::make_shared<GuiButton>();
+    m_tower_button->set_stretch({ 0.1f, 0.8f });
+    m_tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower1));
+    m_tower_button->set_on_click_callback([this] { select_unit_type(EntityType::Tower); });
+    unit_layout->add_widget(m_tower_button);
 
     // 4th panel : End turn button
     const GuiAnchorLayout::SP end_turn_layout = std::make_shared<GuiAnchorLayout>();
@@ -117,6 +117,16 @@ void PlayerInfoWidget::set_player_info(const PlayerInfoSettings& player_info)
     m_earned_money_label->set_text(std::to_string(player_info.player->m_money_per_turn));
 
     m_villager_button->set_background_texture(ResourceManager::get_sprite(sprite_names::villager));
+    m_villager_button->set_on_click_callback([this] { select_unit_type(EntityType::Villager); });
+
+    m_soldier_button->set_background_texture(ResourceManager::get_sprite(sprite_names::soldier));
+    m_soldier_button->set_on_click_callback([this] { select_unit_type(EntityType::Soldier); });
+
+    m_knight_button->set_background_texture(ResourceManager::get_sprite(sprite_names::knight));
+    m_knight_button->set_on_click_callback([this] { select_unit_type(EntityType::Knight); });
+
+    m_tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower1));
+    m_tower_button->set_on_click_callback([this] { select_unit_type(EntityType::Tower); });
 
     for (const EntityType& entity : player_info.not_buyable_entities)
     {
@@ -125,6 +135,18 @@ void PlayerInfoWidget::set_player_info(const PlayerInfoSettings& player_info)
             case EntityType::Villager:
                 m_villager_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tile0));
                 m_villager_button->set_on_click_callback([]{});
+                break;
+            case EntityType::Soldier:
+                m_soldier_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tile0));
+                m_soldier_button->set_on_click_callback([]{});
+                break;
+            case EntityType::Knight:
+                m_knight_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tile0));
+                m_knight_button->set_on_click_callback([]{});
+                break;
+            case EntityType::Tower:
+                m_tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tile0));
+                m_tower_button->set_on_click_callback([]{});
                 break;
         }
     }

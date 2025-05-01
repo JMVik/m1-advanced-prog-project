@@ -80,6 +80,8 @@ void GameInteractionManager::on_mouse_button_up(const Event::MouseButton& event)
 {
     if (event.button == Mouse::Left)
         on_left_mouse_button_up(event);
+    else if (event.button == Mouse::Right)
+        on_right_mouse_button_up(event);
 }
 
 void GameInteractionManager::on_mouse_move(const Event::MouseMove& event)
@@ -112,8 +114,8 @@ void GameInteractionManager::on_left_mouse_button_down(const Event::MouseButton&
             m_decoration_moving_sprite = nullptr;
             for (HexTile::REF& hex_ref : m_possible_hex_moves)
                 hex_ref.get().highlighted = false;
-            return;
         }
+        return;
     }
 
     m_from_hex = m_map->get_hex_by_screen_coords(event.position);
@@ -152,4 +154,15 @@ void GameInteractionManager::on_left_mouse_button_up(const Event::MouseButton& e
     for (HexTile::REF& hex_ref : m_possible_hex_moves)
         hex_ref.get().highlighted = false;
     m_decoration_moving_sprite = nullptr;
+}
+
+void GameInteractionManager::on_right_mouse_button_up(const Event::MouseButton& event)
+{
+    if (m_selected_unit_type != EntityType::Unknown)
+    {
+        m_selected_unit_type = EntityType::Unknown;
+        m_decoration_moving_sprite = nullptr;
+        for (HexTile::REF& hex_ref : m_possible_hex_moves)
+            hex_ref.get().highlighted = false;
+    }
 }
