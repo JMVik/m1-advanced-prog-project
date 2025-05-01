@@ -8,6 +8,7 @@
 #include "Engine/Utils/Random.hpp"
 #include "Engine/Utils/Utils.hpp"
 #include "Konkr/Models/Player.hpp"
+#include "Konkr/Models/Buildings/Castle.hpp"
 #include "Konkr/Models/Buildings/Tower.hpp"
 #include "Konkr/Models/Units/Knight.hpp"
 #include "Konkr/Models/Units/Soldier.hpp"
@@ -25,7 +26,7 @@ void GameManager::on_enter()
     start_game();
 }
 
-std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const std::optional<HexTile::REF>& from) const
+std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& entity, const std::optional<HexTile::REF>& from) const
 {
     HexContainer& hexes = m_map->get_map();
 
@@ -37,7 +38,7 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const std::optiona
     {
         std::erase_if(possibles_hex_moves, [this, &from](const HexTile::REF& hex_ref)
         {
-            return !path_exist_between(from.value().get(), hex_ref.get());
+            return !path_exist_between(from.value().get(), hex_ref.get(), m_player_playing);
         });
     }
 
@@ -45,7 +46,7 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const std::optiona
     std::vector<HexTile::REF> hex_to_add{};
     for (HexTile::REF& possible_hex_move_ref : possibles_hex_moves)
     {
-        std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(possible_hex_move_ref.get(), [&possibles_hex_moves, this](HexTile& neighbor)
+        std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(possible_hex_move_ref.get(), [&possibles_hex_moves, entity, this](HexTile& neighbor)
         {
             // The neighbor is valid for a move if it is not already in possibles_hex_moves and is a territory.
             if (engine_utils::contains(possibles_hex_moves, [&neighbor](const HexTile::REF& hex_ref) { return hex_ref.get() == neighbor; }))
@@ -53,6 +54,14 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const std::optiona
 
             if (neighbor.get_type() != HexType::Territory)
                 return false;
+
+            if (neighbor.has_entity() && neighbor.get_player() != m_player_playing)
+            {
+                if (entity.get()->get_level() <= neighbor.get_entity().get()->get_level())
+                {
+                    return false;
+                }
+            }
 
             return true;
         });
@@ -96,6 +105,24 @@ void GameManager::move_decoration(HexTile& from, HexTile& to)
 {
     remove_fences_if_building(to);
     apply_move_logic(from.get_entity(), to, from);
+
+    for (const Player::SP& player : m_players)
+    {
+        if (!player->m_dead)
+        {
+            HexContainer& hexes = m_map->get_map();
+            std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(player->m_id);
+            if (hexes_own_by_player.empty())
+                player->m_dead = true;
+        }
+    }
+
+    std::vector<Player::SP> alive_players;
+    std::copy_if(m_players.begin(), m_players.end(), std::back_inserter(alive_players), [](const Player::SP& player) { return !player->m_dead; });
+
+    if (alive_players.size() <= 1)
+        logs::message("Ahahahahahah");
+
     update_player_ui();
 }
 
@@ -128,6 +155,19 @@ void GameManager::place_unit(HexTile& to, const EntityType& unit_type)
 
 void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, std::optional<HexTile::REF> from) const
 {
+    const bool castle_captured = to.has_building() &&
+                               to.get_entity() &&
+                               dynamic_cast<Castle*>(to.get_entity().get()) != nullptr &&
+                               to.get_player() != m_player_playing;
+
+    std::vector<HexTile::REF> territories_before_capture;
+    int previous_owner = -1;
+    if (castle_captured) {
+        HexContainer& hexes = m_map->get_map();
+        previous_owner = to.get_player();
+        territories_before_capture = hexes.get_player_hexes(previous_owner);
+    }
+
     if (auto* unit = dynamic_cast<Unit*>(entity.get()); unit && to.get_player() != m_player_playing)
         unit->has_moved_in_turn = true;
 
@@ -139,6 +179,35 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, std::o
     if (from.has_value())
         from->get().set_entity(nullptr);
 
+    if (castle_captured) {
+        HexContainer& hexes = m_map->get_map();
+
+        std::vector<HexTile::REF> remaining_castles = hexes.get_hexes_if([&to, previous_owner](const HexTile& hex) {
+            return hex.has_building() &&
+                   hex.get_entity() &&
+                   dynamic_cast<Castle*>(hex.get_entity().get()) != nullptr &&
+                   hex.get_player() == previous_owner &&
+                   &hex != &to;
+        });
+
+        for (HexTile::REF& territory_ref : territories_before_capture) {
+            bool has_path_to_castle = false;
+
+            // Check if there is a path from the territory to another castle of the player
+            for (const HexTile::REF& castle_ref : remaining_castles) {
+                if (path_exist_between(territory_ref.get(), castle_ref.get(), previous_owner)) {
+                    has_path_to_castle = true;
+                    break;
+                }
+            }
+
+            // If not, the territory is unowned
+            if (!has_path_to_castle) {
+                territory_ref.get().set_player(-1);
+            }
+        }
+    }
+
     compute_fences();
 
     get_player_by_id(m_player_playing)->m_money_per_turn = compute_earn();
@@ -149,7 +218,7 @@ bool GameManager::can_move_decoration(const HexTile& hex) const
     return hex.has_movable_decoration() && hex.get_player() == m_player_playing && !hex.has_building();
 }
 
-bool GameManager::path_exist_between(const HexTile& from, const HexTile& to) const
+bool GameManager::path_exist_between(const HexTile& from, const HexTile& to, int player) const
 {
     if (from == to)
         return true;
@@ -169,9 +238,9 @@ bool GameManager::path_exist_between(const HexTile& from, const HexTile& to) con
         if (current == to)
             return true;
 
-        std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(current, [this](const HexTile& hex)
+        std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(current, [this, player](const HexTile& hex)
         {
-            return hex.get_player() == m_player_playing;
+            return hex.get_player() == player;
         });
         for (const HexTile::REF& next_ref : neighbors)
         {

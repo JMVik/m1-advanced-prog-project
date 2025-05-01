@@ -15,11 +15,12 @@ public:
 
     void on_enter() override;
 
-    [[nodiscard]] std::vector<HexTile::REF> get_possible_hex_moves(const std::optional<HexTile::REF>& from) const;
+    [[nodiscard]] std::vector<HexTile::REF> get_possible_hex_moves(const Entity::SP& entity, const std::optional<HexTile::REF>& from) const;
     void move_decoration(HexTile& from, HexTile& to);
     void place_unit(HexTile& to, const EntityType& unit_index);
     [[nodiscard]] bool can_move_decoration(const HexTile& hex) const;
 
+    [[nodiscard]] int get_current_player() const { return m_player_playing; }
     void set_player_ui(PlayerInfoWidget::SP ui) { m_player_ui = std::move(ui); }
 
     void end_turn();
@@ -27,7 +28,7 @@ public:
     using SP = std::shared_ptr<GameManager>;
 
 private:
-    [[nodiscard]] bool path_exist_between(const HexTile& from, const HexTile& to) const;
+    [[nodiscard]] bool path_exist_between(const HexTile& from, const HexTile& to, int player) const;
     void remove_fences_if_building(HexTile &to) const;
     [[nodiscard]] int compute_earn() const;
     void apply_move_logic(const Entity::SP& entity, HexTile& to, std::optional<HexTile::REF> from = std::nullopt) const;

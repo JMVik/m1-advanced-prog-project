@@ -36,6 +36,7 @@ void GameInteractionManager::handle_unit_selection(const EntityType unit_type)
         return;
 
     m_selected_unit_type = unit_type;
+    Entity::SP temp_entity = nullptr;
 
     dragging = true;
 
@@ -45,15 +46,19 @@ void GameInteractionManager::handle_unit_selection(const EntityType unit_type)
     {
         case EntityType::Villager:
             sprite_type = SpriteType::Villager;
+            temp_entity = std::make_shared<Villager>(m_game_manager->get_current_player());
             break;
         case EntityType::Soldier:
             sprite_type = SpriteType::Soldier;
+            temp_entity = std::make_shared<Soldier>(m_game_manager->get_current_player());
             break;
         case EntityType::Knight:
             sprite_type = SpriteType::Knight;
+            temp_entity = std::make_shared<Knight>(m_game_manager->get_current_player());
             break;
         case EntityType::Tower:
             sprite_type = SpriteType::Tower1;
+            temp_entity = std::make_shared<Tower>(m_game_manager->get_current_player());
             break;
     }
 
@@ -65,7 +70,7 @@ void GameInteractionManager::handle_unit_selection(const EntityType unit_type)
         hex_ref.get().highlighted = false;
     m_possible_hex_moves.clear();
 
-    m_possible_hex_moves = m_game_manager->get_possible_hex_moves(std::nullopt);
+    m_possible_hex_moves = m_game_manager->get_possible_hex_moves(temp_entity, std::nullopt);
     for (HexTile::REF& hex_ref : m_possible_hex_moves)
         hex_ref.get().highlighted = true;
 }
@@ -132,7 +137,7 @@ void GameInteractionManager::on_left_mouse_button_down(const Event::MouseButton&
     m_decoration_moving_sprite->set_position(event.position.cast<float>() - m_decoration_moving_sprite->get_size() / 2.0f);
     from_hex.disable_decoration = true;
 
-    m_possible_hex_moves = m_game_manager->get_possible_hex_moves(from_hex);
+    m_possible_hex_moves = m_game_manager->get_possible_hex_moves(from_hex.get_entity(), from_hex);
     for (HexTile::REF& hex_ref : m_possible_hex_moves)
         hex_ref.get().highlighted = true;
 }
