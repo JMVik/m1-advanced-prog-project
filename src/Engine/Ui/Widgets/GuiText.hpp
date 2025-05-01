@@ -19,7 +19,7 @@ public:
     void set_position(const Vector2f& position) override;
     virtual void set_text(std::string text);
     virtual void set_horizontal_align(const Horizontal horizontal) { m_horizontal_start = horizontal; }
-    virtual [[nodiscard]] const Vector2f& get_text_size() { return m_text_size; }
+    [[nodiscard]] virtual const Vector2f& get_text_size() { return m_text_size; }
 
     void draw() override;
     void draw_debug() override;
