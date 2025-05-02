@@ -2,14 +2,14 @@
 #define KONKR_PLAYER_INFO_WIDGET_HPP
 
 #include <functional>
-#include <typeindex>
+#include <cstdint>
 
 #include "Engine/Ui/Widgets/GuiButton.hpp"
 #include "Engine/Ui/Widgets/GuiPanel.hpp"
 #include "Engine/Ui/Widgets/GuiText.hpp"
 #include "Konkr/Models/Player.hpp"
 
-enum class EntityType
+enum class EntityType : std::uint8_t
 {
     Unknown,
     Villager,
@@ -32,27 +32,18 @@ public:
 
     void set_player_info(const PlayerInfoSettings& player_info);
 
+    /// <summary>
+    /// Set the callback for when a unit is selected i.e. when the user left-click on a unit button.
+    /// </summary>
     void set_on_unit_selected_callback(std::function<void(EntityType)> callback) { m_on_unit_selected_callback = std::move(callback); }
+    void set_end_turn_callback(std::function<void()> callback) { m_end_turn_callback = std::move(callback); }
 
-    void select_unit_type(const EntityType type) const
-    {
-        if (m_on_unit_selected_callback)
-            m_on_unit_selected_callback(type);
-    }
-
-    void end_turn_callback(std::function<void()> callback) { m_end_turn_callback = std::move(callback); }
-
-    void send_end_turn_callback() const
-    {
-        if (m_end_turn_callback)
-            m_end_turn_callback();
-    }
+    void select_unit_type(EntityType type) const;
+    void send_end_turn_callback() const;
 
     using SP = std::shared_ptr<PlayerInfoWidget>;
 
 private:
-    Color m_background_color = { 0, 0, 0, 64 };
-
     GuiText::SP m_name_label;
     GuiText::SP m_total_money_label;
     GuiText::SP m_earned_money_label;

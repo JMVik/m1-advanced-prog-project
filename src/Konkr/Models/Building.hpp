@@ -8,11 +8,10 @@ class Building : public Entity
 public:
     using SP = std::shared_ptr<Building>;
 
-    explicit Building(int playerId);
+    explicit Building(int player_id);
 
     [[nodiscard]] bool is_movable() const override { return false; }
-    [[nodiscard]] bool provides_safety() const override { return true; }
-    [[nodiscard]] int get_price() const override { return 0; }
+    [[nodiscard]] bool is_building() const override { return true; }
 };
 
 #endif // KONKR_BUILDING_HPP

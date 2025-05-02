@@ -1,5 +1,3 @@
-#include <utility>
-
 #include "Konkr/Managers/GameInteractionManager.hpp"
 
 #include "Engine/Graphics/Cursor.hpp"
@@ -13,66 +11,13 @@
 
 GameInteractionManager::GameInteractionManager(Map::SP map, GameManager::SP game_manager)
     : m_map(std::move(map)), m_game_manager(std::move(game_manager))
-{
-}
+{ }
 
 void GameInteractionManager::set_player_ui(PlayerInfoWidget::SP player_ui)
 {
     m_player_ui = std::move(player_ui);
-    if (m_player_ui)
-    {
-        m_player_ui->set_on_unit_selected_callback([this](const EntityType unit_type) {
-            handle_unit_selection(unit_type);
-        });
-        m_player_ui->end_turn_callback([this] {
-            m_game_manager->end_turn();
-        });
-    }
-}
-
-void GameInteractionManager::handle_unit_selection(const EntityType unit_type)
-{
-    if (unit_type == EntityType::Unknown)
-        return;
-
-    m_selected_unit_type = unit_type;
-    Entity::SP temp_entity = nullptr;
-
-    dragging = true;
-
-    SpriteType sprite_type = SpriteType::None;
-
-    switch (m_selected_unit_type)
-    {
-        case EntityType::Villager:
-            sprite_type = SpriteType::Villager;
-            temp_entity = std::make_shared<Villager>(m_game_manager->get_current_player());
-            break;
-        case EntityType::Soldier:
-            sprite_type = SpriteType::Soldier;
-            temp_entity = std::make_shared<Soldier>(m_game_manager->get_current_player());
-            break;
-        case EntityType::Knight:
-            sprite_type = SpriteType::Knight;
-            temp_entity = std::make_shared<Knight>(m_game_manager->get_current_player());
-            break;
-        case EntityType::Tower:
-            sprite_type = SpriteType::Tower1;
-            temp_entity = std::make_shared<Tower>(m_game_manager->get_current_player());
-            break;
-    }
-
-    m_decoration_moving_sprite = std::make_shared<Sprite>(ResourceManager::get_sprite(sprite_names::from_sprite_type(sprite_type)));
-    m_decoration_moving_sprite->set_size({ 40.0f, 50.0f});
-    m_decoration_moving_sprite->set_position(Mouse::get_position().cast<float>() - m_decoration_moving_sprite->get_size() / 2.0f);
-
-    for (HexTile::REF& hex_ref : m_possible_hex_moves)
-        hex_ref.get().highlighted = false;
-    m_possible_hex_moves.clear();
-
-    m_possible_hex_moves = m_game_manager->get_possible_hex_moves(temp_entity, std::nullopt);
-    for (HexTile::REF& hex_ref : m_possible_hex_moves)
-        hex_ref.get().highlighted = true;
+    m_player_ui->set_on_unit_selected_callback([this](const EntityType unit_type) { handle_unit_selection(unit_type); });
+    //m_player_ui->set_end_turn_callback([this] { m_game_manager->end_turn(); });
 }
 
 void GameInteractionManager::on_mouse_button_down(const Event::MouseButton& event)
@@ -91,7 +36,7 @@ void GameInteractionManager::on_mouse_button_up(const Event::MouseButton& event)
 
 void GameInteractionManager::on_mouse_move(const Event::MouseMove& event)
 {
-    if (dragging && m_decoration_moving_sprite != nullptr)
+    if (dragging && m_decoration_moving_sprite)
         m_decoration_moving_sprite->set_position(event.position.cast<float>() - m_decoration_moving_sprite->get_size() / 2.0f);
     else
     {
@@ -103,71 +48,117 @@ void GameInteractionManager::on_mouse_move(const Event::MouseMove& event)
 
 void GameInteractionManager::draw()
 {
-    if (m_decoration_moving_sprite != nullptr)
+    if (m_decoration_moving_sprite)
         m_decoration_moving_sprite->draw();
 }
 
 void GameInteractionManager::on_left_mouse_button_down(const Event::MouseButton& event)
 {
-    if (m_selected_unit_type != EntityType::Unknown)
+    // If the selected entity type is not unknown, it means that the user has selected a unit from the UI to place on the map.
+    if (m_selected_entity_type != EntityType::Unknown)
     {
         m_to_hex = m_map->get_hex_by_screen_coords(event.position);
-        if (m_to_hex.has_value() && engine_utils::contains(m_possible_hex_moves, [this](const HexTile::REF& hex_ref) { return m_to_hex.value().get() == hex_ref.get(); }))
-        {
-            m_game_manager->place_unit(m_to_hex.value().get(), m_selected_unit_type);
-            m_selected_unit_type = EntityType::Unknown;
-            m_decoration_moving_sprite = nullptr;
-            for (HexTile::REF& hex_ref : m_possible_hex_moves)
-                hex_ref.get().highlighted = false;
-        }
+        if (!m_to_hex.has_value() || !engine_utils::contains(m_possible_hex_moves, [this](const HexTile::REF& hex_ref) { return m_to_hex.value().get() == hex_ref.get(); }))
+            return;
+        m_game_manager->place_unit(m_to_hex.value().get(), m_selected_entity_type);
+        m_selected_entity_type = EntityType::Unknown;
+        m_decoration_moving_sprite = nullptr;
+        for (HexTile::REF& hex_ref : m_possible_hex_moves)
+            hex_ref.get().highlighted = false;
         return;
     }
 
     m_from_hex = m_map->get_hex_by_screen_coords(event.position);
-    if (!m_from_hex.has_value())
+    if (!m_from_hex.has_value() || !m_game_manager->can_move_decoration(m_from_hex.value().get()))
         return;
 
-    HexTile& from_hex = m_from_hex.value().get();
-    if (!m_game_manager->can_move_decoration(from_hex))
-        return;
-
+    // Here m_from_hex is a hex that has a movable decoration
     dragging = true;
+    HexTile& from_hex = m_from_hex.value().get();
     m_decoration_moving_sprite = std::make_shared<Sprite>(from_hex.get_sprite_decoration());
-    m_decoration_moving_sprite->set_size(m_map->get_decoration_size(from_hex));
+    m_decoration_moving_sprite->set_size(m_map->get_decoration_size(from_hex.get_sprite_decoration(), from_hex.get_sprite_type_decoration()));
     m_decoration_moving_sprite->set_position(event.position.cast<float>() - m_decoration_moving_sprite->get_size() / 2.0f);
     from_hex.disable_decoration = true;
 
-    m_possible_hex_moves = m_game_manager->get_possible_hex_moves(from_hex.get_entity(), from_hex);
+    m_possible_hex_moves = m_game_manager->get_possible_hex_moves(from_hex.get_entity(), m_from_hex);
     for (HexTile::REF& hex_ref : m_possible_hex_moves)
         hex_ref.get().highlighted = true;
 }
 
 void GameInteractionManager::on_left_mouse_button_up(const Event::MouseButton& event)
 {
-    if (m_selected_unit_type != EntityType::Unknown)
+    if (m_selected_entity_type != EntityType::Unknown)
         return;
 
     dragging = false;
     if (m_decoration_moving_sprite == nullptr)
         return;
 
+    // We can move an entity from one hex to another if the "to" hex is in the list of possible hex moves
     m_to_hex = m_map->get_hex_by_screen_coords(event.position);
     if (m_to_hex.has_value() && engine_utils::contains(m_possible_hex_moves, [this](const HexTile::REF& hex_ref) { return m_to_hex.value().get() == hex_ref.get(); }))
         m_game_manager->move_decoration(m_from_hex.value().get(), m_to_hex.value().get());
 
     m_from_hex.value().get().disable_decoration = false;
+    m_decoration_moving_sprite = nullptr;
     for (HexTile::REF& hex_ref : m_possible_hex_moves)
         hex_ref.get().highlighted = false;
-    m_decoration_moving_sprite = nullptr;
 }
 
-void GameInteractionManager::on_right_mouse_button_up(const Event::MouseButton& event)
+void GameInteractionManager::on_right_mouse_button_up(const Event::MouseButton&)
 {
-    if (m_selected_unit_type != EntityType::Unknown)
+    // If the user wanted to place a new entity, and he right-clicks, it means that he wants to cancel the action.
+    if (m_selected_entity_type != EntityType::Unknown)
     {
-        m_selected_unit_type = EntityType::Unknown;
+        m_selected_entity_type = EntityType::Unknown;
         m_decoration_moving_sprite = nullptr;
         for (HexTile::REF& hex_ref : m_possible_hex_moves)
             hex_ref.get().highlighted = false;
     }
+}
+
+/// <summary>
+/// Is the callback method called when the user left-click on a unit button on the UI.
+/// </summary>
+void GameInteractionManager::handle_unit_selection(const EntityType entity_type)
+{
+    if (entity_type == EntityType::Unknown)
+        return;
+
+    m_selected_entity_type = entity_type;
+    Entity::SP temp_entity = nullptr;
+
+    dragging = true;
+
+    SpriteType sprite_type = SpriteType::None;
+    switch (m_selected_entity_type)
+    {
+    case EntityType::Villager:
+        sprite_type = SpriteType::Villager;
+        temp_entity = std::make_shared<Villager>(m_game_manager->get_current_player());
+        break;
+    case EntityType::Soldier:
+        sprite_type = SpriteType::Soldier;
+        temp_entity = std::make_shared<Soldier>(m_game_manager->get_current_player());
+        break;
+    case EntityType::Knight:
+        sprite_type = SpriteType::Knight;
+        temp_entity = std::make_shared<Knight>(m_game_manager->get_current_player());
+        break;
+    case EntityType::Tower:
+        sprite_type = SpriteType::Tower1;
+        temp_entity = std::make_shared<Tower>(m_game_manager->get_current_player());
+        break;
+    }
+
+    m_decoration_moving_sprite = std::make_shared<Sprite>(ResourceManager::get_sprite(sprite_names::from_sprite_type(sprite_type)));
+    m_decoration_moving_sprite->set_size(m_map->get_decoration_size(ResourceManager::get_sprite(sprite_names::from_sprite_type(sprite_type)), sprite_type));
+    m_decoration_moving_sprite->set_position(Mouse::get_position().cast<float>() - m_decoration_moving_sprite->get_size() / 2.0f);
+
+    for (HexTile::REF& hex_ref : m_possible_hex_moves)
+        hex_ref.get().highlighted = false;
+
+    m_possible_hex_moves = m_game_manager->get_possible_hex_moves(temp_entity, std::nullopt);
+    for (HexTile::REF& hex_ref : m_possible_hex_moves)
+        hex_ref.get().highlighted = true;
 }

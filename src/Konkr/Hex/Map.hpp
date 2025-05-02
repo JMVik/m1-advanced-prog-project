@@ -26,7 +26,7 @@ public:
     void set_map(HexContainer map) { m_map = std::move(map); }
     [[nodiscard]] std::optional<HexTile::REF> get_hex_by_screen_coords(const Vector2i& position);
     [[nodiscard]] Vector3i get_hex_coords_by_screen_coords(const Vector2i& position) const;
-    [[nodiscard]] Vector2f get_decoration_size(const HexTile& hex) const;
+    [[nodiscard]] Vector2f get_decoration_size(const Texture::SP& sprite_decoration, SpriteType decoration_sprite_type) const;
     [[nodiscard]] HexContainer& get_map() { return m_map; }
     [[nodiscard]] bool is_dragging() const { return dragging; }
     void clear();

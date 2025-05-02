@@ -3,21 +3,22 @@
 
 #include <string>
 #include <memory>
+
 #include "Engine/Graphics/Color.hpp"
 
 class Player
 {
 public:
-  explicit Player(int id, std::string name, const Color& color);
+    Player(int id, std::string name, const Color& color);
 
-  int m_id;
-  std::string m_name;
-  Color m_color;
-  int m_money{100};
-  int m_money_per_turn{0};
-  bool m_dead{false};
+    using SP = std::shared_ptr<Player>;
 
-  using SP = std::shared_ptr<Player>;
+    int id;
+    std::string name;
+    Color color;
+    int money{ 100 };
+    int money_per_turn{ 0 };
+    bool dead{ false };
 };
 
 #endif // KONKR_PLAYER_HPP

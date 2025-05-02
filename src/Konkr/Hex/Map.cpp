@@ -129,10 +129,9 @@ Vector3i Map::get_hex_coords_by_screen_coords(const Vector2i& position) const
     return Vector3i{ static_cast<int>(q_rounded), static_cast<int>(r_rounded), static_cast<int>(s_rounded) };
 }
 
-Vector2f Map::get_decoration_size(const HexTile& hex) const
+Vector2f Map::get_decoration_size(const Texture::SP& sprite_decoration, const SpriteType decoration_sprite_type) const
 {
-    const Texture::SP& sprite_decoration = hex.get_sprite_decoration();
-    const float factor = constants::get_sprite_decoration_factor(hex.get_sprite_type_decoration());
+    const float factor = constants::get_sprite_decoration_factor(decoration_sprite_type);
     Vector2f decoration_size = sprite_decoration->get_size();
     const Vector2f max_size{ std::numbers::sqrt3_v<float> * m_hex_size * factor, m_hex_size * factor };
     const float scale = std::min(max_size.x / decoration_size.x, max_size.y / decoration_size.y);
@@ -156,7 +155,7 @@ void Map::draw_hex(const HexTile& hex) const
     if (hex.has_foreground())
     {
         const Texture::SP& sprite_decoration = hex.get_sprite_decoration();
-        const Vector2f decoration_size = get_decoration_size(hex);
+        const Vector2f decoration_size = get_decoration_size(hex.get_sprite_decoration(), hex.get_sprite_type_decoration());
         const Vector2f decoration_top_left = center_pixel - decoration_size / 2.0f;
         sprite_decoration->draw(decoration_top_left, decoration_size);
     }

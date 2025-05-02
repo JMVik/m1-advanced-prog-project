@@ -24,9 +24,9 @@ public:
 private:
     void on_left_mouse_button_down(const Event::MouseButton& event);
     void on_left_mouse_button_up(const Event::MouseButton& event);
-    void on_right_mouse_button_up(const Event::MouseButton& event);
+    void on_right_mouse_button_up(const Event::MouseButton&);
 
-    void handle_unit_selection(EntityType unit_type);
+    void handle_unit_selection(EntityType entity_type);
 
     Map::SP m_map;
     GameManager::SP m_game_manager;
@@ -36,7 +36,7 @@ private:
     std::optional<HexTile::REF> m_to_hex = std::nullopt;
     std::vector<HexTile::REF> m_possible_hex_moves;
     bool dragging = false;
-    EntityType m_selected_unit_type = EntityType::Unknown;
+    EntityType m_selected_entity_type = EntityType::Unknown;
 };
 
 #endif // KONKR_GAME_UI_HPP

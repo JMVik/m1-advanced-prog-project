@@ -3,12 +3,14 @@
 
 #include "Konkr/Models/Entity.hpp"
 
-class Unit : public Entity {
+class Unit : public Entity
+{
 public:
+    explicit Unit(int player_id);
+
     using SP = std::shared_ptr<Unit>;
 
-    explicit Unit(int playerId);
-
+    [[nodiscard]] bool is_building() const override { return false; }
     [[nodiscard]] bool is_movable() const override { return !has_moved_in_turn; }
 
     bool has_moved_in_turn = false;

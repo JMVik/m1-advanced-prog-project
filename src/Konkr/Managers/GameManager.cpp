@@ -16,24 +16,22 @@
 
 GameManager::GameManager(Map::SP map)
     : m_map(std::move(map))
-{
-
-}
+{ }
 
 void GameManager::on_enter()
 {
-    compute_fences();
+    compute_safe_level_and_fences();
     start_game();
 }
 
-std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& entity, const std::optional<HexTile::REF>& from) const
+std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& moving_entity, const std::optional<HexTile::REF>& from) const
 {
     HexContainer& hexes = m_map->get_map();
 
     // First, get all the hexes that the player owns.
     std::vector<HexTile::REF> possibles_hex_moves = hexes.get_player_hexes(m_player_playing);
 
-    // Remove the hexes that are not reachable from the "from" hex.
+    // If the "from" hex has value, remove the hexes that are not reachable from the "from" hex.
     if (from.has_value())
     {
         std::erase_if(possibles_hex_moves, [this, &from](const HexTile::REF& hex_ref)
@@ -41,27 +39,41 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& 
             return !path_exist_between(from.value().get(), hex_ref.get(), m_player_playing);
         });
     }
+    // Else, we remove the hexes that are not reachable from at least one building own by the player
+    else
+    {
+        std::vector<HexTile::REF> buildings;
+        std::ranges::copy_if(possibles_hex_moves, std::back_inserter(buildings), [](const HexTile::REF& hex_ref) { return hex_ref.get().has_building(); });
+        std::erase_if(possibles_hex_moves, [this, &buildings](const HexTile::REF& hex_ref)
+        {
+            return !std::ranges::any_of(buildings, [this, &hex_ref](const HexTile::REF& building_ref)
+            {
+                return path_exist_between(building_ref.get(), hex_ref.get(), m_player_playing);
+            });
+        });
+    }
 
     // For every possible hex move, get the neighbors that are not already in possibles_hex_moves and check if they are valid for a move.
     std::vector<HexTile::REF> hex_to_add{};
     for (HexTile::REF& possible_hex_move_ref : possibles_hex_moves)
     {
-        std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(possible_hex_move_ref.get(), [&possibles_hex_moves, entity, this](HexTile& neighbor)
+        std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(possible_hex_move_ref.get(), [&possibles_hex_moves, moving_entity, this](HexTile& neighbor)
         {
-            // The neighbor is valid for a move if it is not already in possibles_hex_moves and is a territory.
+            // Neighbor is valid if it is not already in possibles_hex_moves
             if (engine_utils::contains(possibles_hex_moves, [&neighbor](const HexTile::REF& hex_ref) { return hex_ref.get() == neighbor; }))
                 return false;
 
+            // Neighbor is valid if it is a territory
             if (neighbor.get_type() != HexType::Territory)
                 return false;
 
-            if (neighbor.has_entity() && neighbor.get_player() != m_player_playing)
-            {
-                if (entity.get()->get_level() <= neighbor.get_entity().get()->get_level())
-                {
-                    return false;
-                }
-            }
+            // Neighbor is valid if it has an entity not own by the player and the entity is not stronger than the entity that is moving
+            if (neighbor.has_entity() && neighbor.get_player() != m_player_playing && moving_entity->get_level() <= neighbor.get_entity()->get_level())
+                return false;
+
+            // Neighbor is valid if the safe level of the neighbor is not stronger than the entity that is moving
+            if (moving_entity->get_level() <= neighbor.safe_level)
+                return false;
 
             return true;
         });
@@ -70,22 +82,22 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& 
     }
     possibles_hex_moves.insert(possibles_hex_moves.end(), hex_to_add.begin(), hex_to_add.end());
 
-    // Remove the hexes with buildings that the player own
-    std::erase_if(possibles_hex_moves, [this](const HexTile::REF& hex_ref)
+    // Remove the hexes with buildings that the player own, the hexes with units that the player own and if the moving_entity is
+    // a building, remove the hexes that the player do not own.
+    std::erase_if(possibles_hex_moves, [this, &moving_entity](const HexTile::REF& hex_ref) // TODO: Merge same level unit
     {
-        return hex_ref.get().has_building() && hex_ref.get().get_player() == m_player_playing;
-    });
-
-    // Remove the hexes with units that the player own // TODO: Merge same level unit
-    std::erase_if(possibles_hex_moves, [this](const HexTile::REF& hex_ref)
-    {
-        return hex_ref.get().has_entity() && !hex_ref.get().has_building() && hex_ref.get().get_player() == m_player_playing;
+        const HexTile& hex = hex_ref.get();
+        return
+            (hex.has_building() && hex.get_player() == m_player_playing) ||
+            (hex.has_entity() && !hex.has_building() && hex.get_player() == m_player_playing) ||
+            (moving_entity->is_building() && hex.get_player() != m_player_playing);
     });
 
     return possibles_hex_moves;
 }
 
-void GameManager::remove_fences_if_building(HexTile &to) const {
+void GameManager::remove_fences_if_building(HexTile &to) const
+{
     if (to.has_building())
     {
         // If the tile has a building, we need to remove the fences of the neighbors that are owned by the player of the "to" tile.
@@ -103,36 +115,40 @@ void GameManager::remove_fences_if_building(HexTile &to) const {
 
 void GameManager::move_decoration(HexTile& from, HexTile& to)
 {
-    remove_fences_if_building(to);
-    apply_move_logic(from.get_entity(), to, from);
+    to.set_entity(from.get_entity());
+    to.set_player(from.get_player());
+    from.set_entity(nullptr);
+    compute_safe_level_and_fences();
+    //remove_fences_if_building(to);
+    //apply_move_logic(from.get_entity(), to, from);
 
-    for (const Player::SP& player : m_players)
-    {
-        if (!player->m_dead)
-        {
-            HexContainer& hexes = m_map->get_map();
-            std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(player->m_id);
-            if (hexes_own_by_player.empty())
-                player->m_dead = true;
-        }
-    }
+    //for (const Player::SP& player : m_players)
+    //{
+    //    if (!player->dead)
+    //    {
+    //        HexContainer& hexes = m_map->get_map();
+    //        std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(player->id);
+    //        if (hexes_own_by_player.empty())
+    //            player->dead = true;
+    //    }
+    //}
 
-    std::vector<Player::SP> alive_players;
-    std::copy_if(m_players.begin(), m_players.end(), std::back_inserter(alive_players), [](const Player::SP& player) { return !player->m_dead; });
+    //std::vector<Player::SP> alive_players;
+    //std::ranges::copy_if(m_players, std::back_inserter(alive_players), [](const Player::SP& player) { return !player->dead; });
 
-    if (alive_players.size() <= 1)
-        logs::message("Ahahahahahah");
+    //if (alive_players.size() <= 1)
+    //    logs::message("Ahahahahahah");
 
-    update_player_ui();
+    //update_player_ui();
 }
 
-void GameManager::place_unit(HexTile& to, const EntityType& unit_type)
+void GameManager::place_unit(HexTile& to, const EntityType& entity_type)
 {
-    remove_fences_if_building(to);
+    //remove_fences_if_building(to);
 
     Entity::SP entity = nullptr;
 
-    switch (unit_type)
+    switch (entity_type)
     {
         case EntityType::Villager:
             entity = std::make_shared<Villager>(m_player_playing);
@@ -148,9 +164,13 @@ void GameManager::place_unit(HexTile& to, const EntityType& unit_type)
             break;
     }
 
-    apply_move_logic(entity, to);
-    get_player_by_id(m_player_playing)->m_money -= entity->get_price();
-    update_player_ui();
+    to.set_player(m_player_playing);
+    to.set_entity(entity);
+    compute_safe_level_and_fences();
+
+    //apply_move_logic(entity, to);
+    //get_player_by_id(m_player_playing)->money -= entity->get_price();
+    //update_player_ui();
 }
 
 void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, std::optional<HexTile::REF> from) const
@@ -211,14 +231,14 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, std::o
         }
     }
 
-    compute_fences();
+    compute_safe_level_and_fences();
 
-    get_player_by_id(m_player_playing)->m_money_per_turn = compute_earn();
+    get_player_by_id(m_player_playing)->money_per_turn = compute_earn();
 }
 
 bool GameManager::can_move_decoration(const HexTile& hex) const
 {
-    return hex.has_movable_decoration() && hex.get_player() == m_player_playing && !hex.has_building();
+    return hex.has_movable_decoration() && hex.get_player() == m_player_playing;
 }
 
 bool GameManager::path_exist_between(const HexTile& from, const HexTile& to, int player) const
@@ -261,25 +281,40 @@ bool GameManager::path_exist_between(const HexTile& from, const HexTile& to, int
     return false;
 }
 
-void GameManager::compute_fences() const
+void GameManager::compute_safe_level_and_fences() const
 {
     HexContainer& hexes = m_map->get_map();
+
+    // Reset all the "safety" of the hexes and remove the fences.
+    for (HexTile& hex : hexes | std::views::values)
+    {
+        hex.safe_level = 0;
+        hex.safe = false;
+        hex.remove_fences();
+    }
+
     const std::vector<HexTile::REF> hexes_with_building = hexes.get_hexes_if([](const HexTile& hex) { return hex.has_building(); });
     for (const HexTile::REF& hex_with_building_ref : hexes_with_building)
     {
-        // Get the neighbors of the building and owned by the player.
+        hex_with_building_ref.get().safe = true;
+        hex_with_building_ref.get().safe_level = hex_with_building_ref.get().get_entity()->get_level();
+    }
+
+    for (const HexTile::REF& hex_with_building_ref : hexes_with_building)
+    {
+        // For every hexes that has a building, check the neighbors of the building and set them as "safe" if they are i.e. if they are owned by the same player.
         std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(hex_with_building_ref.get(), [&hex_with_building_ref](const HexTile& neighbor)
         {
             if (neighbor.get_player() != hex_with_building_ref.get().get_player())
                 return false;
 
-            if (neighbor.has_building())
-                return false;
-
             return true;
         });
         for (const HexTile::REF& neighbor_ref : neighbors)
+        {
             neighbor_ref.get().safe = true;
+            neighbor_ref.get().safe_level = hex_with_building_ref.get().get_entity()->get_level();
+        }
     }
 
     // For every hex that are tagged "safe", check for every direction if the neighbor is safe or not. If it's the case then, we don't have to put a fence.
@@ -306,14 +341,14 @@ void GameManager::update_player_ui()
 {
     m_settings.player = get_player_by_id(m_player_playing);
     std::vector<EntityType> entities;
-    if (m_settings.player.get()->m_money < 40)
+    if (m_settings.player.get()->money < 40)
         entities.push_back(EntityType::Knight);
-    if (m_settings.player.get()->m_money < 20)
+    if (m_settings.player.get()->money < 20)
     {
         entities.push_back(EntityType::Soldier);
         entities.push_back(EntityType::Tower);
     }
-    if (m_settings.player.get()->m_money < 10)
+    if (m_settings.player.get()->money < 10)
         entities.push_back(EntityType::Villager);
     m_settings.not_buyable_entities = entities;
     m_player_ui->set_player_info(m_settings);
@@ -331,8 +366,8 @@ void GameManager::end_turn()
 
     m_player_playing = (m_player_playing % m_players.size()) + 1;
     Player::SP next_player = get_player_by_id(m_player_playing);
-    next_player->m_money_per_turn = compute_earn();
-    next_player->m_money += next_player->m_money_per_turn;
+    next_player->money_per_turn = compute_earn();
+    next_player->money += next_player->money_per_turn;
     update_player_ui();
 }
 
@@ -342,33 +377,28 @@ int GameManager::compute_earn() const
     std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(m_player_playing);
 
     // Check all hexes own by current player if there is an entity in order to get total cost of the army
-    int earn = hexes_own_by_player.size();
+    int earn = static_cast<int>(hexes_own_by_player.size());
     for (const HexTile::REF& hex_ref : hexes_own_by_player)
-    {
         if (hex_ref.get().has_entity())
-        {
             earn -= hex_ref.get().get_entity()->get_cost_per_turn();
-        }
-    }
 
     return earn;
 }
 
 void GameManager::setup_players()
 {
-    m_players.push_back(std::make_shared<Player>(1, "Joueur 1", Color(255, 0, 0, 255)));
-    m_players.push_back(std::make_shared<Player>(2, "Joueur 2", Color(0, 0, 255, 255)));
+    m_players.push_back(std::make_shared<Player>(1, "Player 1", Color(255, 0, 0, 255)));
+    m_players.push_back(std::make_shared<Player>(2, "Player 2", Color(0, 0, 255, 255)));
 
-    m_player_playing = 1; // m_players[random::next(0, static_cast<int>(m_players.size() - 1))]->m_id;
-    get_player_by_id(m_player_playing)->m_money_per_turn = compute_earn();
+    m_player_playing = 1; // m_players[random::next(0, static_cast<int>(m_players.size() - 1))]->id;
+    get_player_by_id(m_player_playing)->money_per_turn = compute_earn();
     update_player_ui();
 }
 
 Player::SP GameManager::get_player_by_id(const int id) const
 {
     for (const Player::SP& player : m_players)
-    {
-        if (player->m_id == id) return player;
-    }
+        if (player->id == id)
+            return player;
     return nullptr;
 }

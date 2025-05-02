@@ -15,9 +15,21 @@ public:
 
     void on_enter() override;
 
-    [[nodiscard]] std::vector<HexTile::REF> get_possible_hex_moves(const Entity::SP& entity, const std::optional<HexTile::REF>& from) const;
+    /// <summary>
+    /// Get all the possible hex moves for the given entity that may start from the "from" hex.
+    /// </summary>
+    [[nodiscard]] std::vector<HexTile::REF> get_possible_hex_moves(const Entity::SP& moving_entity, const std::optional<HexTile::REF>& from) const;
+
+    /// <summary>
+    /// Move a "decoration" i.e. a unit from one hex to another.
+    /// </summary>
     void move_decoration(HexTile& from, HexTile& to);
-    void place_unit(HexTile& to, const EntityType& unit_index);
+
+    /// <summary>
+    /// Place a new entity on the "to" hex.
+    /// </summary>
+    void place_unit(HexTile& to, const EntityType& entity_type);
+
     [[nodiscard]] bool can_move_decoration(const HexTile& hex) const;
 
     [[nodiscard]] int get_current_player() const { return m_player_playing; }
@@ -29,10 +41,16 @@ public:
 
 private:
     [[nodiscard]] bool path_exist_between(const HexTile& from, const HexTile& to, int player) const;
+
+    /// <summary>
+    /// Compute the safe level and the fences of all hexes i.e. check if the hexes are safe or not and in which direction they are not.
+    /// </summary>
+    void compute_safe_level_and_fences() const;
+
     void remove_fences_if_building(HexTile &to) const;
     [[nodiscard]] int compute_earn() const;
     void apply_move_logic(const Entity::SP& entity, HexTile& to, std::optional<HexTile::REF> from = std::nullopt) const;
-    void compute_fences() const;
+    
     void start_game();
     void update_player_ui();
     void setup_players();

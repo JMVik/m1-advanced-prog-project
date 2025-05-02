@@ -3,10 +3,10 @@
 
 #include "Konkr/Models/Unit.hpp"
 
-class Knight : public Unit
+class Knight final : public Unit
 {
 public:
-    explicit Knight(int playerId);
+    explicit Knight(int player_id);
 
     [[nodiscard]] HexDecoration get_decoration() const override { return HexDecoration::Knight; }
     [[nodiscard]] int get_level() const override { return 3; }

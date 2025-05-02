@@ -46,6 +46,7 @@ public:
     bool disable_decoration = false;
     bool highlighted = false;
     bool safe = false;
+    int safe_level = 0;
 
     static int distance(const HexTile& from, const HexTile& to);
 

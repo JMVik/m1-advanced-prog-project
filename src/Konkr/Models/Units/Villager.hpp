@@ -3,10 +3,10 @@
 
 #include "Konkr/Models/Unit.hpp"
 
-class Villager : public Unit
+class Villager final : public Unit
 {
 public:
-    explicit Villager(int playerId);
+    explicit Villager(int player_id);
 
     [[nodiscard]] HexDecoration get_decoration() const override { return HexDecoration::Villager; }
     [[nodiscard]] int get_level() const override { return 1; }

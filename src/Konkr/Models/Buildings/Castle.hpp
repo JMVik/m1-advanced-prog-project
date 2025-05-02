@@ -3,10 +3,10 @@
 
 #include "Konkr/Models/Building.hpp"
 
-class Castle : public Building
+class Castle final : public Building
 {
 public:
-    explicit Castle(int playerId);
+    explicit Castle(int player_id);
 
     [[nodiscard]] HexDecoration get_decoration() const override { return HexDecoration::Castle; }
     [[nodiscard]] int get_level() const override { return 1; }

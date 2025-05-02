@@ -6,10 +6,6 @@
 #include "Engine/Ui/Layouts/GuiVerticalLayout.hpp"
 #include "Engine/Ui/Widgets/GuiButton.hpp"
 #include "Engine/Utils/Logs.hpp"
-#include "Konkr/Models/Buildings/Tower.hpp"
-#include "Konkr/Models/Units/Knight.hpp"
-#include "Konkr/Models/Units/Soldier.hpp"
-#include "Konkr/Models/Units/Villager.hpp"
 #include "Konkr/Utils/Constants.hpp"
 
 PlayerInfoWidget::PlayerInfoWidget()
@@ -42,7 +38,7 @@ PlayerInfoWidget::PlayerInfoWidget()
     player_info_layout->add_layout(name_layout);
 
     m_name_label = std::make_shared<GuiText>();
-    m_name_label->set_text("Joueur");
+    m_name_label->set_text("Player");
     m_name_label->set_stretch({ 0.5f, 1.0f });
     name_layout->add_widget(m_name_label, Horizontal::Center, Vertical::Center);
 
@@ -68,25 +64,25 @@ PlayerInfoWidget::PlayerInfoWidget()
     main_layout->add_layout(unit_layout);
 
     m_villager_button = std::make_shared<GuiButton>();
-    m_villager_button->set_stretch({ 0.1f, 0.8f });
+    m_villager_button->set_stretch({ 0.075f, 0.8f });
     m_villager_button->set_background_texture(ResourceManager::get_sprite(sprite_names::villager));
     m_villager_button->set_on_click_callback([this] { select_unit_type(EntityType::Villager); });
     unit_layout->add_widget(m_villager_button);
 
     m_soldier_button = std::make_shared<GuiButton>();
-    m_soldier_button->set_stretch({ 0.1f, 0.8f });
+    m_soldier_button->set_stretch({ 0.075f, 0.8f });
     m_soldier_button->set_background_texture(ResourceManager::get_sprite(sprite_names::soldier));
     m_soldier_button->set_on_click_callback([this] { select_unit_type(EntityType::Soldier); });
     unit_layout->add_widget(m_soldier_button);
 
     m_knight_button = std::make_shared<GuiButton>();
-    m_knight_button->set_stretch({ 0.1f, 0.8f });
+    m_knight_button->set_stretch({ 0.075f, 0.8f });
     m_knight_button->set_background_texture(ResourceManager::get_sprite(sprite_names::knight));
     m_knight_button->set_on_click_callback([this] { select_unit_type(EntityType::Knight); });
     unit_layout->add_widget(m_knight_button);
 
     m_tower_button = std::make_shared<GuiButton>();
-    m_tower_button->set_stretch({ 0.1f, 0.8f });
+    m_tower_button->set_stretch({ 0.075f, 0.8f });
     m_tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower1));
     m_tower_button->set_on_click_callback([this] { select_unit_type(EntityType::Tower); });
     unit_layout->add_widget(m_tower_button);
@@ -107,14 +103,12 @@ PlayerInfoWidget::PlayerInfoWidget()
 
 void PlayerInfoWidget::set_player_info(const PlayerInfoSettings& player_info)
 {
-    m_background_color = player_info.player->m_color;
+    m_background_color = player_info.player->color;
     m_background_color.a = 64;
 
-    GuiPanel::set_background_color(m_background_color);
-
-    m_name_label->set_text(player_info.player->m_name);
-    m_total_money_label->set_text(std::to_string(player_info.player->m_money));
-    m_earned_money_label->set_text(std::to_string(player_info.player->m_money_per_turn));
+    m_name_label->set_text(player_info.player->name);
+    m_total_money_label->set_text(std::to_string(player_info.player->money));
+    m_earned_money_label->set_text(std::to_string(player_info.player->money_per_turn));
 
     m_villager_button->set_background_texture(ResourceManager::get_sprite(sprite_names::villager));
     m_villager_button->set_on_click_callback([this] { select_unit_type(EntityType::Villager); });
@@ -150,4 +144,16 @@ void PlayerInfoWidget::set_player_info(const PlayerInfoSettings& player_info)
                 break;
         }
     }
+}
+
+void PlayerInfoWidget::select_unit_type(const EntityType type) const
+{
+    if (m_on_unit_selected_callback)
+        m_on_unit_selected_callback(type);
+}
+
+void PlayerInfoWidget::send_end_turn_callback() const
+{
+    if (m_end_turn_callback)
+        m_end_turn_callback();
 }

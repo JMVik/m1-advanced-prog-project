@@ -25,7 +25,7 @@ private:
     PlayerInfoWidget::SP m_player_ui = nullptr;
     Map::SP m_map = nullptr;
     GameManager::SP m_game_manager = nullptr;
-    GameInteractionManager::SP m_game_ui = nullptr;
+    GameInteractionManager::SP m_game_interaction_manager = nullptr;
 };
 
 #endif // KONKR_GAME_SCENE_HPP

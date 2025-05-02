@@ -1,6 +1,6 @@
 #include "Konkr/Models/Building.hpp"
 
-Building::Building(int playerId)
-    : Entity(playerId)
+Building::Building(int player_id)
+    : Entity(player_id)
 {
 }

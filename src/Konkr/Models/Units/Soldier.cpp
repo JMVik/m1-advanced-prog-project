@@ -1,6 +1,6 @@
 #include "Konkr/Models/Units/Soldier.hpp"
 
-Soldier::Soldier(int playerId)
-    : Unit(playerId)
+Soldier::Soldier(int player_id)
+    : Unit(player_id)
 {
 }

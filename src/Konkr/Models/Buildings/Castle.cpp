@@ -1,6 +1,6 @@
 #include "Konkr/Models/Buildings/Castle.hpp"
 
-Castle::Castle(int playerId)
-    : Building(playerId)
+Castle::Castle(int player_id)
+    : Building(player_id)
 {
 }

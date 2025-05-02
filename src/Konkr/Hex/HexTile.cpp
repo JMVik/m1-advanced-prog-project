@@ -10,8 +10,6 @@ HexTile::HexTile(const int q, const int r, const int s, const HexType type, cons
 {
     assert(q + r + s == 0 && "Coordinates q+r+s must be equal to 0.");
     update_sprites();
-    if (has_building())
-        safe = true;
 }
 
 bool HexTile::has_movable_decoration() const
@@ -46,7 +44,7 @@ bool HexTile::has_foreground() const
 
 bool HexTile::has_building() const
 {
-    return has_entity() && m_entity->provides_safety();
+    return has_entity() && m_entity->is_building();
 }
 
 int HexTile::distance(const HexTile& from, const HexTile& to)
