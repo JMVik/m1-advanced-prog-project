@@ -58,21 +58,21 @@ namespace
         return nullptr;
     }
 
-    std::string hex_decoration_to_string(const HexDecoration decoration)
+    std::string hex_decoration_to_string(const HexEntity decoration)
     {
         switch (decoration)
         {
-        case HexDecoration::Villager: 
+        case HexEntity::Villager: 
             return "V";
-        case HexDecoration::Castle:   
+        case HexEntity::Castle:   
             return "C";
-        case HexDecoration::Tower:    
+        case HexEntity::Tower:    
             return "T";
-        case HexDecoration::Soldier:  
+        case HexEntity::Soldier:  
             return "S";
-        case HexDecoration::Knight:
+        case HexEntity::Knight:
             return "K";
-        case HexDecoration::None:
+        case HexEntity::None:
         default:                     
             return "X"; 
         }

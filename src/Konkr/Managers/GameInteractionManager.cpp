@@ -16,7 +16,7 @@ GameInteractionManager::GameInteractionManager(Map::SP map, GameManager::SP game
 void GameInteractionManager::set_player_ui(PlayerInfoWidget::SP player_ui)
 {
     m_player_ui = std::move(player_ui);
-    m_player_ui->set_on_unit_selected_callback([this](const EntityType unit_type) { handle_unit_selection(unit_type); });
+    m_player_ui->set_on_unit_selected_callback([this](const HexEntity unit_type) { handle_unit_selection(unit_type); });
     //m_player_ui->set_end_turn_callback([this] { m_game_manager->end_turn(); });
 }
 
@@ -55,13 +55,13 @@ void GameInteractionManager::draw()
 void GameInteractionManager::on_left_mouse_button_down(const Event::MouseButton& event)
 {
     // If the selected entity type is not unknown, it means that the user has selected a unit from the UI to place on the map.
-    if (m_selected_entity_type != EntityType::Unknown)
+    if (m_selected_entity_type != HexEntity::None)
     {
         m_to_hex = m_map->get_hex_by_screen_coords(event.position);
         if (!m_to_hex.has_value() || !engine_utils::contains(m_possible_hex_moves, [this](const HexTile::REF& hex_ref) { return m_to_hex.value().get() == hex_ref.get(); }))
             return;
         m_game_manager->place_unit(m_to_hex.value().get(), m_selected_entity_type);
-        m_selected_entity_type = EntityType::Unknown;
+        m_selected_entity_type = HexEntity::None;
         m_decoration_moving_sprite = nullptr;
         for (HexTile::REF& hex_ref : m_possible_hex_moves)
             hex_ref.get().highlighted = false;
@@ -87,7 +87,7 @@ void GameInteractionManager::on_left_mouse_button_down(const Event::MouseButton&
 
 void GameInteractionManager::on_left_mouse_button_up(const Event::MouseButton& event)
 {
-    if (m_selected_entity_type != EntityType::Unknown)
+    if (m_selected_entity_type != HexEntity::None)
         return;
 
     dragging = false;
@@ -108,21 +108,18 @@ void GameInteractionManager::on_left_mouse_button_up(const Event::MouseButton& e
 void GameInteractionManager::on_right_mouse_button_up(const Event::MouseButton&)
 {
     // If the user wanted to place a new entity, and he right-clicks, it means that he wants to cancel the action.
-    if (m_selected_entity_type != EntityType::Unknown)
+    if (m_selected_entity_type != HexEntity::None)
     {
-        m_selected_entity_type = EntityType::Unknown;
+        m_selected_entity_type = HexEntity::None;
         m_decoration_moving_sprite = nullptr;
         for (HexTile::REF& hex_ref : m_possible_hex_moves)
             hex_ref.get().highlighted = false;
     }
 }
 
-/// <summary>
-/// Is the callback method called when the user left-click on a unit button on the UI.
-/// </summary>
-void GameInteractionManager::handle_unit_selection(const EntityType entity_type)
+void GameInteractionManager::handle_unit_selection(const HexEntity entity_type)
 {
-    if (entity_type == EntityType::Unknown)
+    if (entity_type == HexEntity::None)
         return;
 
     m_selected_entity_type = entity_type;
@@ -133,19 +130,19 @@ void GameInteractionManager::handle_unit_selection(const EntityType entity_type)
     SpriteType sprite_type = SpriteType::None;
     switch (m_selected_entity_type)
     {
-    case EntityType::Villager:
+    case HexEntity::Villager:
         sprite_type = SpriteType::Villager;
         temp_entity = std::make_shared<Villager>(m_game_manager->get_current_player());
         break;
-    case EntityType::Soldier:
+    case HexEntity::Soldier:
         sprite_type = SpriteType::Soldier;
         temp_entity = std::make_shared<Soldier>(m_game_manager->get_current_player());
         break;
-    case EntityType::Knight:
+    case HexEntity::Knight:
         sprite_type = SpriteType::Knight;
         temp_entity = std::make_shared<Knight>(m_game_manager->get_current_player());
         break;
-    case EntityType::Tower:
+    case HexEntity::Tower:
         sprite_type = SpriteType::Tower1;
         temp_entity = std::make_shared<Tower>(m_game_manager->get_current_player());
         break;

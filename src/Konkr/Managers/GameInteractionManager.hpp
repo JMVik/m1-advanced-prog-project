@@ -26,7 +26,10 @@ private:
     void on_left_mouse_button_up(const Event::MouseButton& event);
     void on_right_mouse_button_up(const Event::MouseButton&);
 
-    void handle_unit_selection(EntityType entity_type);
+    /// <summary>
+    /// Is the callback method called when the user left-click on a unit button on the UI.
+    /// </summary>
+    void handle_unit_selection(HexEntity entity_type);
 
     Map::SP m_map;
     GameManager::SP m_game_manager;
@@ -36,7 +39,7 @@ private:
     std::optional<HexTile::REF> m_to_hex = std::nullopt;
     std::vector<HexTile::REF> m_possible_hex_moves;
     bool dragging = false;
-    EntityType m_selected_entity_type = EntityType::Unknown;
+    HexEntity m_selected_entity_type = HexEntity::None;
 };
 
 #endif // KONKR_GAME_UI_HPP

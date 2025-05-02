@@ -1,10 +1,6 @@
 #include "Konkr/Widgets/PlayerInfoWidget.hpp"
 
 #include "Engine/Managers/ResourceManager.hpp"
-#include "Engine/Ui/Layouts/GuiAnchorLayout.hpp"
-#include "Engine/Ui/Layouts/GuiHorizontalLayout.hpp"
-#include "Engine/Ui/Layouts/GuiVerticalLayout.hpp"
-#include "Engine/Ui/Widgets/GuiButton.hpp"
 #include "Engine/Utils/Logs.hpp"
 #include "Konkr/Utils/Constants.hpp"
 
@@ -66,25 +62,25 @@ PlayerInfoWidget::PlayerInfoWidget()
     m_villager_button = std::make_shared<GuiButton>();
     m_villager_button->set_stretch({ 0.075f, 0.8f });
     m_villager_button->set_background_texture(ResourceManager::get_sprite(sprite_names::villager));
-    m_villager_button->set_on_click_callback([this] { select_unit_type(EntityType::Villager); });
+    m_villager_button->set_on_click_callback([this] { select_unit_type(HexEntity::Villager); });
     unit_layout->add_widget(m_villager_button);
 
     m_soldier_button = std::make_shared<GuiButton>();
     m_soldier_button->set_stretch({ 0.075f, 0.8f });
     m_soldier_button->set_background_texture(ResourceManager::get_sprite(sprite_names::soldier));
-    m_soldier_button->set_on_click_callback([this] { select_unit_type(EntityType::Soldier); });
+    m_soldier_button->set_on_click_callback([this] { select_unit_type(HexEntity::Soldier); });
     unit_layout->add_widget(m_soldier_button);
 
     m_knight_button = std::make_shared<GuiButton>();
     m_knight_button->set_stretch({ 0.075f, 0.8f });
     m_knight_button->set_background_texture(ResourceManager::get_sprite(sprite_names::knight));
-    m_knight_button->set_on_click_callback([this] { select_unit_type(EntityType::Knight); });
+    m_knight_button->set_on_click_callback([this] { select_unit_type(HexEntity::Knight); });
     unit_layout->add_widget(m_knight_button);
 
     m_tower_button = std::make_shared<GuiButton>();
     m_tower_button->set_stretch({ 0.075f, 0.8f });
     m_tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower1));
-    m_tower_button->set_on_click_callback([this] { select_unit_type(EntityType::Tower); });
+    m_tower_button->set_on_click_callback([this] { select_unit_type(HexEntity::Tower); });
     unit_layout->add_widget(m_tower_button);
 
     // 4th panel : End turn button
@@ -115,27 +111,27 @@ void PlayerInfoWidget::set_player_info(const PlayerInfoSettings& player_info)
     m_knight_button->set_disable(false);
     m_tower_button->set_disable(false);
 
-    for (const EntityType& entity : player_info.not_buyable_entities)
+    for (const HexEntity& entity : player_info.not_buyable_entities)
     {
         switch (entity)
         {
-            case EntityType::Villager:
+            case HexEntity::Villager:
                 m_villager_button->set_disable(true);
                 break;
-            case EntityType::Soldier:
+            case HexEntity::Soldier:
                 m_soldier_button->set_disable(true);
                 break;
-            case EntityType::Knight:
+            case HexEntity::Knight:
                 m_knight_button->set_disable(true);
                 break;
-            case EntityType::Tower:
+            case HexEntity::Tower:
                 m_tower_button->set_disable(true);
                 break;
         }
     }
 }
 
-void PlayerInfoWidget::select_unit_type(const EntityType type) const
+void PlayerInfoWidget::select_unit_type(const HexEntity type) const
 {
     if (m_on_unit_selected_callback)
         m_on_unit_selected_callback(type);

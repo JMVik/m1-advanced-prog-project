@@ -39,7 +39,7 @@ std::vector<Texture::SP> HexTile::get_fence_sprites() const
 
 bool HexTile::has_foreground() const
 {
-    return has_entity() && m_entity->get_decoration() != HexDecoration::None && m_sprite_decoration != SpriteType::None && !disable_decoration;
+    return has_entity() && m_entity->get_decoration() != HexEntity::None && m_sprite_decoration != SpriteType::None && !disable_decoration;
 }
 
 bool HexTile::has_building() const
@@ -52,9 +52,9 @@ int HexTile::distance(const HexTile& from, const HexTile& to)
     return std::abs(from.q() - to.q()) + std::abs(from.r() - to.r()) + std::abs(from.s() - to.s());
 }
 
-HexDecoration HexTile::get_decoration() const
+HexEntity HexTile::get_decoration() const
 {
-    return has_entity() ? m_entity->get_decoration() : HexDecoration::None;
+    return has_entity() ? m_entity->get_decoration() : HexEntity::None;
 }
 
 void HexTile::set_entity(Entity::SP entity)
@@ -121,7 +121,7 @@ void HexTile::update_sprites()
 
     switch (get_decoration())
     {
-    case HexDecoration::Tower:
+    case HexEntity::Tower:
         switch (m_player)
         {
         case 1:
@@ -138,7 +138,7 @@ void HexTile::update_sprites()
             break;
         }
         break;
-    case HexDecoration::Castle:
+    case HexEntity::Castle:
         switch (m_player)
         {
         case 1:
@@ -155,13 +155,13 @@ void HexTile::update_sprites()
             break;
         }
         break;
-    case HexDecoration::Villager:
+    case HexEntity::Villager:
         m_sprite_decoration = SpriteType::Villager;
         break;
-    case HexDecoration::Soldier:
+    case HexEntity::Soldier:
         m_sprite_decoration = SpriteType::Soldier;
         break;
-    case HexDecoration::Knight:
+    case HexEntity::Knight:
         m_sprite_decoration = SpriteType::Knight;
         break;
     default:

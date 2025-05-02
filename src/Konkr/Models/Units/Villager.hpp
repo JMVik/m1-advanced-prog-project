@@ -8,7 +8,7 @@ class Villager final : public Unit
 public:
     explicit Villager(int player_id);
 
-    [[nodiscard]] HexDecoration get_decoration() const override { return HexDecoration::Villager; }
+    [[nodiscard]] HexEntity get_decoration() const override { return HexEntity::Villager; }
     [[nodiscard]] int get_level() const override { return 1; }
     [[nodiscard]] int get_price() const override { return 10; }
     [[nodiscard]] int get_cost_per_turn() const override { return 2; }

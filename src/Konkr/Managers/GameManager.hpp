@@ -28,7 +28,7 @@ public:
     /// <summary>
     /// Place a new entity on the "to" hex.
     /// </summary>
-    void place_unit(HexTile& to, const EntityType& entity_type);
+    void place_unit(HexTile& to, const HexEntity& entity_type);
 
     [[nodiscard]] bool can_move_decoration(const HexTile& hex) const;
 
@@ -47,9 +47,29 @@ private:
     /// </summary>
     void compute_safe_level_and_fences() const;
 
-    void remove_fences_if_building(HexTile &to) const;
+    /// <summary>
+    /// This method will reset the tag "safe" of every hex to false and the safe level to 0.
+    /// If the hex has a building it will be tagged "safe" and set the appropriate safe level.
+    /// </summary>
+    void reset_hexes_safety() const;
+
+    /// <summary>
+    /// This method will compute the safety of the buildings i.e. set the tag "safe" of every hex that is a neighbor of a building to true
+    /// if the building is owned by the same player and set the appropriate safe level.
+    /// </summary>
+    void compute_buildings_safety() const;
+
+    /// <summary>
+    /// This method will compute the fences for every hex that is tagged "safe" i.e. check for every direction if the neighbor is safe or not.
+    /// </summary>
+    void compute_fences() const;
+
+    /// <summary>
+    /// This method will compute the logic when a move occurs.
+    /// </summary>
+    void apply_move_logic(const Entity::SP& entity, HexTile& to, std::optional<HexTile::REF> from = std::nullopt);
+
     [[nodiscard]] int compute_earn() const;
-    void apply_move_logic(const Entity::SP& entity, HexTile& to, std::optional<HexTile::REF> from = std::nullopt) const;
     
     void start_game();
     void update_player_ui();

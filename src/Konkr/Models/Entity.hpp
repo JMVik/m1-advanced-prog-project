@@ -17,7 +17,7 @@ public:
     [[nodiscard]] int get_player_id() const { return m_playerId; }
     void set_player_id(const int playerId) { m_playerId = playerId; }
 
-    [[nodiscard]] virtual HexDecoration get_decoration() const { return HexDecoration::None; }
+    [[nodiscard]] virtual HexEntity get_decoration() const { return HexEntity::None; }
     [[nodiscard]] virtual bool is_movable() const = 0;
     [[nodiscard]] virtual bool is_building() const = 0;
     [[nodiscard]] virtual int get_level() const = 0;

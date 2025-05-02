@@ -8,7 +8,7 @@ class Castle final : public Building
 public:
     explicit Castle(int player_id);
 
-    [[nodiscard]] HexDecoration get_decoration() const override { return HexDecoration::Castle; }
+    [[nodiscard]] HexEntity get_decoration() const override { return HexEntity::Castle; }
     [[nodiscard]] int get_level() const override { return 1; }
     [[nodiscard]] int get_cost_per_turn() const override { return 2; }
 };

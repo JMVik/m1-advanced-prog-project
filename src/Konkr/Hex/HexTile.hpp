@@ -33,7 +33,7 @@ public:
     [[nodiscard]] bool has_foreground() const;
     [[nodiscard]] bool has_building() const;
     [[nodiscard]] bool is(const Vector3i& coords) const { return m_position == coords; }
-    HexDecoration get_decoration() const;
+    [[nodiscard]] HexEntity get_decoration() const;
     void set_position(const Vector3i& position) { m_position = position; }
     void set_entity(Entity::SP entity);
     void set_type(HexType type);
@@ -43,9 +43,24 @@ public:
     
     bool operator==(const HexTile& other) const;
 
+    /// <summary>
+    /// If this is true, the decoration will not be drawn.
+    /// </summary>
     bool disable_decoration = false;
+
+    /// <summary>
+    /// If this is true, the tile will be highlighted i.e. it will draw a white hexagone on top of the tile.
+    /// </summary>
     bool highlighted = false;
+
+    /// <summary>
+    /// If this is true, it means that the tile is safe i.e. it has a building on it or is a direct neighbor of a building.
+    /// </summary>
     bool safe = false;
+
+    /// <summary>
+    /// This represents the safe level of the tile i.e. if this is 1 it means that there is a city hall in the neighborhood.
+    /// </summary>
     int safe_level = 0;
 
     static int distance(const HexTile& from, const HexTile& to);

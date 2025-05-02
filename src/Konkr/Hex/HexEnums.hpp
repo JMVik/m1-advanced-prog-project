@@ -11,7 +11,7 @@ enum class HexType : std::uint8_t
     Decoration,
 };
 
-enum class HexDecoration : std::uint8_t
+enum class HexEntity : std::uint8_t
 {
     None,
     Villager,
