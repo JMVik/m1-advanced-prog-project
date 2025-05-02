@@ -75,6 +75,7 @@ namespace sprite_names
     inline const std::string ui_cursor_idle = "UiCursorIdle";
     inline const std::string ui_cursor_clickable = "UiCursorClickable";
     inline const std::string ui_cursor_dragging = "UiCursorDragging";
+    inline const std::string ui_cursor_disable = "UiCursorDisable";
     inline const std::string ui_gearwheel = "UiGearwheel";
     inline const std::string ui_gearwheel_hovered = "UiGearwheelHovered";
     inline const std::string ui_red_cross = "UiRedCross";
@@ -159,6 +160,7 @@ namespace constants
         { sprite_names::ui_cursor_idle,             { Recti {768, 0  , 64 , 64 }, true } },
         { sprite_names::ui_cursor_clickable,        { Recti {832, 0  , 64 , 64 }, true } },
         { sprite_names::ui_cursor_dragging,         { Recti {896, 0  , 64 , 64 }, true } },
+        { sprite_names::ui_cursor_disable,          { Recti {960, 0  , 64 , 64 }, true } },
         { sprite_names::ui_gearwheel,               { Recti {768, 64 , 64 , 64 }, true } },
         { sprite_names::ui_gearwheel_hovered,       { Recti {832, 64 , 64 , 64 }, true } },
         { sprite_names::ui_red_cross,               { Recti {768, 128, 64 , 64 }, true } },

@@ -169,8 +169,8 @@ void GameManager::place_unit(HexTile& to, const EntityType& entity_type)
     compute_safe_level_and_fences();
 
     //apply_move_logic(entity, to);
-    //get_player_by_id(m_player_playing)->money -= entity->get_price();
-    //update_player_ui();
+    get_player_by_id(m_player_playing)->money -= entity->get_price();
+    update_player_ui();
 }
 
 void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, std::optional<HexTile::REF> from) const

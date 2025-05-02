@@ -19,6 +19,7 @@ Konkr::Konkr()
     Cursor::register_cursor(Cursor::Type::Idle, ResourceManager::get_sprite(sprite_names::ui_cursor_idle));
     Cursor::register_cursor(Cursor::Type::Clickable, ResourceManager::get_sprite(sprite_names::ui_cursor_clickable));
     Cursor::register_cursor(Cursor::Type::Dragging, ResourceManager::get_sprite(sprite_names::ui_cursor_dragging));
+    Cursor::register_cursor(Cursor::Type::Disable, ResourceManager::get_sprite(sprite_names::ui_cursor_disable));
 
     m_scene_manager->register_scene<MenuScene>();
     m_scene_manager->register_scene<GameScene>();

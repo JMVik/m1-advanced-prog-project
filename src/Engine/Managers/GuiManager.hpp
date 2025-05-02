@@ -24,6 +24,11 @@ public:
     [[nodiscard]] bool is_on_clickable_ui_element(const Vector2f& point) const;
 
     /// <summary>
+    /// Check if a point is on a disable UI element.
+    /// </summary>
+    [[nodiscard]] bool is_on_disable_ui_element(const Vector2f& point);
+
+    /// <summary>
     /// Dispatch the mouse move event on all UI elements.
     /// </summary>
     void on_mouse_move(const Event::MouseMove& event);

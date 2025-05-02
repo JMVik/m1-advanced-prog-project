@@ -5,8 +5,8 @@
 #include "Engine/Managers/ResourceManager.hpp"
 #include "Engine/Utils/Logs.hpp"
 
-HexTile::HexTile(const int q, const int r, const int s, const HexType type, const Entity::SP& entity, const int player)
-    : m_position(q, r, s), m_type(type), m_entity(entity), m_player(player)
+HexTile::HexTile(const int q, const int r, const int s, const HexType type, Entity::SP entity, const int player)
+    : m_position(q, r, s), m_type(type), m_player(player), m_entity(std::move(entity))
 {
     assert(q + r + s == 0 && "Coordinates q+r+s must be equal to 0.");
     update_sprites();
@@ -57,9 +57,9 @@ HexDecoration HexTile::get_decoration() const
     return has_entity() ? m_entity->get_decoration() : HexDecoration::None;
 }
 
-void HexTile::set_entity(const Entity::SP& entity)
+void HexTile::set_entity(Entity::SP entity)
 {
-    m_entity = entity;
+    m_entity = std::move(entity);
     update_sprites();
 }
 

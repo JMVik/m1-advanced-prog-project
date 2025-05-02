@@ -15,6 +15,7 @@ public:
         Idle,
         Clickable,
         Dragging,
+        Disable
     };
 
     static void register_cursor(Type type, Texture::SP texture);

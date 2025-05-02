@@ -67,7 +67,9 @@ void Scene::on_mouse_button_up(const Event::MouseButton& event)
 void Scene::on_mouse_move(const Event::MouseMove& event)
 {
     m_gui_manager.on_mouse_move(event);
-    if (m_gui_manager.is_on_clickable_ui_element(event.position.cast<float>()))
+    if (m_gui_manager.is_on_disable_ui_element(event.position.cast<float>()))
+        Cursor::set_active_cursor(Cursor::Type::Disable);
+    else if (m_gui_manager.is_on_clickable_ui_element(event.position.cast<float>()))
         Cursor::set_active_cursor(Cursor::Type::Clickable);
     else if (!m_gui_manager.is_on_interactable_ui_element(event.position.cast<float>()))
     {

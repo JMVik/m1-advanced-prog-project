@@ -62,6 +62,14 @@ bool GuiLayout::is_on_clickable_element(const Vector2f& point)
     });
 }
 
+bool GuiLayout::is_on_disable_element(const Vector2f& point)
+{
+    return std::ranges::any_of(visible_widgets(), [&point](const GuiWidget::SP& widget)
+    {
+        return widget->is_on_disable_element(point);
+    });
+}
+
 void GuiLayout::on_mouse_move(const Event::MouseMove& event)
 {
     for (const GuiWidget::SP& widget : visible_widgets())

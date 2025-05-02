@@ -104,6 +104,17 @@ bool GuiWidget::is_on_clickable_element(const Vector2f& point) const
     return false;
 }
 
+bool GuiWidget::is_on_disable_element(const Vector2f& point) const
+{
+    if (m_visible && m_disable && contains(point))
+        return true;
+
+    if (m_layout)
+        return m_layout->is_on_disable_element(point);
+
+    return false;
+}
+
 void GuiWidget::update()
 {
     if (!m_visible)

@@ -59,7 +59,7 @@ void GuiTextInput::update()
 
 void GuiTextInput::on_mouse_button_down(const Event::MouseButton& event)
 {
-    if (!m_visible)
+    if (!m_visible || m_disable)
         return;
 
     if (contains(event.position.cast<float>()))

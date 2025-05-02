@@ -14,7 +14,7 @@ class HexTile
 {
 public:
     HexTile() = default;
-    HexTile(int q, int r, int s, HexType type, const Entity::SP& entity, int player);
+    HexTile(int q, int r, int s, HexType type, Entity::SP entity, int player);
 
     [[nodiscard]] const Vector3i& get_position() const { return m_position; }
     [[nodiscard]] int q() const { return m_position.x; }
@@ -35,7 +35,7 @@ public:
     [[nodiscard]] bool is(const Vector3i& coords) const { return m_position == coords; }
     HexDecoration get_decoration() const;
     void set_position(const Vector3i& position) { m_position = position; }
-    void set_entity(const Entity::SP& entity);
+    void set_entity(Entity::SP entity);
     void set_type(HexType type);
     void set_player(int player);
     void set_fence(HexDirection direction, bool value);

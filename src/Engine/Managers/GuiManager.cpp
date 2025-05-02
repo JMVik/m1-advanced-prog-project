@@ -25,6 +25,11 @@ bool GuiManager::is_on_clickable_ui_element(const Vector2f& point) const
     return m_main_widget.is_on_clickable_element(point);
 }
 
+bool GuiManager::is_on_disable_ui_element(const Vector2f& point)
+{
+    return m_main_widget.is_on_disable_element(point);
+}
+
 void GuiManager::on_mouse_move(const Event::MouseMove& event)
 {
     m_main_widget.on_mouse_move(event);
