@@ -361,12 +361,12 @@ void GameManager::set_player_ui(PlayerInfoWidget::SP ui)
 void GameManager::end_turn()
 {
     HexContainer& hexes = m_map->get_map();
-    std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(m_index_player_playing);
+
+    // Reset the has_moved_in_turn for all units owned by the current player
+    std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(get_current_player_id());
     for (const HexTile::REF& hex_ref : hexes_own_by_player)
-    {
-        if (auto* unit = dynamic_cast<Unit*>(hex_ref.get().get_entity().get()))
+        if (const Unit::SP unit = std::dynamic_pointer_cast<Unit>(hex_ref.get().get_entity()))
             unit->has_moved_in_turn = false;
-    }
 
     m_index_player_playing = (m_index_player_playing + 1) % static_cast<int>(m_players.size());
     player_playing().money_per_turn = compute_player_earn();
