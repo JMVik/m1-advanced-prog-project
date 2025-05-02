@@ -17,7 +17,6 @@ void GameInteractionManager::set_player_ui(PlayerInfoWidget::SP player_ui)
 {
     m_player_ui = std::move(player_ui);
     m_player_ui->set_on_unit_selected_callback([this](const HexEntity unit_type) { handle_unit_selection(unit_type); });
-    //m_player_ui->set_end_turn_callback([this] { m_game_manager->end_turn(); });
 }
 
 void GameInteractionManager::on_mouse_button_down(const Event::MouseButton& event)
@@ -132,19 +131,19 @@ void GameInteractionManager::handle_unit_selection(const HexEntity entity_type)
     {
     case HexEntity::Villager:
         sprite_type = SpriteType::Villager;
-        temp_entity = std::make_shared<Villager>(m_game_manager->get_current_player());
+        temp_entity = std::make_shared<Villager>(m_game_manager->get_current_player_id());
         break;
     case HexEntity::Soldier:
         sprite_type = SpriteType::Soldier;
-        temp_entity = std::make_shared<Soldier>(m_game_manager->get_current_player());
+        temp_entity = std::make_shared<Soldier>(m_game_manager->get_current_player_id());
         break;
     case HexEntity::Knight:
         sprite_type = SpriteType::Knight;
-        temp_entity = std::make_shared<Knight>(m_game_manager->get_current_player());
+        temp_entity = std::make_shared<Knight>(m_game_manager->get_current_player_id());
         break;
     case HexEntity::Tower:
         sprite_type = SpriteType::Tower1;
-        temp_entity = std::make_shared<Tower>(m_game_manager->get_current_player());
+        temp_entity = std::make_shared<Tower>(m_game_manager->get_current_player_id());
         break;
     }
 

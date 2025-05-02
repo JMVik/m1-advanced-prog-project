@@ -89,6 +89,9 @@ namespace sprite_names
     inline const std::string ui_arrow_left_hovered = "UiArrowLeftHovered";
     inline const std::string ui_burger_menu = "UiBurgerMenu";
     inline const std::string ui_burger_menu_hovered = "UiBurgerMenuHovered";
+    inline const std::string ui_money_idle = "UiMoneyIdle";
+    inline const std::string ui_money_incoming = "UiMoneyIncoming";
+    inline const std::string ui_money_outgoing = "UiMoneyOutgoing";
 
     const std::string& from_sprite_type(SpriteType type);
     const std::string& from_hex_direction(HexDirection direction);
@@ -116,6 +119,29 @@ namespace constants
     inline constexpr float hex_map_move_velocity = 300.0f;
     inline constexpr float building_sprite_factor = 1.5f;
     inline constexpr float unit_sprite_factor = 1.0f;
+
+    inline constexpr int villager_level = 1;
+    inline constexpr int villager_price = 10;
+    inline constexpr int villager_cost_per_turn = 2;
+    inline constexpr int soldier_level = 2;
+    inline constexpr int soldier_price = 20;
+    inline constexpr int soldier_cost_per_turn = 6;
+    inline constexpr int knight_level = 3;
+    inline constexpr int knight_price = 40;
+    inline constexpr int knight_cost_per_turn = 18;
+    inline constexpr int tower_level = 2;
+    inline constexpr int tower_price = 20;
+    inline constexpr int tower_cost_per_turn = 2;
+    inline constexpr int castle_level = 1;
+    inline constexpr int castle_cost_per_turn = 2;
+
+    inline std::array player_colors
+    {
+        Color { 39 , 174, 96 , 255 },
+        Color { 156, 99 , 85 , 255 },
+        Color { 39 , 174, 134, 255 },
+        Color { 173, 174, 39 , 255 }
+    };
 
     float get_sprite_decoration_factor(SpriteType sprite);
 
@@ -148,7 +174,7 @@ namespace constants
           { sprite_names::fence_E,           { Recti {644, 146, 120, 140}, true  } },
     };
 
-    const std::unordered_map<std::string, std::pair<Recti, bool>> ui_sprite_rects = 
+    inline const std::unordered_map<std::string, std::pair<Recti, bool>> ui_sprite_rects = 
     {
         { sprite_names::ui_red_button_depth,        { Recti {0  , 0  , 192, 64 }, true } },
         { sprite_names::ui_red_button,              { Recti {192, 0  , 192, 64 }, true } },
@@ -174,7 +200,11 @@ namespace constants
         { sprite_names::ui_arrow_left_hovered,      { Recti {916, 288, 40 , 64 }, true } },
         { sprite_names::ui_burger_menu,             { Recti {772, 352, 72 , 64 }, true } },
         { sprite_names::ui_burger_menu_hovered,     { Recti {852, 352, 72 , 64 }, true } },
+        { sprite_names::ui_money_idle,              { Recti {704, 416, 96 , 112}, true } },
+        { sprite_names::ui_money_incoming,          { Recti {912, 416, 112, 112}, true } },
+        { sprite_names::ui_money_outgoing,          { Recti {800, 416, 112, 112}, true } },
     };
+    
 } // namespace constants
 
 #endif // KONKR_CONSTANTS_HPP

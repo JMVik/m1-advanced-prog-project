@@ -2,16 +2,17 @@
 #define KONKR_VILLAGER_HPP
 
 #include "Konkr/Models/Unit.hpp"
+#include "Konkr/Utils/Constants.hpp"
 
 class Villager final : public Unit
 {
 public:
-    explicit Villager(int player_id);
+    explicit Villager(const int player_id) : Unit(player_id) { }
 
     [[nodiscard]] HexEntity get_decoration() const override { return HexEntity::Villager; }
-    [[nodiscard]] int get_level() const override { return 1; }
-    [[nodiscard]] int get_price() const override { return 10; }
-    [[nodiscard]] int get_cost_per_turn() const override { return 2; }
+    [[nodiscard]] int get_level() const override { return constants::villager_level; }
+    [[nodiscard]] int get_price() const override { return constants::villager_price; }
+    [[nodiscard]] int get_cost_per_turn() const override { return constants::villager_cost_per_turn; }
 
     using SP = std::shared_ptr<Villager>;
 };

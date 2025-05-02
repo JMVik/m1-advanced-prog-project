@@ -26,7 +26,7 @@ PlayerInfoWidget::PlayerInfoWidget()
 
     // 2nd panel : Player information
     const GuiVerticalLayout::SP player_info_layout = std::make_shared<GuiVerticalLayout>();
-    player_info_layout->set_stretch({ 0.2f, 1.0f });
+    player_info_layout->set_stretch({ 0.25f, 1.0f });
     main_layout->add_layout(player_info_layout);
 
     const GuiAnchorLayout::SP name_layout = std::make_shared<GuiAnchorLayout>();
@@ -43,19 +43,39 @@ PlayerInfoWidget::PlayerInfoWidget()
     money_layout->set_padding_between_items({ 10, 0 });
     player_info_layout->add_layout(money_layout);
 
+    // 1st sub-panel : total money
+    const GuiHorizontalLayout::SP total_money_layout = std::make_shared<GuiHorizontalLayout>();
+    total_money_layout->set_stretch({ 0.5f, 1.0f });
+
+    const GuiImage::SP total_money_img = std::make_shared<GuiImage>();
+    total_money_img->set_image(ResourceManager::get_sprite(sprite_names::ui_money_idle));
+    total_money_img->set_stretch({ 0.2f, 0.75f });
+    total_money_layout->add_widget(total_money_img);
+
     m_total_money_label = std::make_shared<GuiText>();
     m_total_money_label->set_text("100");
-    m_total_money_label->set_stretch({ 0.45f, 1.0f });
-    money_layout->add_widget(m_total_money_label);
+    m_total_money_label->set_stretch({ 0.8f, 1.0f });
+    total_money_layout->add_widget(m_total_money_label);
+    money_layout->add_layout(total_money_layout);
+
+    // 2nd sub-panel : earned money
+    const GuiHorizontalLayout::SP earned_money_layout = std::make_shared<GuiHorizontalLayout>();
+    earned_money_layout->set_stretch({ 0.5f, 1.0f });
+
+    m_earned_money_img = std::make_shared<GuiImage>();
+    m_earned_money_img->set_image(ResourceManager::get_sprite(sprite_names::ui_money_incoming));
+    m_earned_money_img->set_stretch({ 0.2f, 0.75f });
+    earned_money_layout->add_widget(m_earned_money_img);
 
     m_earned_money_label = std::make_shared<GuiText>();
     m_earned_money_label->set_text("2");
-    m_earned_money_label->set_stretch({ 0.45f, 1.0f });
-    money_layout->add_widget(m_earned_money_label);
+    m_earned_money_label->set_stretch({ 0.8f, 1.0f });
+    earned_money_layout->add_widget(m_earned_money_label);
+    money_layout->add_layout(earned_money_layout);
 
     // 3rd panel : Unit picking
     const GuiHorizontalLayout::SP unit_layout = std::make_shared<GuiHorizontalLayout>();
-    unit_layout->set_stretch({ 0.6f, 1.0f });
+    unit_layout->set_stretch({ 0.55f, 1.0f });
     unit_layout->set_padding_between_items({ 10, 0 });
     main_layout->add_layout(unit_layout);
 
@@ -97,21 +117,31 @@ PlayerInfoWidget::PlayerInfoWidget()
     end_turn_layout->add_widget(end_turn_button, Horizontal::Center, Vertical::Center);
 }
 
-void PlayerInfoWidget::set_player_info(const PlayerInfoSettings& player_info)
+void PlayerInfoWidget::set_player_info(const Player& player, const std::vector<HexEntity>& not_buyable_entities)
 {
-    m_background_color = player_info.player->color;
+    m_background_color = player.color;
     m_background_color.a = 64;
 
-    m_name_label->set_text(player_info.player->name);
-    m_total_money_label->set_text(std::to_string(player_info.player->money));
-    m_earned_money_label->set_text(std::to_string(player_info.player->money_per_turn));
+    m_name_label->set_text(player.name, true);
+    m_total_money_label->set_text(std::to_string(player.money), true);
+    m_earned_money_label->set_text(std::to_string(player.money_per_turn), true);
+    if (player.money_per_turn < 0)
+    {
+        m_earned_money_img->set_image(ResourceManager::get_sprite(sprite_names::ui_money_outgoing));
+        m_earned_money_label->set_text_color(Color::Red);
+    }
+    else
+    {
+        m_earned_money_img->set_image(ResourceManager::get_sprite(sprite_names::ui_money_incoming));
+        m_earned_money_label->set_text_color(Color::Green);
+    }
 
     m_villager_button->set_disable(false);
     m_soldier_button->set_disable(false);
     m_knight_button->set_disable(false);
     m_tower_button->set_disable(false);
 
-    for (const HexEntity& entity : player_info.not_buyable_entities)
+    for (const HexEntity& entity : not_buyable_entities)
     {
         switch (entity)
         {

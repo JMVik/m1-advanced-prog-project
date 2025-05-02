@@ -4,6 +4,7 @@
 
 #include <queue>
 #include <utility>
+#include <unordered_set>
 
 #include "Engine/Utils/Random.hpp"
 #include "Engine/Utils/Utils.hpp"
@@ -28,14 +29,14 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& 
     HexContainer& hexes = m_map->get_map();
 
     // First, get all the hexes that the player owns.
-    std::vector<HexTile::REF> possibles_hex_moves = hexes.get_player_hexes(m_player_playing);
+    std::vector<HexTile::REF> possibles_hex_moves = hexes.get_player_hexes(get_current_player_id());
 
     // If the "from" hex has value, remove the hexes that are not reachable from the "from" hex.
     if (from.has_value())
     {
         std::erase_if(possibles_hex_moves, [this, &from](const HexTile::REF& hex_ref)
         {
-            return !path_exist_between(from.value().get(), hex_ref.get(), m_player_playing);
+            return !path_exist_between(from.value().get(), hex_ref.get(), get_current_player_id());
         });
     }
     // Else, we remove the hexes that are not reachable from at least one building own by the player
@@ -47,7 +48,7 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& 
         {
             return !std::ranges::any_of(buildings, [this, &hex_ref](const HexTile::REF& building_ref)
             {
-                return path_exist_between(building_ref.get(), hex_ref.get(), m_player_playing);
+                return path_exist_between(building_ref.get(), hex_ref.get(), get_current_player_id());
             });
         });
     }
@@ -67,7 +68,7 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& 
                 return false;
 
             // Neighbor is valid if it has an entity not own by the player and the entity is not stronger than the entity that is moving
-            if (neighbor.has_entity() && neighbor.get_player() != m_player_playing && moving_entity->get_level() <= neighbor.get_entity()->get_level())
+            if (neighbor.has_entity() && neighbor.get_player() != get_current_player_id() && moving_entity->get_level() <= neighbor.get_entity()->get_level())
                 return false;
 
             // Neighbor is valid if the safe level of the neighbor is not stronger than the entity that is moving
@@ -87,9 +88,9 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& 
     {
         const HexTile& hex = hex_ref.get();
         return
-            (hex.has_building() && hex.get_player() == m_player_playing) ||
-            (hex.has_entity() && !hex.has_building() && hex.get_player() == m_player_playing) ||
-            (moving_entity->is_building() && hex.get_player() != m_player_playing);
+            (hex.has_building() && hex.get_player() == get_current_player_id()) ||
+            (hex.has_entity() && !hex.has_building() && hex.get_player() == get_current_player_id()) ||
+            (moving_entity->is_building() && hex.get_player() != get_current_player_id());
     });
 
     return possibles_hex_moves;
@@ -101,18 +102,18 @@ void GameManager::move_decoration(HexTile& from, HexTile& to)
 
     //TODO: extract method ?
     HexContainer& hexes = m_map->get_map();
-    for (const Player::SP& player : m_players)
+    for (Player& player : m_players)
     {
-        if (!player->dead)
+        if (!player.dead)
         {
-            std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(player->id);
+            std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(player.id);
             if (hexes_own_by_player.empty())
-                player->dead = true;
+                player.dead = true;
         }
     }
 
     //le petit count_if ici qui simplifie les choses au lieu de ton caca la 
-    const int alive_players = static_cast<int>(std::ranges::count_if(m_players, [](const Player::SP& player) { return !player->dead; }));
+    const int alive_players = static_cast<int>(std::ranges::count_if(m_players, [](const Player& player) { return !player.dead; }));
     if (alive_players <= 1)
         logs::message("Ahahahahahah");
 
@@ -125,27 +126,33 @@ void GameManager::place_unit(HexTile& to, const HexEntity& entity_type)
     switch (entity_type)
     {
         case HexEntity::Villager:
-            entity = std::make_shared<Villager>(m_player_playing);
+            entity = std::make_shared<Villager>(get_current_player_id());
             break;
         case HexEntity::Soldier:
-            entity = std::make_shared<Soldier>(m_player_playing);
+            entity = std::make_shared<Soldier>(get_current_player_id());
             break;
         case HexEntity::Knight:
-            entity = std::make_shared<Knight>(m_player_playing);
+            entity = std::make_shared<Knight>(get_current_player_id());
             break;
         case HexEntity::Tower:
-            entity = std::make_shared<Tower>(m_player_playing);
+            entity = std::make_shared<Tower>(get_current_player_id());
             break;
     }
 
     apply_move_logic(entity, to);
-    get_player_by_id(m_player_playing)->money -= entity->get_price();
+    player_playing().money -= entity->get_price();
     update_player_ui();
 }
 
 void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const std::optional<HexTile::REF> from)
 {
-    to.set_player(m_player_playing);
+    // Ici tu peux te servir de std::dynamic_pointer_cast qui fonctionne directement sur des shared_ptr, je suis pas fan de faire
+    // des cast mais la on est trop proche du rendu pour chercher à faire autrement
+    const Unit::SP unit = std::dynamic_pointer_cast<Unit>(entity);
+    if (unit && to.get_player() != get_current_player_id())
+        unit->has_moved_in_turn = true;
+
+    to.set_player(get_current_player_id());
     to.set_entity(entity);
 
     if (from.has_value())
@@ -154,7 +161,7 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
     //const bool castle_captured = to.has_building() &&
     //                           to.get_entity() &&
     //                           dynamic_cast<Castle*>(to.get_entity().get()) != nullptr &&
-    //                           to.get_player() != m_player_playing;
+    //                           to.get_player() != get_current_player_id();
 
     //std::vector<HexTile::REF> territories_before_capture;
     //int previous_owner = -1;
@@ -164,11 +171,11 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
     //    territories_before_capture = hexes.get_player_hexes(previous_owner);
     //}
 
-    //if (auto* unit = dynamic_cast<Unit*>(entity.get()); unit && to.get_player() != m_player_playing)
+    //if (auto* unit = dynamic_cast<Unit*>(entity.get()); unit && to.get_player() != get_current_player_id())
     //    unit->has_moved_in_turn = true;
 
     //to.set_entity(entity);
-    //to.set_player(m_player_playing);
+    //to.set_player(get_current_player_id());
     //to.safe = false;
     //to.remove_fences();
 
@@ -200,7 +207,7 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
     //            }
     //        }
 
-    // Tu feras attention mais un territoire qui n'est à personne n'a pas un player à -1 mais à 0
+    // Tu feras attention mais un territoire qui n'est à personne n'a pas un player à -1 mais à 0 normalement
     //        // If not, the territory is unowned
     //        if (!has_path_to_castle) {
     //            territory_ref.get().set_player(-1);
@@ -209,12 +216,12 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
     //}
 
     compute_safe_level_and_fences();
-    get_player_by_id(m_player_playing)->money_per_turn = compute_earn();
+    player_playing().money_per_turn = compute_player_earn();
 }
 
 bool GameManager::can_move_decoration(const HexTile& hex) const
 {
-    return hex.has_movable_decoration() && hex.get_player() == m_player_playing;
+    return hex.has_movable_decoration() && hex.get_player() == get_current_player_id();
 }
 
 bool GameManager::path_exist_between(const HexTile& from, const HexTile& to, int player) const
@@ -331,44 +338,46 @@ void GameManager::start_game()
 
 void GameManager::update_player_ui()
 {
-    //TODO: qu'est-ce que c'est que ça laaaaaaaa avec tous ces magic numbers 
-    m_settings.player = get_player_by_id(m_player_playing);
+    std::vector<HexEntity> not_buyable_entities;
 
-    std::vector<HexEntity> entities;
-    if (m_settings.player.get()->money < 40)
-        entities.push_back(HexEntity::Knight);
-    if (m_settings.player.get()->money < 20)
-    {
-        entities.push_back(HexEntity::Soldier);
-        entities.push_back(HexEntity::Tower);
-    }
-    if (m_settings.player.get()->money < 10)
-        entities.push_back(HexEntity::Villager);
-    m_settings.not_buyable_entities = entities;
-    m_player_ui->set_player_info(m_settings);
+    if (player_playing().money < constants::knight_price)
+        not_buyable_entities.push_back(HexEntity::Knight);
+    if (player_playing().money < constants::soldier_price)
+        not_buyable_entities.push_back(HexEntity::Soldier);
+    if (player_playing().money < constants::tower_price)
+        not_buyable_entities.push_back(HexEntity::Tower);
+    if (player_playing().money < constants::villager_price)
+        not_buyable_entities.push_back(HexEntity::Villager);
+
+    m_player_ui->set_player_info(player_playing(), not_buyable_entities);
+}
+
+void GameManager::set_player_ui(PlayerInfoWidget::SP ui)
+{
+    m_player_ui = std::move(ui);
+    m_player_ui->set_end_turn_callback([this] { end_turn(); });
 }
 
 void GameManager::end_turn()
 {
     HexContainer& hexes = m_map->get_map();
-    std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(m_player_playing);
+    std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(m_index_player_playing);
     for (const HexTile::REF& hex_ref : hexes_own_by_player)
     {
         if (auto* unit = dynamic_cast<Unit*>(hex_ref.get().get_entity().get()))
             unit->has_moved_in_turn = false;
     }
 
-    m_player_playing = (m_player_playing % m_players.size()) + 1;
-    Player::SP next_player = get_player_by_id(m_player_playing);
-    next_player->money_per_turn = compute_earn();
-    next_player->money += next_player->money_per_turn;
+    m_index_player_playing = (m_index_player_playing + 1) % static_cast<int>(m_players.size());
+    player_playing().money_per_turn = compute_player_earn();
+    player_playing().money += player_playing().money_per_turn;
     update_player_ui();
 }
 
-int GameManager::compute_earn() const
+int GameManager::compute_player_earn() const
 {
     HexContainer& hexes = m_map->get_map();
-    std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(m_player_playing);
+    const std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(get_current_player_id());
 
     // Check all hexes own by current player if there is an entity in order to get total cost of the army
     int earn = static_cast<int>(hexes_own_by_player.size());
@@ -381,18 +390,39 @@ int GameManager::compute_earn() const
 
 void GameManager::setup_players()
 {
-    m_players.push_back(std::make_shared<Player>(1, "Player 1", Color(255, 0, 0, 255)));
-    m_players.push_back(std::make_shared<Player>(2, "Player 2", Color(0, 0, 255, 255)));
+    m_players.clear();
 
-    m_player_playing = 1; // m_players[random::next(0, static_cast<int>(m_players.size() - 1))]->id;
-    get_player_by_id(m_player_playing)->money_per_turn = compute_earn();
+    const int number_of_players = compute_number_of_player();
+    if (number_of_players > 4)
+    {
+        logs::error("Too many players, maximum is 4");
+        throw std::runtime_error("Too many players, maximum is 4");
+    }
+    if (number_of_players < 2)
+    {
+        logs::error("Not enough players, minimum is 2");
+        throw std::runtime_error("Not enough players, minimum is 2");
+    }
+    m_players.reserve(number_of_players);
+    for (int i = 0; i < number_of_players; i++)
+        m_players.emplace_back(i + 1, "Player " + std::to_string(i + 1), constants::player_colors[i]);
+
+    m_index_player_playing = 0;
+    player_playing().money_per_turn = compute_player_earn();
     update_player_ui();
 }
 
-Player::SP GameManager::get_player_by_id(const int id) const
+int GameManager::compute_number_of_player() const
 {
-    for (const Player::SP& player : m_players)
-        if (player->id == id)
-            return player;
-    return nullptr;
+    HexContainer& hexes = m_map->get_map();
+    const std::vector<HexTile::REF> city_halls = hexes.get_hexes_if([](const HexTile& hex) { return hex.get_decoration() == HexEntity::Castle; });
+
+    std::unordered_set<int> players;
+    for (const HexTile::REF& city_hall_ref : city_halls)
+    {
+        const int player_id = city_hall_ref.get().get_player();
+        if (player_id > 0)
+            players.insert(player_id);
+    }
+    return static_cast<int>(players.size());
 }

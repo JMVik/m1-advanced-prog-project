@@ -23,16 +23,26 @@ void GuiText::set_position(const Vector2f& position)
     compute_text_position();
 }
 
-void GuiText::set_text(std::string text)
+void GuiText::set_text(std::string text, const bool refresh_parent)
 {
     m_text = std::move(text);
     if (m_text.empty())
         m_text_texture = nullptr;
     else
     {
-        m_text_texture = ResourceManager::get_main_font()->create_text_texture(m_text, Color::White);
+        m_text_texture = ResourceManager::get_main_font()->create_text_texture(m_text, m_text_color);
         m_size = m_text_texture->get_size();
     }
+
+    if (refresh_parent && m_parent_layout)
+        m_parent_layout->update_layout();
+}
+
+void GuiText::set_text_color(const Color color)
+{
+    m_text_color = color;
+    if (m_text_texture)
+        m_text_texture = ResourceManager::get_main_font()->create_text_texture(m_text, m_text_color);
 }
 
 void GuiText::draw()

@@ -7,23 +7,24 @@
 #include "Konkr/Hex/HexEnums.hpp"
 #include "Konkr/Models/Player.hpp"
 
-struct PlayerInfoSettings
-{
-    Player::SP player;
-    std::vector<HexEntity> not_buyable_entities;
-};
-
 class PlayerInfoWidget final : public GuiPanel
 {
 public:
     PlayerInfoWidget();
 
-    void set_player_info(const PlayerInfoSettings& player_info);
+    /// <summary>
+    /// Set the player information on the ui widget. 
+    /// </summary>
+    void set_player_info(const Player& player, const std::vector<HexEntity>& not_buyable_entities);
 
     /// <summary>
     /// Set the callback for when a unit is selected i.e. when the user left-click on a unit button.
     /// </summary>
     void set_on_unit_selected_callback(std::function<void(HexEntity)> callback) { m_on_unit_selected_callback = std::move(callback); }
+
+    /// <summary>
+    /// Set the callback for when the user clicks on the end turn button.
+    /// </summary>
     void set_end_turn_callback(std::function<void()> callback) { m_end_turn_callback = std::move(callback); }
 
     void select_unit_type(HexEntity type) const;
@@ -35,6 +36,7 @@ private:
     GuiText::SP m_name_label;
     GuiText::SP m_total_money_label;
     GuiText::SP m_earned_money_label;
+    GuiImage::SP m_earned_money_img;
 
     std::function<void(HexEntity)> m_on_unit_selected_callback = nullptr;
     std::function<void()> m_end_turn_callback = nullptr;

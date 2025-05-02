@@ -6,7 +6,7 @@
 class Unit : public Entity
 {
 public:
-    explicit Unit(int player_id);
+    explicit Unit(const int player_id) : Entity(player_id) { }
 
     using SP = std::shared_ptr<Unit>;
 

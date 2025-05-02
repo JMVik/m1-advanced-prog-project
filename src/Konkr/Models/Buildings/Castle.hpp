@@ -2,15 +2,16 @@
 #define KONKR_CASTLE_HPP
 
 #include "Konkr/Models/Building.hpp"
+#include "Konkr/Utils/Constants.hpp"
 
 class Castle final : public Building
 {
 public:
-    explicit Castle(int player_id);
+    explicit Castle(const int player_id) : Building(player_id) { }
 
     [[nodiscard]] HexEntity get_decoration() const override { return HexEntity::Castle; }
-    [[nodiscard]] int get_level() const override { return 1; }
-    [[nodiscard]] int get_cost_per_turn() const override { return 2; }
+    [[nodiscard]] int get_level() const override { return constants::castle_level; }
+    [[nodiscard]] int get_cost_per_turn() const override { return constants::castle_cost_per_turn; }
 };
 
 #endif // KONKR_CASTLE_HPP

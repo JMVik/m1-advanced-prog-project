@@ -1,8 +1,6 @@
 #ifndef KONKR_GAME_MANAGER_HPP
 #define KONKR_GAME_MANAGER_HPP
 
-#include <utility>
-
 #include "Engine/Scenes/SceneObject.hpp"
 #include "Konkr/Hex/Map.hpp"
 #include "Konkr/Models/Player.hpp"
@@ -32,14 +30,15 @@ public:
 
     [[nodiscard]] bool can_move_decoration(const HexTile& hex) const;
 
-    [[nodiscard]] int get_current_player() const { return m_player_playing; }
-    void set_player_ui(PlayerInfoWidget::SP ui) { m_player_ui = std::move(ui); }
-
-    void end_turn();
+    [[nodiscard]] int get_current_player_id() const { return player_playing().id; }
+    void set_player_ui(PlayerInfoWidget::SP ui);
 
     using SP = std::shared_ptr<GameManager>;
 
 private:
+    [[nodiscard]] Player& player_playing() { return m_players[m_index_player_playing]; }
+    [[nodiscard]] const Player& player_playing() const { return m_players[m_index_player_playing]; }
+
     [[nodiscard]] bool path_exist_between(const HexTile& from, const HexTile& to, int player) const;
 
     /// <summary>
@@ -69,12 +68,30 @@ private:
     /// </summary>
     void apply_move_logic(const Entity::SP& entity, HexTile& to, std::optional<HexTile::REF> from = std::nullopt);
 
-    [[nodiscard]] int compute_earn() const;
-    
-    void start_game();
-    void update_player_ui();
+    /// <summary>
+    /// Search inside the map and count how many different players are present.
+    /// </summary>
+    [[nodiscard]] int compute_number_of_player() const;
+
+    /// <summary>
+    /// Create the player list and set the first player to play.
+    /// </summary>
     void setup_players();
-    [[nodiscard]] Player::SP get_player_by_id(int id) const;
+
+    /// <summary>
+    /// Send data to the player UI to update the information about the current player.
+    /// </summary>
+    void update_player_ui();
+
+    /// <summary>
+    /// Compute the money earned by the player at the end of the turn.
+    /// Each tile owned by the player will give him 1 money.
+    /// Each entity owned by the player will cost some money.
+    /// </summary>
+    [[nodiscard]] int compute_player_earn() const;
+
+    void start_game();
+    void end_turn();
 
     struct QueueItem
     {
@@ -89,9 +106,8 @@ private:
 
     Map::SP m_map;
     PlayerInfoWidget::SP m_player_ui;
-    std::vector<Player::SP> m_players;
-    PlayerInfoSettings m_settings;
-    int m_player_playing { -1 };
+    std::vector<Player> m_players;
+    int m_index_player_playing { -1 };
     int m_round_number{ 1 };
 };
 
