@@ -82,22 +82,30 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& 
     }
     possibles_hex_moves.insert(possibles_hex_moves.end(), hex_to_add.begin(), hex_to_add.end());
 
-    // Remove the hexes with buildings that the player own, the hexes with units that the player own and if the moving_entity is
-    // a building, remove the hexes that the player do not own.
+    // Remove the hexes with buildings that the player own, the hexes with units that the player own except same level units (for merge)
+    // and if the moving_entity is a building, remove the hexes that the player do not own.
     std::erase_if(possibles_hex_moves, [this, &moving_entity](const HexTile::REF& hex_ref) // TODO: Merge same level unit
     {
         const HexTile& hex = hex_ref.get();
         return
             (hex.has_building() && hex.get_player() == get_current_player_id()) ||
-            (hex.has_entity() && !hex.has_building() && hex.get_player() == get_current_player_id()) ||
+            (hex.has_entity() && !hex.has_building() && hex.get_player() == get_current_player_id() && !is_merge_possible(moving_entity, hex)) ||
             (moving_entity->is_building() && hex.get_player() != get_current_player_id());
     });
 
     return possibles_hex_moves;
 }
 
+// Il y a encore un problÃ¨me qui fait que la case "from" apparait comme possible sauf si le niveau de la troupe est "Knight" ou plus
+bool GameManager::is_merge_possible(const Entity::SP& moving_entity, const HexTile& hex) const {
+    return hex.get_entity()->get_level() == moving_entity->get_level()
+        && moving_entity->get_level() < constants::knight_level; // TODO: Ã  changer quand il y aura le hÃ©ros
+}
+
 void GameManager::move_decoration(HexTile& from, HexTile& to)
 {
+    if (from == to) return;
+
     apply_move_logic(from.get_entity(), to, from);
 
     //TODO: extract method ?
@@ -144,16 +152,32 @@ void GameManager::place_unit(HexTile& to, const HexEntity& entity_type)
     update_player_ui();
 }
 
+Entity::SP GameManager::check_and_apply_merge(const Entity::SP& entity, const HexTile &to) const {
+    Entity::SP merged_entity = nullptr;
+    if (to.has_entity() && !to.has_building() && !entity->is_building()
+        && to.get_player() == get_current_player_id() && to.get_entity()->get_level() == entity->get_level())
+    {
+        if (entity->get_level() == constants::villager_level)
+            merged_entity = std::make_shared<Soldier>(get_current_player_id());
+        if (entity->get_level() == constants::soldier_level)
+            merged_entity = std::make_shared<Knight>(get_current_player_id());
+    }
+
+    return merged_entity ? merged_entity : entity;
+}
+
 void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const std::optional<HexTile::REF> from)
 {
     // Ici tu peux te servir de std::dynamic_pointer_cast qui fonctionne directement sur des shared_ptr, je suis pas fan de faire
-    // des cast mais la on est trop proche du rendu pour chercher à faire autrement
+    // des cast mais la on est trop proche du rendu pour chercher ï¿½ faire autrement
     const Unit::SP unit = std::dynamic_pointer_cast<Unit>(entity);
     if (unit && to.get_player() != get_current_player_id())
         unit->has_moved_in_turn = true;
 
+    const Entity::SP final_entity = check_and_apply_merge(entity, to);
+
     to.set_player(get_current_player_id());
-    to.set_entity(entity);
+    to.set_entity(final_entity);
 
     if (from.has_value())
         from.value().get().set_entity(nullptr);
@@ -207,7 +231,7 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
     //            }
     //        }
 
-    // Tu feras attention mais un territoire qui n'est à personne n'a pas un player à -1 mais à 0 normalement
+    // Tu feras attention mais un territoire qui n'est ï¿½ personne n'a pas un player ï¿½ -1 mais ï¿½ 0 normalement
     //        // If not, the territory is unowned
     //        if (!has_path_to_castle) {
     //            territory_ref.get().set_player(-1);
@@ -269,8 +293,8 @@ void GameManager::compute_safe_level_and_fences() const
     reset_hexes_safety();
     compute_buildings_safety();
     compute_fences();
-    //TODO: compute unit safety pour les unités qui peuvent protéger jusqu'à un certain niveau :
-    // cf sujet :  une unité de puissance X rend inaccessible les cases adjacentes que son joueur contrôle à une unité adverse de puissance inférieure à X + 1
+    //TODO: compute unit safety pour les unitï¿½s qui peuvent protï¿½ger jusqu'ï¿½ un certain niveau :
+    // cf sujet :  une unitï¿½ de puissance X rend inaccessible les cases adjacentes que son joueur contrï¿½le ï¿½ une unitï¿½ adverse de puissance infï¿½rieure ï¿½ X + 1
 }
 
 void GameManager::reset_hexes_safety() const

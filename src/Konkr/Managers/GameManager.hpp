@@ -90,6 +90,10 @@ private:
     /// </summary>
     [[nodiscard]] int compute_player_earn() const;
 
+    Entity::SP check_and_apply_merge(const Entity::SP& entity, const HexTile &to) const;
+
+    bool is_merge_possible(const Entity::SP& moving_entity, const HexTile& hex) const;
+
     void start_game();
     void end_turn();
 
