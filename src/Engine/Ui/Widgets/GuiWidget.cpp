@@ -9,9 +9,9 @@ namespace
     Color get_next_debug_color()
     {
         return Color {
-            static_cast<std::uint8_t>(random::next(0, 255)),
-            static_cast<std::uint8_t>(random::next(0, 255)),
-            static_cast<std::uint8_t>(random::next(0, 255)),
+            static_cast<std::uint8_t>(engine_random::next(0, 255)),
+            static_cast<std::uint8_t>(engine_random::next(0, 255)),
+            static_cast<std::uint8_t>(engine_random::next(0, 255)),
             255
         };
     }
