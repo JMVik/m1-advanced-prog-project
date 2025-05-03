@@ -220,7 +220,7 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
 
     to.set_player(get_current_player_id());
     to.set_entity(final_entity);
-    
+
     player_playing().territories.insert(std::ref(to));
     if (previous_owner != 0 && previous_owner != get_current_player_id())
     {
@@ -421,7 +421,6 @@ void GameManager::start_game()
 {
     setup_players();
     m_round_number = 1;
-    init_players_active_territories();
 }
 
 void GameManager::update_player_ui()
@@ -492,8 +491,10 @@ void GameManager::setup_players()
     for (int i = 0; i < number_of_players; i++)
         m_players.emplace_back(i + 1, "Player " + std::to_string(i + 1), constants::player_colors[i]);
 
+    init_players_active_territories();
     m_index_player_playing = 0;
     player_playing().money_per_turn = compute_player_earn();
+    player_playing().money += player_playing().money_per_turn;
     update_player_ui();
 }
 
