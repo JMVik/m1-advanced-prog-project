@@ -44,19 +44,28 @@ namespace sprite_names
     inline const std::string tile1_decoration1 = "Tile1_Decoration1";
     inline const std::string tile1_decoration2 = "Tile1_Decoration2";
     inline const std::string tower1 = "Tower1";
+    inline const std::string tower1_darkened = "Tower1_Darkened";
     inline const std::string city_hall1 = "CityHall1";
     inline const std::string tile2 = "Tile2";
     inline const std::string tower2 = "Tower2";
+    inline const std::string tower2_darkened = "Tower2_Darkened";
     inline const std::string city_hall2 = "CityHall2";
     inline const std::string tile3 = "Tile3";
     inline const std::string tower3 = "Tower3";
+    inline const std::string tower3_darkened = "Tower3_Darkened";
     inline const std::string city_hall3 = "CityHall3";
     inline const std::string tile4 = "Tile4";
     inline const std::string tower4 = "Tower4";
+    inline const std::string tower4_darkened = "Tower4_Darkened";
     inline const std::string city_hall4 = "CityHall4";
     inline const std::string villager = "Villager";
+    inline const std::string villager_darkened = "Villager_Darkened";
     inline const std::string soldier = "Soldier";
+    inline const std::string soldier_darkened = "Soldier_Darkened";
     inline const std::string knight = "Knight";
+    inline const std::string knight_darkened = "Knight_Darkened";
+    inline const std::string hero = "Hero";
+    inline const std::string bandit = "Bandit";
     inline const std::string hightlighted = "Highlighted";
     inline const std::string fence_NW = "Fence_NW";
     inline const std::string fence_NE = "Fence_NE";
@@ -92,6 +101,7 @@ namespace sprite_names
     inline const std::string ui_money_idle = "UiMoneyIdle";
     inline const std::string ui_money_incoming = "UiMoneyIncoming";
     inline const std::string ui_money_outgoing = "UiMoneyOutgoing";
+    inline const std::string ui_green_cross = "UiGreenCross";
 
     const std::string& from_sprite_type(SpriteType type);
     const std::string& from_hex_direction(HexDirection direction);
@@ -151,20 +161,29 @@ namespace constants
           { sprite_names::tile1,             { Recti {4  , 2  , 120, 140}, false } },
           { sprite_names::tile1_decoration1, { Recti {132, 2  , 120, 140}, false } },
           { sprite_names::tile1_decoration2, { Recti {260, 2  , 120, 140}, false } },
-          { sprite_names::tower1,            { Recti {0  , 720, 48 , 84 }, true  } },
-          { sprite_names::city_hall1,        { Recti {0  , 816, 75 , 75 }, true  } },
+          { sprite_names::tower1,            { Recti {0  , 576, 48 , 84 }, true  } },
+          { sprite_names::tower1_darkened,   { Recti {192, 576, 48 , 84 }, true  } },
+          { sprite_names::city_hall1,        { Recti {0  , 672, 75 , 75 }, true  } },
           { sprite_names::tile2,             { Recti {4  , 146, 120, 140}, false } },
-          { sprite_names::tower2,            { Recti {48 , 720, 48 , 84 }, true  } },
-          { sprite_names::city_hall2,        { Recti {80 , 816, 75 , 75 }, true  } },
+          { sprite_names::tower2,            { Recti {48 , 576, 48 , 84 }, true  } },
+          { sprite_names::tower2_darkened,   { Recti {240, 576, 48 , 84 }, true  } },
+          { sprite_names::city_hall2,        { Recti {80 , 672, 75 , 75 }, true  } },
           { sprite_names::tile3,             { Recti {132, 146, 120, 140}, false } },
-          { sprite_names::tower3,            { Recti {96 , 720, 48 , 84 }, true  } },
-          { sprite_names::city_hall3,        { Recti {160, 816, 75 , 75 }, true  } },
+          { sprite_names::tower3,            { Recti {96 , 576, 48 , 84 }, true  } },
+          { sprite_names::tower3_darkened,   { Recti {240, 576, 48 , 84 }, true  } },
+          { sprite_names::city_hall3,        { Recti {160, 672, 75 , 75 }, true  } },
           { sprite_names::tile4,             { Recti {260, 146, 120, 140}, false } },
-          { sprite_names::tower4,            { Recti {144, 720, 48 , 84 }, true  } },
-          { sprite_names::city_hall4,        { Recti {240, 816, 75 , 75 }, true  } },
-          { sprite_names::villager,          { Recti {0  , 912, 64 , 80 }, true  } },
-          { sprite_names::soldier,           { Recti {80 , 912, 64 , 80 }, true  } },
-          { sprite_names::knight,            { Recti {160, 912, 80 , 80 }, true  } },
+          { sprite_names::tower4,            { Recti {144, 576, 48 , 84 }, true  } },
+          { sprite_names::tower4_darkened,   { Recti {336, 576, 48 , 84 }, true  } },
+          { sprite_names::city_hall4,        { Recti {240, 672, 75 , 75 }, true  } },
+          { sprite_names::villager,          { Recti {0  , 752, 64 , 80 }, true  } },
+          { sprite_names::villager_darkened, { Recti {0  , 832, 64 , 80 }, true  } },
+          { sprite_names::soldier,           { Recti {80 , 752, 64 , 80 }, true  } },
+          { sprite_names::soldier_darkened,  { Recti {80 , 832, 64 , 80 }, true  } },
+          { sprite_names::knight,            { Recti {160, 752, 80 , 80 }, true  } },
+          { sprite_names::knight_darkened,   { Recti {160, 832, 80 , 80 }, true  } },
+          { sprite_names::hero,              { Recti {256, 752, 76 , 80 }, true  } },
+          { sprite_names::bandit,            { Recti {352, 752, 75 , 80 }, true  } },
           { sprite_names::hightlighted,      { Recti {644, 354, 120, 140}, true  } },
           { sprite_names::fence_NW,          { Recti {388, 2  , 120, 140}, true  } },
           { sprite_names::fence_NE,          { Recti {516, 2  , 120, 140}, true  } },
@@ -203,6 +222,7 @@ namespace constants
         { sprite_names::ui_money_idle,              { Recti {704, 416, 96 , 112}, true } },
         { sprite_names::ui_money_incoming,          { Recti {912, 416, 112, 112}, true } },
         { sprite_names::ui_money_outgoing,          { Recti {800, 416, 112, 112}, true } },
+        { sprite_names::ui_green_cross,             { Recti {390, 134, 52 , 52 }, true } },
     };
     
 } // namespace constants
