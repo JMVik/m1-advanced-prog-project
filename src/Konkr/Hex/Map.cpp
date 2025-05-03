@@ -146,26 +146,28 @@ void Map::draw_hex(const HexTile& hex) const
         center_pixel.x - std::numbers::sqrt3_v<float> * m_hex_size / 2.0f,
         center_pixel.y - m_hex_size
     };
-    const Vector2f size {
+    const Vector2f hex_size {
         std::ceil(std::numbers::sqrt3_v<float> * m_hex_size),
         std::ceil(2.0f * m_hex_size)
     };
     const Texture::SP& sprite_tile = hex.get_sprite_tile();
-    sprite_tile->draw(pixel_top_left, size);
+    sprite_tile->draw(pixel_top_left, hex_size);
     if (hex.has_foreground())
     {
         const Texture::SP& sprite_decoration = hex.get_sprite_decoration();
         const Vector2f decoration_size = get_decoration_size(hex.get_sprite_decoration(), hex.get_sprite_type_decoration());
-        const Vector2f decoration_top_left = center_pixel - decoration_size / 2.0f;
+        Vector2f decoration_top_left = center_pixel - decoration_size / 2.0f;
+        if (hex.get_entity()->bouncing)
+            decoration_top_left.y -= hex.get_entity()->bounce_offset;
         sprite_decoration->draw(decoration_top_left, decoration_size);
     }
     if (hex.highlighted)
     {
         const Texture::SP& sprite_highlighted = ResourceManager::get_sprite(sprite_names::hightlighted);
-        sprite_highlighted->draw(pixel_top_left, size);
+        sprite_highlighted->draw(pixel_top_left, hex_size);
     }
     for (const Texture::SP& sprite : hex.get_fence_sprites())
-        sprite->draw(pixel_top_left, size);
+        sprite->draw(pixel_top_left, hex_size);
 }
 
 void Map::clear()

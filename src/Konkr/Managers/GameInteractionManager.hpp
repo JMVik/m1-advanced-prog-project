@@ -16,6 +16,7 @@ public:
     void on_mouse_button_up(const Event::MouseButton& event) override;
     void on_mouse_move(const Event::MouseMove& event) override;
     void draw() override;
+    void update() override;
 
     void set_player_ui(PlayerInfoWidget::SP player_ui);
 
@@ -25,6 +26,8 @@ private:
     void on_left_mouse_button_down(const Event::MouseButton& event);
     void on_left_mouse_button_up(const Event::MouseButton& event);
     void on_right_mouse_button_up(const Event::MouseButton&);
+
+    void end_turn_callback();
 
     /// <summary>
     /// Is the callback method called when the user left-click on a unit button on the UI.
@@ -40,6 +43,7 @@ private:
     std::vector<HexTile::REF> m_possible_hex_moves;
     bool dragging = false;
     HexEntity m_selected_entity_type = HexEntity::None;
+    std::vector<Entity::SP> m_player_units;
 };
 
 #endif // KONKR_GAME_UI_HPP

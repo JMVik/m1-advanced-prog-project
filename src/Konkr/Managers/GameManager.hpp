@@ -32,6 +32,7 @@ public:
 
     [[nodiscard]] int get_current_player_id() const { return player_playing().id; }
     void set_player_ui(PlayerInfoWidget::SP ui);
+    void set_end_turn_callback(std::function<void()> callback) { m_end_turn_callback = std::move(callback); }
 
     using SP = std::shared_ptr<GameManager>;
 
@@ -115,7 +116,7 @@ private:
     /// <summary>
     /// Check if the player has at least one castle left.
     /// </summary>
-    void check_player_dead(int player_id);
+    [[nodiscard]] bool check_player_dead(int player_id) const;
 
     /// <summary>
     /// Basic condition to check if a merge is possible.
@@ -163,6 +164,7 @@ private:
     int m_index_player_playing { -1 };
     int m_round_number{ 1 };
     int m_number_of_turn{ 0 };
+    std::function<void()> m_end_turn_callback = nullptr;
 };
 
 #endif // KONKR_GAME_MANAGER_HPP

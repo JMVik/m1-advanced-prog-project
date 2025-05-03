@@ -30,10 +30,15 @@ public:
     HexTile::REF add_hex(const HexTile& hex);
     void remove_hex(const Vector3i& pos);
     std::optional<HexTile::REF> get_neighbor(const HexTile& from, HexDirection direction);
-    std::vector<HexTile::REF> get_player_hexes(int player);
     std::vector<HexTile::REF> get_neighbors(const HexTile& from);
+    std::vector<HexTile::REF> get_player_hexes(int player);
+    std::vector<HexTile::REF> get_player_castles(int player);
+    std::vector<HexTile::REF> get_decoration_hexes(HexEntity decoration);
+    std::vector<HexTile::REF> get_castles();
+    std::vector<Entity::SP> get_player_units_entities(int player);
     template<std::predicate<HexTile&> Pred> std::vector<HexTile::REF> get_neighbors_if(const HexTile& from, Pred pred);
     template<std::predicate<HexTile&> Pred> std::vector<HexTile::REF> get_hexes_if(Pred pred);
+    template<std::predicate<HexTile&> Pred> int count_if(Pred pred) const;
 
     [[nodiscard]] auto contains(const Vector3i& pos) const -> decltype(m_hex_map.contains(pos)) { return m_hex_map.contains(pos); }
     auto at(const Vector3i& pos) -> decltype(m_hex_map.at(pos)) { return m_hex_map.at(pos); }

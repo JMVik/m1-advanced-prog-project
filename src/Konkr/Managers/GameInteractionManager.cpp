@@ -2,6 +2,7 @@
 
 #include "Engine/Graphics/Cursor.hpp"
 #include "Engine/Managers/ResourceManager.hpp"
+#include "Engine/Managers/TimeManager.hpp"
 #include "Engine/Utils/Logs.hpp"
 #include "Engine/Utils/Utils.hpp"
 #include "Konkr/Models/Buildings/Tower.hpp"
@@ -11,7 +12,9 @@
 
 GameInteractionManager::GameInteractionManager(Map::SP map, GameManager::SP game_manager)
     : m_map(std::move(map)), m_game_manager(std::move(game_manager))
-{ }
+{
+    m_game_manager->set_end_turn_callback([this] { end_turn_callback(); });
+}
 
 void GameInteractionManager::set_player_ui(PlayerInfoWidget::SP player_ui)
 {
@@ -49,6 +52,18 @@ void GameInteractionManager::draw()
 {
     if (m_decoration_moving_sprite)
         m_decoration_moving_sprite->draw();
+}
+
+void GameInteractionManager::update()
+{
+    for (const Entity::SP& unit : m_player_units)
+    {
+        if (unit->bouncing)
+        {
+            unit->bounce_accumulator += TimeManager::get_delta_time();
+            unit->bounce_offset = std::abs(std::sin(unit->bounce_accumulator * constants::bounce_speed) * constants::bounce_amplitude);
+        }
+    }            
 }
 
 void GameInteractionManager::on_left_mouse_button_down(const Event::MouseButton& event)
@@ -96,7 +111,11 @@ void GameInteractionManager::on_left_mouse_button_up(const Event::MouseButton& e
     // We can move an entity from one hex to another if the "to" hex is in the list of possible hex moves
     m_to_hex = m_map->get_hex_by_screen_coords(event.position);
     if (m_to_hex.has_value() && engine_utils::contains(m_possible_hex_moves, [this](const HexTile::REF& hex_ref) { return m_to_hex.value().get() == hex_ref.get(); }))
+    {
         m_game_manager->move_decoration(m_from_hex.value().get(), m_to_hex.value().get());
+        if (Unit::SP unit = std::dynamic_pointer_cast<Unit>(m_to_hex.value().get().get_entity()); unit->has_moved_in_turn)
+            unit->bouncing = false;
+    }
 
     m_from_hex.value().get().disable_decoration = false;
     m_decoration_moving_sprite = nullptr;
@@ -114,6 +133,21 @@ void GameInteractionManager::on_right_mouse_button_up(const Event::MouseButton&)
         for (HexTile::REF& hex_ref : m_possible_hex_moves)
             hex_ref.get().highlighted = false;
     }
+}
+
+void GameInteractionManager::end_turn_callback()
+{
+    HexContainer& hexes = m_map->get_map();
+
+    for (const Entity::SP& unit : m_player_units)
+    {
+        unit->bouncing = false;
+        unit->bounce_accumulator = 0.0f;
+    }
+    
+    m_player_units = hexes.get_player_units_entities(m_game_manager->get_current_player_id());
+    for (const Entity::SP& unit : m_player_units)
+        unit->bouncing = true;
 }
 
 void GameInteractionManager::handle_unit_selection(const HexEntity entity_type)

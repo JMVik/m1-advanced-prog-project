@@ -102,24 +102,24 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& 
     return possibles_hex_moves;
 }
 
-bool GameManager::is_merge_possible(const Entity::SP& moving_entity, const HexTile& hex) {
-    return hex.get_entity()->get_level() == moving_entity->get_level()
-        && moving_entity->get_level() < constants::hero_level;
+bool GameManager::is_merge_possible(const Entity::SP& moving_entity, const HexTile& hex)
+{
+    return hex.get_entity()->get_level() == moving_entity->get_level() && moving_entity->get_level() < constants::hero_level;
 }
 
 Player& GameManager::get_player_by_id(int id)
 {
     for (Player& player : m_players)
-    {
-        if (player.id == id) return player;
-    }
+        if (player.id == id) 
+            return player;
     logs::error("Error: No player with id {} found", id);
     throw std::runtime_error("Error: No player with this id found");
 }
 
 void GameManager::move_decoration(HexTile& from, HexTile& to)
 {
-    if (from == to) return;
+    if (from == to) 
+        return;
     apply_move_logic(from.get_entity(), to, from);
     update_player_ui();
 }
@@ -148,7 +148,8 @@ void GameManager::place_unit(HexTile& to, const HexEntity& entity_type)
     update_player_ui();
 }
 
-Entity::SP GameManager::check_and_apply_merge(const Entity::SP& entity, const HexTile &to) const {
+Entity::SP GameManager::check_and_apply_merge(const Entity::SP& entity, const HexTile &to) const
+{
     Entity::SP merged_entity = nullptr;
     if (to.has_entity() && !to.has_building() && !entity->is_building()
         && to.get_player() == get_current_player_id() && to.get_entity()->get_level() == entity->get_level())
@@ -164,12 +165,13 @@ Entity::SP GameManager::check_and_apply_merge(const Entity::SP& entity, const He
     return merged_entity ? merged_entity : entity;
 }
 
-void GameManager::check_cut_territory(int previous_owner) {
+void GameManager::check_cut_territory(int previous_owner)
+{
     if (previous_owner == 0)
         return;
 
     HexContainer& hexes = m_map->get_map();
-    const std::vector<HexTile::REF> hexes_of_previous_player_with_castle = hexes.get_hexes_if([previous_owner](const HexTile& hex) { return hex.get_player() == previous_owner && hex.get_decoration() == HexEntity::Castle; });
+    const std::vector<HexTile::REF> hexes_of_previous_player_with_castle = hexes.get_player_castles(previous_owner);
     std::vector<HexTile::REF> hexes_to_remove;
     for (const HexTile::REF& hex_ref : get_player_by_id(previous_owner).territories)
     {
@@ -185,28 +187,21 @@ void GameManager::check_cut_territory(int previous_owner) {
         if (!has_path_to_castle)
         {
             if (hex_ref.get().has_entity() && !hex_ref.get().has_building())
-            {
                 hex_ref.get().set_entity(std::make_shared<Bandit>(0));
-            }
             else
-            {
                 hex_ref.get().set_entity(nullptr);
-            }
             hex_ref.get().set_player(0);
             hexes_to_remove.push_back(hex_ref);
         }
     }
     for (const HexTile::REF& hex_ref : hexes_to_remove)
-    {
         get_player_by_id(previous_owner).territories.erase(hex_ref);
-    }
 }
 
-void GameManager::check_player_dead(int player_id) {
-    HexContainer& hexes = m_map->get_map();
-    const std::vector<HexTile::REF> hexes_with_castle_of_player = hexes.get_hexes_if([player_id](const HexTile::REF& hex_ref){ return hex_ref.get().get_player() == player_id; });
-    if (hexes_with_castle_of_player.size() == 0)
-        get_player_by_id(player_id).dead = true;
+bool GameManager::check_player_dead(int player_id) const
+{
+    const HexContainer& hexes = m_map->get_map();
+    return hexes.count_if([player_id](const HexTile& hex) { return hex.get_player() == player_id && hex.get_decoration() == HexEntity::Castle; }) == 0;
 }
 
 void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const std::optional<HexTile::REF> from)
@@ -224,15 +219,13 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
 
     player_playing().territories.insert(std::ref(to));
     if (previous_owner != 0 && previous_owner != get_current_player_id())
-    {
         get_player_by_id(previous_owner).territories.erase(to);
-    }
 
     if (from.has_value())
         from.value().get().set_entity(nullptr);
 
-    if (previous_entity == HexEntity::Castle)
-        check_player_dead(previous_owner);
+    if (previous_entity == HexEntity::Castle && check_player_dead(previous_owner))
+        get_player_by_id(previous_owner).dead = true;
 
     check_cut_territory(previous_owner);
 
@@ -267,10 +260,7 @@ bool GameManager::path_exist_between(const HexTile& from, const HexTile& to, int
         if (current == to)
             return true;
 
-        std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(current, [this, player](const HexTile& hex)
-        {
-            return hex.get_player() == player;
-        });
+        const std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(current, [this, player](const HexTile& hex) { return hex.get_player() == player; });
         for (const HexTile::REF& next_ref : neighbors)
         {
             HexTile& next = next_ref.get();
@@ -321,14 +311,12 @@ void GameManager::compute_entities_safety() const
     {
         std::vector<HexTile::REF> neighbors_of_same_player = hexes.get_neighbors_if(hex_with_entity_ref.get(), [&hex_with_entity_ref](const HexTile& neighbor)
         {
-            if (neighbor.get_player() != hex_with_entity_ref.get().get_player())
-                return false;
-
-            return true;
+            return neighbor.get_player() == hex_with_entity_ref.get().get_player();
         });
         for (const HexTile::REF& neighbor_ref : neighbors_of_same_player)
         {
-            if (hex_with_entity_ref.get().has_building()) neighbor_ref.get().safe = true;
+            if (hex_with_entity_ref.get().has_building()) 
+                neighbor_ref.get().safe = true;
             neighbor_ref.get().safe_level = std::max(neighbor_ref.get().safe_level, hex_with_entity_ref.get().get_entity()->get_level());
         }
     }
@@ -351,34 +339,38 @@ void GameManager::compute_fences() const
     }
 }
 
-void GameManager::insert_territories_linked_to_castle(Player &player) const {
+void GameManager::insert_territories_linked_to_castle(Player &player) const
+{
     HexContainer& hexes = m_map->get_map();
-    for (const HexTile::REF& hex_ref : hexes.get_hexes_if([player](const HexTile& hex) { return hex.get_player() == player.id; }))
+    const std::vector<HexTile::REF> castles_of_player = hexes.get_player_castles(player.id);
+    for (const HexTile::REF& hex_ref : hexes.get_player_hexes(player.id))
     {
         bool has_path_to_castle = false;
-        for (const HexTile::REF& castle_ref : hexes.get_hexes_if([hex_ref](const HexTile& castle) { return castle.get_decoration() == HexEntity::Castle && castle.get_player() == hex_ref.get().get_player(); }))
+        for (const HexTile::REF& castle_ref : castles_of_player)
         {
-            if (path_exist_between(hex_ref, castle_ref, hex_ref.get().get_player()))
+            if (path_exist_between(hex_ref, castle_ref, player.id))
             {
                 has_path_to_castle = true;
                 break;
             }
         }
-        if (has_path_to_castle) player.territories.insert(hex_ref);
+        if (has_path_to_castle) 
+            player.territories.insert(hex_ref);
     }
 }
 
-void GameManager::init_players_active_territories() {
+void GameManager::init_players_active_territories()
+{
     for (Player& player : m_players)
-    {
         insert_territories_linked_to_castle(player);
-    }
 }
 
 void GameManager::start_game()
 {
     setup_players();
     m_round_number = 1;
+    if (m_end_turn_callback)
+        m_end_turn_callback();
 }
 
 void GameManager::update_player_ui()
@@ -403,7 +395,8 @@ void GameManager::set_player_ui(PlayerInfoWidget::SP ui)
     m_player_ui->set_end_turn_callback([this] { end_turn(); });
 }
 
-void GameManager::check_if_player_can_afford_units_salary() {
+void GameManager::check_if_player_can_afford_units_salary()
+{
     HexContainer& hexes = m_map->get_map();
     for (Player& player: m_players)
     {
@@ -415,42 +408,41 @@ void GameManager::check_if_player_can_afford_units_salary() {
         {
             player.money = 0;
             for (HexTile::REF& hex_ref : hexes.get_hexes_if([player](const HexTile::REF hex){ return hex.get().get_player() == player.id && hex.get().has_entity() && !hex.get().has_building(); }))
-            {
                 hex_ref.get().set_entity(std::make_shared<Bandit>(0));
-            }
         }
     }
     compute_safe_level_and_fences();
 }
 
-void GameManager::reset_units_state_of_current_player() const {
+void GameManager::reset_units_state_of_current_player() const
+{
     HexContainer& hexes = m_map->get_map();
     // Reset the has_moved_in_turn for all units owned by the current player
-    std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(get_current_player_id());
-    for (const HexTile::REF& hex_ref : hexes_own_by_player)
+    for (const HexTile::REF& hex_ref : hexes.get_player_hexes(get_current_player_id()))
         if (const Unit::SP unit = std::dynamic_pointer_cast<Unit>(hex_ref.get().get_entity()))
             unit->has_moved_in_turn = false;
 }
 
-void GameManager::move_bandit_if_new_round() {
+void GameManager::move_bandit_if_new_round()
+{
     m_number_of_turn++;
-    if (m_number_of_turn % m_players.size() == 0)
+    if (m_number_of_turn % m_players.size() != 0)
+        return;
+
+    m_round_number++;
+    m_number_of_turn = 0;
+    HexContainer& hexes = m_map->get_map();
+    for (HexTile::REF& hex_ref : hexes.get_decoration_hexes(HexEntity::Bandit))
     {
-        m_round_number++;
-        m_number_of_turn = 0;
-        HexContainer& hexes = m_map->get_map();
-        for (HexTile::REF& hex_ref : hexes.get_hexes_if([](const HexTile::REF& hex){ return hex.get().get_decoration() == HexEntity::Bandit; }))
+        std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(hex_ref, [](const HexTile::REF& hex)
         {
-            std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(hex_ref, [](const HexTile::REF& hex)
-            {
-                return hex.get().get_type() == HexType::Territory && !hex.get().has_entity() && hex.get().safe_level == constants::bandit_level;
-            });
-            if (neighbors.empty())
-                continue;
-            HexTile::REF& to = neighbors[engine_random::next(0, static_cast<int>(neighbors.size() - 1))];
-            to.get().set_entity(hex_ref.get().get_entity());
-            hex_ref.get().set_entity(nullptr);
-        }
+            return hex.get().get_type() == HexType::Territory && !hex.get().has_entity() && hex.get().safe_level == constants::bandit_level;
+        });
+        if (neighbors.empty())
+            continue;
+        HexTile::REF& to = neighbors[engine_random::next(0, static_cast<int>(neighbors.size() - 1))];
+        to.get().set_entity(hex_ref.get().get_entity());
+        hex_ref.get().set_entity(nullptr);
     }
 }
 
@@ -461,14 +453,15 @@ void GameManager::end_turn()
     reset_units_state_of_current_player();
 
     do
-    {
         m_index_player_playing = (m_index_player_playing + 1) % static_cast<int>(m_players.size());
-    }
     while (player_playing().dead);
 
     player_playing().money_per_turn = compute_player_earn();
     player_playing().money = std::max(0, player_playing().money + player_playing().money_per_turn);
     update_player_ui();
+
+    if (m_end_turn_callback)
+        m_end_turn_callback();
 }
 
 int GameManager::compute_player_earn() const
@@ -513,10 +506,9 @@ void GameManager::setup_players()
 int GameManager::compute_number_of_player() const
 {
     HexContainer& hexes = m_map->get_map();
-    const std::vector<HexTile::REF> city_halls = hexes.get_hexes_if([](const HexTile& hex) { return hex.get_decoration() == HexEntity::Castle; });
 
     std::unordered_set<int> players;
-    for (const HexTile::REF& city_hall_ref : city_halls)
+    for (const HexTile::REF& city_hall_ref : hexes.get_castles())
     {
         const int player_id = city_hall_ref.get().get_player();
         if (player_id > 0)

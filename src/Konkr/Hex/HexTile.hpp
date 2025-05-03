@@ -32,6 +32,7 @@ public:
     [[nodiscard]] std::vector<Texture::SP> get_fence_sprites() const;
     [[nodiscard]] bool has_foreground() const;
     [[nodiscard]] bool has_building() const;
+    [[nodiscard]] bool has_unit() const;
     [[nodiscard]] bool is(const Vector3i& coords) const { return m_position == coords; }
     [[nodiscard]] HexEntity get_decoration() const;
     void set_position(const Vector3i& position) { m_position = position; }

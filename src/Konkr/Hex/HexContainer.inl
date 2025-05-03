@@ -22,9 +22,17 @@ std::vector<HexTile::REF> HexContainer::get_hexes_if(Pred pred)
 {
     std::vector<HexTile::REF> hexes;
     for (HexTile& hex : m_hex_map | std::views::values)
-    {
         if (pred(hex))
             hexes.push_back(std::ref(hex));
-    }
     return hexes;
+}
+
+template <std::predicate<HexTile&> Pred>
+int HexContainer::count_if(Pred pred) const
+{
+    int count = 0;
+    for (const HexTile& hex : m_hex_map | std::views::values)
+        if (pred(hex))
+            ++count;
+    return count;
 }

@@ -1,7 +1,6 @@
 #ifndef KONKR_ENTITY_HPP
 #define KONKR_ENTITY_HPP
 
-#include "Engine/Graphics/Texture.hpp"
 #include "Konkr/Hex/HexEnums.hpp"
 
 class Entity
@@ -24,6 +23,10 @@ public:
     [[nodiscard]] virtual int get_cost_per_turn() const = 0;
 
     int player_id;
+
+    bool bouncing = false;
+    float bounce_offset = 0.0f;
+    float bounce_accumulator = 0.0f;
 };
 
 #endif // KONKR_ENTITY_HPP

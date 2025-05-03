@@ -47,6 +47,11 @@ bool HexTile::has_building() const
     return has_entity() && m_entity->is_building();
 }
 
+bool HexTile::has_unit() const
+{
+    return has_entity() && !m_entity->is_building();
+}
+
 int HexTile::distance(const HexTile& from, const HexTile& to)
 {
     return std::abs(from.q() - to.q()) + std::abs(from.r() - to.r()) + std::abs(from.s() - to.s());

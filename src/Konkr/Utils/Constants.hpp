@@ -132,6 +132,9 @@ namespace constants
     inline constexpr float building_sprite_factor = 1.5f;
     inline constexpr float unit_sprite_factor = 1.0f;
 
+    inline constexpr float bounce_speed = 5.0f;
+    inline constexpr float bounce_amplitude = 15.0f;
+
     inline constexpr int default_cost_per_turn = 0;
     inline constexpr int bandit_level = 0;
     inline constexpr int villager_level = 1;
@@ -230,7 +233,6 @@ namespace constants
         { sprite_names::ui_money_outgoing,          { Recti {800, 416, 112, 112}, true } },
         { sprite_names::ui_green_cross,             { Recti {390, 134, 52 , 52 }, true } },
     };
-    
 } // namespace constants
 
 #endif // KONKR_CONSTANTS_HPP
