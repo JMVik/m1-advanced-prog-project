@@ -33,6 +33,16 @@ public:
     using SP = std::shared_ptr<PlayerInfoWidget>;
 
 private:
+    /// <summary>
+    /// Reset the "unit" buttons i.e. the buttons to buy units, set them not disabled and set the correct texture.
+    /// </summary>
+    void reset_unit_buttons(const Player& player) const;
+
+    /// <summary>
+    /// For every unit that the user can't buy set the button to disabled and set the correct texture.
+    /// </summary>
+    void update_buyable_entities_button(const Player& player, const std::vector<HexEntity>& not_buyable_entities) const;
+
     GuiText::SP m_name_label;
     GuiText::SP m_total_money_label;
     GuiText::SP m_earned_money_label;

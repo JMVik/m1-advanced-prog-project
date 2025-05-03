@@ -98,7 +98,7 @@ PlayerInfoWidget::PlayerInfoWidget()
     unit_layout->add_widget(m_knight_button);
 
     m_tower_button = std::make_shared<GuiButton>();
-    m_tower_button->set_stretch({ 0.075f, 0.8f });
+    m_tower_button->set_stretch({ 0.05f, 0.8f });
     m_tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower1));
     m_tower_button->set_on_click_callback([this] { select_unit_type(HexEntity::Tower); });
     unit_layout->add_widget(m_tower_button);
@@ -120,7 +120,7 @@ PlayerInfoWidget::PlayerInfoWidget()
 void PlayerInfoWidget::set_player_info(const Player& player, const std::vector<HexEntity>& not_buyable_entities)
 {
     m_background_color = player.color;
-    m_background_color.a = 64;
+    m_background_color.a = 128;
 
     m_name_label->set_text(player.name, true);
     m_total_money_label->set_text(std::to_string(player.money), true);
@@ -136,29 +136,8 @@ void PlayerInfoWidget::set_player_info(const Player& player, const std::vector<H
         m_earned_money_label->set_text_color(Color::Green);
     }
 
-    m_villager_button->set_disable(false);
-    m_soldier_button->set_disable(false);
-    m_knight_button->set_disable(false);
-    m_tower_button->set_disable(false);
-
-    for (const HexEntity& entity : not_buyable_entities)
-    {
-        switch (entity)
-        {
-            case HexEntity::Villager:
-                m_villager_button->set_disable(true);
-                break;
-            case HexEntity::Soldier:
-                m_soldier_button->set_disable(true);
-                break;
-            case HexEntity::Knight:
-                m_knight_button->set_disable(true);
-                break;
-            case HexEntity::Tower:
-                m_tower_button->set_disable(true);
-                break;
-        }
-    }
+    reset_unit_buttons(player);
+    update_buyable_entities_button(player, not_buyable_entities);
 }
 
 void PlayerInfoWidget::select_unit_type(const HexEntity type) const
@@ -171,4 +150,70 @@ void PlayerInfoWidget::send_end_turn_callback() const
 {
     if (m_end_turn_callback)
         m_end_turn_callback();
+}
+
+void PlayerInfoWidget::reset_unit_buttons(const Player& player) const
+{
+    m_villager_button->set_disable(false);
+    m_villager_button->set_background_texture(ResourceManager::get_sprite(sprite_names::villager));
+    m_soldier_button->set_disable(false);
+    m_soldier_button->set_background_texture(ResourceManager::get_sprite(sprite_names::soldier));
+    m_knight_button->set_disable(false);
+    m_knight_button->set_background_texture(ResourceManager::get_sprite(sprite_names::knight));
+    m_tower_button->set_disable(false);
+    switch (player.id)
+    {
+    case 1:
+        m_tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower1));
+        break;
+    case 2:
+        m_tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower2));
+        break;
+    case 3:
+        m_tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower3));
+        break;
+    case 4:
+        m_tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower4));
+        break;
+    }
+}
+
+void PlayerInfoWidget::update_buyable_entities_button(const Player& player, const std::vector<HexEntity>& not_buyable_entities) const
+{
+    for (const HexEntity& entity : not_buyable_entities)
+    {
+        switch (entity)
+        {
+        case HexEntity::Villager:
+            m_villager_button->set_disable(true);
+            m_villager_button->set_background_texture(ResourceManager::get_sprite(sprite_names::villager_darkened));
+            break;
+        case HexEntity::Soldier:
+            m_soldier_button->set_disable(true);
+            m_soldier_button->set_background_texture(ResourceManager::get_sprite(sprite_names::soldier_darkened));
+            break;
+        case HexEntity::Knight:
+            m_knight_button->set_disable(true);
+            m_knight_button->set_background_texture(ResourceManager::get_sprite(sprite_names::knight_darkened));
+            break;
+        case HexEntity::Tower:
+            m_tower_button->set_disable(true);
+            switch (player.id)
+            {
+            case 1:
+                m_tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower1_darkened));
+                break;
+            case 2:
+                m_tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower2_darkened));
+                break;
+            case 3:
+                m_tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower3_darkened));
+                break;
+            case 4:
+                m_tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower4_darkened));
+                break;
+            }
+            break;
+        }
+    }
 }

@@ -183,7 +183,7 @@ namespace constants
           { sprite_names::knight,            { Recti {160, 752, 80 , 80 }, true  } },
           { sprite_names::knight_darkened,   { Recti {160, 832, 80 , 80 }, true  } },
           { sprite_names::hero,              { Recti {256, 752, 76 , 80 }, true  } },
-          { sprite_names::bandit,            { Recti {352, 752, 75 , 80 }, true  } },
+          { sprite_names::bandit,            { Recti {352, 752, 69 , 80 }, true  } },
           { sprite_names::hightlighted,      { Recti {644, 354, 120, 140}, true  } },
           { sprite_names::fence_NW,          { Recti {388, 2  , 120, 140}, true  } },
           { sprite_names::fence_NE,          { Recti {516, 2  , 120, 140}, true  } },
