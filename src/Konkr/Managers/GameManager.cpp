@@ -84,10 +84,11 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& 
 
     // Remove the hexes with buildings that the player own, the hexes with units that the player own except same level units (for merge)
     // and if the moving_entity is a building, remove the hexes that the player do not own.
-    std::erase_if(possibles_hex_moves, [this, &moving_entity](const HexTile::REF& hex_ref) // TODO: Merge same level unit
+    std::erase_if(possibles_hex_moves, [this, &moving_entity, &from](const HexTile::REF& hex_ref) // TODO: Merge same level unit
     {
         const HexTile& hex = hex_ref.get();
         return
+            (from.has_value() && from == hex) ? false : // TODO: à voir si on veut highlight la case de départ de l'unité
             (hex.has_building() && hex.get_player() == get_current_player_id()) ||
             (hex.has_entity() && !hex.has_building() && hex.get_player() == get_current_player_id() && !is_merge_possible(moving_entity, hex)) ||
             (moving_entity->is_building() && hex.get_player() != get_current_player_id());
@@ -96,8 +97,7 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& 
     return possibles_hex_moves;
 }
 
-// Il y a encore un problème qui fait que la case "from" apparait comme possible sauf si le niveau de la troupe est "Knight" ou plus
-bool GameManager::is_merge_possible(const Entity::SP& moving_entity, const HexTile& hex) const {
+bool GameManager::is_merge_possible(const Entity::SP& moving_entity, const HexTile& hex) {
     return hex.get_entity()->get_level() == moving_entity->get_level()
         && moving_entity->get_level() < constants::knight_level; // TODO: à changer quand il y aura le héros
 }
