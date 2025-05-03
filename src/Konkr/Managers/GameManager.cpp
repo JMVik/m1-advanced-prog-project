@@ -10,6 +10,7 @@
 #include "Engine/Utils/Utils.hpp"
 #include "Konkr/Models/Player.hpp"
 #include "Konkr/Models/Buildings/Tower.hpp"
+#include "Konkr/Models/Units/Hero.hpp"
 #include "Konkr/Models/Units/Knight.hpp"
 #include "Konkr/Models/Units/Soldier.hpp"
 #include "Konkr/Models/Units/Villager.hpp"
@@ -68,6 +69,9 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& 
             if (neighbor.get_type() != HexType::Territory)
                 return false;
 
+            if (moving_entity->get_decoration() == HexEntity::Hero)
+                return true;
+
             // Neighbor is valid if it has an entity not own by the player and the entity is not stronger than the entity that is moving
             if (neighbor.has_entity() && neighbor.get_player() != get_current_player_id() && moving_entity->get_level() <= neighbor.get_entity()->get_level())
                 return false;
@@ -100,7 +104,7 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& 
 
 bool GameManager::is_merge_possible(const Entity::SP& moving_entity, const HexTile& hex) {
     return hex.get_entity()->get_level() == moving_entity->get_level()
-        && moving_entity->get_level() < constants::knight_level; // TODO: à changer quand il y aura le héros
+        && moving_entity->get_level() < constants::hero_level;
 }
 
 Player& GameManager::get_player_by_id(int id)
@@ -153,6 +157,8 @@ Entity::SP GameManager::check_and_apply_merge(const Entity::SP& entity, const He
             merged_entity = std::make_shared<Soldier>(get_current_player_id());
         if (entity->get_level() == constants::soldier_level)
             merged_entity = std::make_shared<Knight>(get_current_player_id());
+        if (entity->get_level() == constants::knight_level)
+            merged_entity = std::make_shared<Hero>(get_current_player_id());
     }
 
     return merged_entity ? merged_entity : entity;

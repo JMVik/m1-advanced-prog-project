@@ -164,6 +164,9 @@ void HexTile::update_sprites()
     case HexEntity::Knight:
         m_sprite_decoration = SpriteType::Knight;
         break;
+    case HexEntity::Hero:
+        m_sprite_decoration = SpriteType::Hero;
+        break;
     case HexEntity::Bandit:
         m_sprite_decoration = SpriteType::Bandit;
         break;

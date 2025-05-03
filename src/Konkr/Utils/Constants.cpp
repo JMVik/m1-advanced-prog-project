@@ -42,6 +42,8 @@ const std::string& sprite_names::from_sprite_type(const SpriteType type)
         return soldier;
     case SpriteType::Knight: 
         return knight;
+    case SpriteType::Hero:
+        return hero;
     case SpriteType::Highlighted:
         return hightlighted;
     case SpriteType::Bandit:
@@ -91,6 +93,7 @@ float constants::get_sprite_decoration_factor(const SpriteType sprite)
     case SpriteType::Villager:
     case SpriteType::Soldier:
     case SpriteType::Knight:
+    case SpriteType::Hero:
     case SpriteType::Bandit:
         return unit_sprite_factor;
     default:

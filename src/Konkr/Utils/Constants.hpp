@@ -33,6 +33,7 @@ enum class SpriteType : std::uint8_t
     Villager,
     Soldier,
     Knight,
+    Hero,
     Highlighted,
     Bandit,
     None,
@@ -142,6 +143,8 @@ namespace constants
     inline constexpr int knight_level = 3;
     inline constexpr int knight_price = 40;
     inline constexpr int knight_cost_per_turn = 18;
+    inline constexpr int hero_level = 4;
+    inline constexpr int hero_cost_per_turn = 54;
     inline constexpr int tower_level = 2;
     inline constexpr int tower_price = 20;
     inline constexpr int tower_cost_per_turn = 2;

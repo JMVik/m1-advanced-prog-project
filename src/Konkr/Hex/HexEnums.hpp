@@ -18,6 +18,7 @@ enum class HexEntity : std::uint8_t
     Villager,
     Soldier,
     Knight,
+    Hero,
     Castle,
     Tower
 };
