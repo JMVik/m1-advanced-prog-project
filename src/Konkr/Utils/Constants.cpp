@@ -44,6 +44,8 @@ const std::string& sprite_names::from_sprite_type(const SpriteType type)
         return knight;
     case SpriteType::Highlighted:
         return hightlighted;
+    case SpriteType::Bandit:
+        return bandit;
     case SpriteType::None:
     default: 
         logs::error("SpriteType not found: {}", static_cast<int>(type));
@@ -89,6 +91,7 @@ float constants::get_sprite_decoration_factor(const SpriteType sprite)
     case SpriteType::Villager:
     case SpriteType::Soldier:
     case SpriteType::Knight:
+    case SpriteType::Bandit:
         return unit_sprite_factor;
     default:
         logs::error("Sprite type does not have a decoration factor {}", static_cast<int>(sprite));

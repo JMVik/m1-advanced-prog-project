@@ -13,6 +13,7 @@
 #include "Konkr/Models/Units/Knight.hpp"
 #include "Konkr/Models/Units/Soldier.hpp"
 #include "Konkr/Models/Units/Villager.hpp"
+#include "Konkr/Models/Units/Bandit.hpp"
 
 GameManager::GameManager(Map::SP map)
     : m_map(std::move(map))
@@ -102,6 +103,16 @@ bool GameManager::is_merge_possible(const Entity::SP& moving_entity, const HexTi
         && moving_entity->get_level() < constants::knight_level; // TODO: à changer quand il y aura le héros
 }
 
+Player& GameManager::get_player_by_id(int id)
+{
+    for (Player& player : m_players)
+    {
+        if (player.id == id) return player;
+    }
+    logs::error("Error: No player with id {} found", id);
+    throw std::runtime_error("Error: No player with this id found");
+}
+
 void GameManager::move_decoration(HexTile& from, HexTile& to)
 {
     if (from == to) return;
@@ -166,18 +177,55 @@ Entity::SP GameManager::check_and_apply_merge(const Entity::SP& entity, const He
     return merged_entity ? merged_entity : entity;
 }
 
+void GameManager::check_cut_territory(int previous_owner) {
+    if (previous_owner == 0)
+        return;
+
+    HexContainer& hexes = m_map->get_map();
+    const std::vector<HexTile::REF> hexes_of_previous_player_with_castle = hexes.get_hexes_if([previous_owner](const HexTile& hex) { return hex.get_player() == previous_owner && hex.get_decoration() == HexEntity::Castle; });
+    std::vector<HexTile::REF> hexes_to_remove;
+    for (const HexTile::REF& hex_ref : get_player_by_id(previous_owner).territories)
+    {
+        bool has_path_to_castle = false;
+        for (const HexTile::REF& castle_ref : hexes_of_previous_player_with_castle)
+        {
+            if (path_exist_between(hex_ref, castle_ref, previous_owner))
+            {
+                has_path_to_castle = true;
+                break;
+            }
+        }
+        if (!has_path_to_castle)
+        {
+            if (hex_ref.get().has_entity() && !hex_ref.get().has_building())
+                hex_ref.get().set_entity(std::make_shared<Bandit>(0));
+            hex_ref.get().set_player(0);
+            hexes_to_remove.push_back(hex_ref);
+        }
+    }
+    for (const HexTile::REF& hex_ref : hexes_to_remove)
+    {
+        get_player_by_id(previous_owner).territories.erase(hex_ref);
+    }
+}
+
 void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const std::optional<HexTile::REF> from)
 {
-    // Ici tu peux te servir de std::dynamic_pointer_cast qui fonctionne directement sur des shared_ptr, je suis pas fan de faire
-    // des cast mais la on est trop proche du rendu pour chercher � faire autrement
     const Unit::SP unit = std::dynamic_pointer_cast<Unit>(entity);
     if (unit && to.get_player() != get_current_player_id())
         unit->has_moved_in_turn = true;
 
     const Entity::SP final_entity = check_and_apply_merge(entity, to);
+    int previous_owner = to.get_player();
 
     to.set_player(get_current_player_id());
     to.set_entity(final_entity);
+    logs::message("Size avant : {}", player_playing().territories.size());
+    player_playing().territories.insert(std::ref(to));
+    if (previous_owner != 0 && previous_owner != get_current_player_id())
+    {
+        get_player_by_id(previous_owner).territories.erase(to);
+    }
 
     if (from.has_value())
         from.value().get().set_entity(nullptr);
@@ -197,17 +245,6 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
 
     //if (auto* unit = dynamic_cast<Unit*>(entity.get()); unit && to.get_player() != get_current_player_id())
     //    unit->has_moved_in_turn = true;
-
-    //to.set_entity(entity);
-    //to.set_player(get_current_player_id());
-    //to.safe = false;
-    //to.remove_fences();
-
-    //if (dynamic_cast<Building*>(entity.get()))
-    //    to.safe = true;
-
-    //if (from.has_value())
-    //    from->get().set_entity(nullptr);
 
     //if (castle_captured) {
     //    HexContainer& hexes = m_map->get_map();
@@ -239,6 +276,11 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
     //    }
     //}
 
+    check_cut_territory(previous_owner);
+
+    insert_territories_linked_to_castle(player_playing());
+
+    logs::message("Size après : {}", player_playing().territories.size());
     compute_safe_level_and_fences();
     player_playing().money_per_turn = compute_player_earn();
 }
@@ -293,8 +335,6 @@ void GameManager::compute_safe_level_and_fences() const
     reset_hexes_safety();
     compute_entities_safety();
     compute_fences();
-    //TODO: compute unit safety pour les unit�s qui peuvent prot�ger jusqu'� un certain niveau :
-    // cf sujet :  une unit� de puissance X rend inaccessible les cases adjacentes que son joueur contr�le � une unit� adverse de puissance inf�rieure � X + 1
 }
 
 void GameManager::reset_hexes_safety() const
@@ -354,10 +394,35 @@ void GameManager::compute_fences() const
     }
 }
 
+void GameManager::insert_territories_linked_to_castle(Player &player) const {
+    HexContainer& hexes = m_map->get_map();
+    for (const HexTile::REF& hex_ref : hexes.get_hexes_if([player](const HexTile& hex) { return hex.get_player() == player.id; }))
+    {
+        bool has_path_to_castle = false;
+        for (const HexTile::REF& castle_ref : hexes.get_hexes_if([hex_ref](const HexTile& castle) { return castle.get_decoration() == HexEntity::Castle && castle.get_player() == hex_ref.get().get_player(); }))
+        {
+            if (path_exist_between(hex_ref, castle_ref, hex_ref.get().get_player()))
+            {
+                has_path_to_castle = true;
+                break;
+            }
+        }
+        if (has_path_to_castle) player.territories.insert(hex_ref);
+    }
+}
+
+void GameManager::init_players_active_territories() {
+    for (Player& player : m_players)
+    {
+        insert_territories_linked_to_castle(player);
+    }
+}
+
 void GameManager::start_game()
 {
     setup_players();
     m_round_number = 1;
+    init_players_active_territories();
 }
 
 void GameManager::update_player_ui()

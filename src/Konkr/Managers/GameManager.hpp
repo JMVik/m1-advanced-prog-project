@@ -64,6 +64,16 @@ private:
     void compute_fences() const;
 
     /// <summary>
+    /// Insert territories that are linked to a castle in player class.
+    /// </summary>
+    void insert_territories_linked_to_castle(Player &player) const;
+
+    /// <summary>
+    /// Initialize territories list for each player.
+    /// </summary>
+    void init_players_active_territories();
+
+    /// <summary>
     /// This method will compute the logic when a move occurs.
     /// </summary>
     void apply_move_logic(const Entity::SP& entity, HexTile& to, std::optional<HexTile::REF> from = std::nullopt);
@@ -96,9 +106,20 @@ private:
     [[nodiscard]] Entity::SP check_and_apply_merge(const Entity::SP& entity, const HexTile &to) const;
 
     /// <summary>
+    /// Check if there is a cut between 'active' territories of a player and if it is the case, make territory
+    /// neutral and create bandits where there is a unit.
+    /// </summary>
+    void check_cut_territory(int previous_owner);
+
+    /// <summary>
     /// Basic condition to check if a merge is possible.
     /// </summary>
     static bool is_merge_possible(const Entity::SP& moving_entity, const HexTile& hex);
+
+    /// <summary>
+    /// Get a player by his id.
+    /// </summary>
+    Player& get_player_by_id(int id);
 
     void start_game();
     void end_turn();

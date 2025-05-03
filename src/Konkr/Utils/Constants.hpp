@@ -34,6 +34,7 @@ enum class SpriteType : std::uint8_t
     Soldier,
     Knight,
     Highlighted,
+    Bandit,
     None,
 };
 
@@ -130,6 +131,8 @@ namespace constants
     inline constexpr float building_sprite_factor = 1.5f;
     inline constexpr float unit_sprite_factor = 1.0f;
 
+    inline constexpr int default_cost_per_turn = 0;
+    inline constexpr int bandit_level = 0;
     inline constexpr int villager_level = 1;
     inline constexpr int villager_price = 10;
     inline constexpr int villager_cost_per_turn = 2;

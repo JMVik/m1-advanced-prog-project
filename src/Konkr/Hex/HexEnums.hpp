@@ -14,6 +14,7 @@ enum class HexType : std::uint8_t
 enum class HexEntity : std::uint8_t
 {
     None,
+    Bandit,
     Villager,
     Soldier,
     Knight,
