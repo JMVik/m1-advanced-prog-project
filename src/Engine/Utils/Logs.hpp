@@ -88,7 +88,7 @@ namespace logs
     {
 #ifndef NDEBUG
         logs_internal::LogContext context = logs_internal::get_new_log_context(format);
-        context.m_stream << "LOG   [" << logs_internal::get_local_time_str() << "]: ";
+        context.m_stream << "LOG:   [" << logs_internal::get_local_time_str() << "]: ";
         if constexpr (sizeof...(args) > 0)
             logs_internal::format_log(context, std::forward<Args>(args)...);
         else
@@ -104,7 +104,7 @@ namespace logs
     {
 #ifndef NDEBUG
         logs_internal::LogContext context = logs_internal::get_new_log_context(format);
-        context.m_stream << "LOG   [" << logs_internal::get_local_time_str() << "]: ";
+        context.m_stream << "ERROR:   [" << logs_internal::get_local_time_str() << "]: ";
         if constexpr (sizeof...(args) > 0)
             logs_internal::format_log(context, std::forward<Args>(args)...);
         else

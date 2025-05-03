@@ -4,7 +4,7 @@
 #include <random>
 #include <type_traits>
 
-namespace random
+namespace engine_random
 {
     namespace internal
     {
@@ -22,6 +22,6 @@ namespace random
         std::uniform_real_distribution<T> distribution(min, max);
         return distribution(internal::random_engine);
     }
-}
+} // namespace engine_random
 
 #endif // ENGINE_RANDOM_HPP
