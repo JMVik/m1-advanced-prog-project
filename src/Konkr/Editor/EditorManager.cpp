@@ -56,4 +56,3 @@ void EditorManager::save_map(const std::string& map_name) const
 {
     map_file::save_map(m_map->get_map(), map_name);
 }
-

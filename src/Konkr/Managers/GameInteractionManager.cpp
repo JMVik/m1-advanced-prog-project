@@ -119,7 +119,9 @@ void GameInteractionManager::on_left_mouse_button_up(const Event::MouseButton& e
     m_to_hex = m_map->get_hex_by_screen_coords(event.position);
     if (m_to_hex.has_value() && engine_utils::contains(m_possible_hex_moves, [this](const HexTile::REF& hex_ref) { return m_to_hex.value().get() == hex_ref.get(); }))
     {
+        Entity::SP entity = m_from_hex.value().get().get_entity();
         m_game_manager->move_decoration(m_from_hex.value().get(), m_to_hex.value().get());
+        std::erase_if(m_player_units, [entity](const Entity::SP& e) { return e == entity; });
 
         if (const Unit::SP unit = std::dynamic_pointer_cast<Unit>(m_to_hex.value().get().get_entity()))
         {
