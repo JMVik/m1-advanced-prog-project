@@ -63,7 +63,7 @@ void GameInteractionManager::update()
             unit->bounce_accumulator += TimeManager::get_delta_time();
             unit->bounce_offset = std::abs(std::sin(unit->bounce_accumulator * constants::bounce_speed) * constants::bounce_amplitude);
         }
-    }            
+    }
 }
 
 void GameInteractionManager::on_left_mouse_button_down(const Event::MouseButton& event)
@@ -75,6 +75,13 @@ void GameInteractionManager::on_left_mouse_button_down(const Event::MouseButton&
         if (!m_to_hex.has_value() || !engine_utils::contains(m_possible_hex_moves, [this](const HexTile::REF& hex_ref) { return m_to_hex.value().get() == hex_ref.get(); }))
             return;
         m_game_manager->place_unit(m_to_hex.value().get(), m_selected_entity_type);
+
+        // If the user place a unit, and he places it without change the "has_moved_in_turn" tag, we need to update the bouncing state
+        if (const Unit::SP unit = std::dynamic_pointer_cast<Unit>(m_to_hex.value().get().get_entity()))
+        {
+            unit->bouncing = !unit->has_moved_in_turn;
+            m_player_units.push_back(unit);
+        }
         m_selected_entity_type = HexEntity::None;
         m_decoration_moving_sprite = nullptr;
         for (HexTile::REF& hex_ref : m_possible_hex_moves)
@@ -113,8 +120,12 @@ void GameInteractionManager::on_left_mouse_button_up(const Event::MouseButton& e
     if (m_to_hex.has_value() && engine_utils::contains(m_possible_hex_moves, [this](const HexTile::REF& hex_ref) { return m_to_hex.value().get() == hex_ref.get(); }))
     {
         m_game_manager->move_decoration(m_from_hex.value().get(), m_to_hex.value().get());
-        if (Unit::SP unit = std::dynamic_pointer_cast<Unit>(m_to_hex.value().get().get_entity()); unit->has_moved_in_turn)
-            unit->bouncing = false;
+
+        if (const Unit::SP unit = std::dynamic_pointer_cast<Unit>(m_to_hex.value().get().get_entity()))
+        {
+            unit->bouncing = !unit->has_moved_in_turn;
+            m_player_units.push_back(unit);
+        }
     }
 
     m_from_hex.value().get().disable_decoration = false;
