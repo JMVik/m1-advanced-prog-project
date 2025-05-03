@@ -27,9 +27,6 @@ public:
     /// </summary>
     void set_end_turn_callback(std::function<void()> callback) { m_end_turn_callback = std::move(callback); }
 
-    void select_unit_type(HexEntity type) const;
-    void send_end_turn_callback() const;
-
     using SP = std::shared_ptr<PlayerInfoWidget>;
 
 private:
@@ -42,6 +39,9 @@ private:
     /// For every unit that the user can't buy set the button to disabled and set the correct texture.
     /// </summary>
     void update_buyable_entities_button(const Player& player, const std::vector<HexEntity>& not_buyable_entities) const;
+
+    void select_unit_type(HexEntity type) const;
+    void send_end_turn_callback() const;
 
     GuiText::SP m_name_label;
     GuiText::SP m_total_money_label;

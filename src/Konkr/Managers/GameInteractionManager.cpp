@@ -187,7 +187,7 @@ void GameInteractionManager::handle_unit_selection(const HexEntity entity_type)
         temp_entity = std::make_shared<Knight>(m_game_manager->get_current_player_id());
         break;
     case HexEntity::Tower:
-        sprite_type = SpriteType::Tower1;
+        sprite_type = get_tower_sprite_type_for_player(m_game_manager->get_current_player_id());
         temp_entity = std::make_shared<Tower>(m_game_manager->get_current_player_id());
         break;
     }
@@ -202,4 +202,22 @@ void GameInteractionManager::handle_unit_selection(const HexEntity entity_type)
     m_possible_hex_moves = m_game_manager->get_possible_hex_moves(temp_entity, std::nullopt);
     for (HexTile::REF& hex_ref : m_possible_hex_moves)
         hex_ref.get().highlighted = true;
+}
+
+SpriteType GameInteractionManager::get_tower_sprite_type_for_player(int player_id)
+{
+    switch (player_id)
+    {
+    case 1:
+        return SpriteType::Tower1;
+    case 2:
+        return SpriteType::Tower2;
+    case 3:
+        return SpriteType::Tower3;
+    case 4:
+        return SpriteType::Tower4;
+    default:
+        logs::error("GameInteractionManager::get_tower_sprite_type_for_player: Invalid player id: {}", player_id);
+        return SpriteType::None;
+    }
 }
