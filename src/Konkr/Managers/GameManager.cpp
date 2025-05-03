@@ -433,7 +433,7 @@ void GameManager::end_turn()
     while (player_playing().dead);
 
     player_playing().money_per_turn = compute_player_earn();
-    player_playing().money += player_playing().money_per_turn;
+    player_playing().money = std::max(0, player_playing().money + player_playing().money_per_turn);
     update_player_ui();
 }
 
@@ -470,7 +470,7 @@ void GameManager::setup_players()
     init_players_active_territories();
     m_index_player_playing = 0;
     player_playing().money_per_turn = compute_player_earn();
-    player_playing().money += player_playing().money_per_turn;
+    player_playing().money = std::max(0, player_playing().money + player_playing().money_per_turn);
     update_player_ui();
 }
 
