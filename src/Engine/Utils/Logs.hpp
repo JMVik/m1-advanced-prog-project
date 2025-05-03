@@ -86,6 +86,7 @@ namespace logs
     template <class... Args>
     void message(const char* format, Args&&... args)
     {
+#ifndef NDEBUG
         logs_internal::LogContext context = logs_internal::get_new_log_context(format);
         context.m_stream << "LOG   [" << logs_internal::get_local_time_str() << "]: ";
         if constexpr (sizeof...(args) > 0)
@@ -93,18 +94,25 @@ namespace logs
         else
             logs_internal::format_log(context);
         std::cout << logs_internal::green(context.m_stream.str()) << "\n";
+#else
+        (void)format;
+#endif
     }
 
     template <class... Args>
     void error(const char* format, Args&&... args)
     {
+#ifndef NDEBUG
         logs_internal::LogContext context = logs_internal::get_new_log_context(format);
-        context.m_stream << "ERROR [" << logs_internal::get_local_time_str() << "]: ";
+        context.m_stream << "LOG   [" << logs_internal::get_local_time_str() << "]: ";
         if constexpr (sizeof...(args) > 0)
             logs_internal::format_log(context, std::forward<Args>(args)...);
         else
             logs_internal::format_log(context);
         std::cerr << logs_internal::bold_and_red(context.m_stream.str()) << "\n";
+#else
+        (void)format;
+#endif
     }
 } // namespace logs
 
