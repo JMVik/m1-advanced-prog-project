@@ -137,6 +137,12 @@ private:
     /// </summary>
     void reset_units_state_of_current_player() const;
 
+    /// <summary>
+    /// Move randomly bandits at every new round.
+    /// Increment round counter and reset turn counter.
+    /// </summary>
+    void move_bandit_if_new_round();
+
     void start_game();
     void end_turn();
 
@@ -156,6 +162,7 @@ private:
     std::vector<Player> m_players;
     int m_index_player_playing { -1 };
     int m_round_number{ 1 };
+    int m_number_of_turn{ 0 };
 };
 
 #endif // KONKR_GAME_MANAGER_HPP

@@ -426,8 +426,31 @@ void GameManager::reset_units_state_of_current_player() const {
             unit->has_moved_in_turn = false;
 }
 
+void GameManager::move_bandit_if_new_round() {
+    m_number_of_turn++;
+    if (m_number_of_turn % m_players.size() == 0)
+    {
+        m_round_number++;
+        m_number_of_turn = 0;
+        HexContainer& hexes = m_map->get_map();
+        for (HexTile::REF& hex_ref : hexes.get_hexes_if([](const HexTile::REF& hex){ return hex.get().get_decoration() == HexEntity::Bandit; }))
+        {
+            std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(hex_ref, [](const HexTile::REF& hex)
+            {
+                return hex.get().get_type() == HexType::Territory && !hex.get().has_entity() && hex.get().safe_level == constants::bandit_level;
+            });
+            if (neighbors.empty())
+                continue;
+            HexTile::REF& to = neighbors[engine_random::next(0, static_cast<int>(neighbors.size() - 1))];
+            to.get().set_entity(hex_ref.get().get_entity());
+            hex_ref.get().set_entity(nullptr);
+        }
+    }
+}
+
 void GameManager::end_turn()
 {
+    move_bandit_if_new_round();
     check_if_player_can_afford_units_salary();
     reset_units_state_of_current_player();
 
