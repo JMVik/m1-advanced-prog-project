@@ -220,7 +220,7 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
 
     to.set_player(get_current_player_id());
     to.set_entity(final_entity);
-    logs::message("Size avant : {}", player_playing().territories.size());
+    
     player_playing().territories.insert(std::ref(to));
     if (previous_owner != 0 && previous_owner != get_current_player_id())
     {
@@ -280,7 +280,6 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
 
     insert_territories_linked_to_castle(player_playing());
 
-    logs::message("Size après : {}", player_playing().territories.size());
     compute_safe_level_and_fences();
     player_playing().money_per_turn = compute_player_earn();
 }
@@ -465,12 +464,9 @@ void GameManager::end_turn()
 
 int GameManager::compute_player_earn() const
 {
-    HexContainer& hexes = m_map->get_map();
-    const std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(get_current_player_id());
-
     // Check all hexes own by current player if there is an entity in order to get total cost of the army
-    int earn = static_cast<int>(hexes_own_by_player.size());
-    for (const HexTile::REF& hex_ref : hexes_own_by_player)
+    int earn = static_cast<int>(player_playing().territories.size());
+    for (const HexTile::REF& hex_ref : player_playing().territories)
         if (hex_ref.get().has_entity())
             earn -= hex_ref.get().get_entity()->get_cost_per_turn();
 
