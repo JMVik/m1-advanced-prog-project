@@ -83,15 +83,15 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& 
     }
     possibles_hex_moves.insert(possibles_hex_moves.end(), hex_to_add.begin(), hex_to_add.end());
 
-    // Remove the hexes with buildings that the player own, the hexes with units that the player own except same level units (for merge)
+    // Remove the hexes with buildings that the player own, the hexes with units that the player own except same level units (for merge) and bandits
     // and if the moving_entity is a building, remove the hexes that the player do not own.
-    std::erase_if(possibles_hex_moves, [this, &moving_entity, &from](const HexTile::REF& hex_ref) // TODO: Merge same level unit
+    std::erase_if(possibles_hex_moves, [this, &moving_entity, &from](const HexTile::REF& hex_ref)
     {
         const HexTile& hex = hex_ref.get();
         return
             (from.has_value() && from == hex) ? false : // TODO: à voir si on veut highlight la case de départ de l'unité
             (hex.has_building() && hex.get_player() == get_current_player_id()) ||
-            (hex.has_entity() && !hex.has_building() && hex.get_player() == get_current_player_id() && !is_merge_possible(moving_entity, hex)) ||
+            (hex.has_entity() && !hex.has_building() && hex.get_decoration() != HexEntity::Bandit && hex.get_player() == get_current_player_id() && !is_merge_possible(moving_entity, hex)) ||
             (moving_entity->is_building() && hex.get_player() != get_current_player_id());
     });
 
@@ -116,26 +116,7 @@ Player& GameManager::get_player_by_id(int id)
 void GameManager::move_decoration(HexTile& from, HexTile& to)
 {
     if (from == to) return;
-
     apply_move_logic(from.get_entity(), to, from);
-
-    //TODO: extract method ?
-    HexContainer& hexes = m_map->get_map();
-    for (Player& player : m_players)
-    {
-        if (!player.dead)
-        {
-            std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(player.id);
-            if (hexes_own_by_player.empty())
-                player.dead = true;
-        }
-    }
-
-    //le petit count_if ici qui simplifie les choses au lieu de ton caca la 
-    const int alive_players = static_cast<int>(std::ranges::count_if(m_players, [](const Player& player) { return !player.dead; }));
-    if (alive_players <= 1)
-        logs::message("Ahahahahahah");
-
     update_player_ui();
 }
 
@@ -416,15 +397,39 @@ void GameManager::set_player_ui(PlayerInfoWidget::SP ui)
     m_player_ui->set_end_turn_callback([this] { end_turn(); });
 }
 
-void GameManager::end_turn()
-{
+void GameManager::check_if_player_can_afford_units_salary() {
     HexContainer& hexes = m_map->get_map();
+    for (Player& player: m_players)
+    {
+        if (player.dead)
+            continue;
 
+        player.money_per_turn = compute_player_earn();
+        if (std::abs(player.money_per_turn) > player.money)
+        {
+            player.money = 0;
+            for (HexTile::REF& hex_ref : hexes.get_hexes_if([player](const HexTile::REF hex){ return hex.get().get_player() == player.id && hex.get().has_entity() && !hex.get().has_building(); }))
+            {
+                hex_ref.get().set_entity(std::make_shared<Bandit>(0));
+            }
+        }
+    }
+    compute_safe_level_and_fences();
+}
+
+void GameManager::reset_units_state_of_current_player() const {
+    HexContainer& hexes = m_map->get_map();
     // Reset the has_moved_in_turn for all units owned by the current player
     std::vector<HexTile::REF> hexes_own_by_player = hexes.get_player_hexes(get_current_player_id());
     for (const HexTile::REF& hex_ref : hexes_own_by_player)
         if (const Unit::SP unit = std::dynamic_pointer_cast<Unit>(hex_ref.get().get_entity()))
             unit->has_moved_in_turn = false;
+}
+
+void GameManager::end_turn()
+{
+    check_if_player_can_afford_units_salary();
+    reset_units_state_of_current_player();
 
     do
     {
@@ -439,9 +444,11 @@ void GameManager::end_turn()
 
 int GameManager::compute_player_earn() const
 {
-    // Check all hexes own by current player if there is an entity in order to get total cost of the army
-    int earn = static_cast<int>(player_playing().territories.size());
-    for (const HexTile::REF& hex_ref : player_playing().territories)
+    // Check all hexes own by current player if there is an entity (cost per turn) or a bandit (no earn from this hex) in order to get total earn
+    std::unordered_set<HexTile::REF, Player::Hash> player_territories = player_playing().territories;
+    std::erase_if(player_territories, [](const HexTile::REF& hex_ref){ return hex_ref.get().has_entity() && hex_ref.get().get_decoration() == HexEntity::Bandit; });
+    int earn = static_cast<int>(player_territories.size());
+    for (const HexTile::REF& hex_ref : player_territories)
         if (hex_ref.get().has_entity())
             earn -= hex_ref.get().get_entity()->get_cost_per_turn();
 

@@ -94,9 +94,10 @@ private:
     void update_player_ui();
 
     /// <summary>
-    /// Compute the money earned by the player at the end of the turn.
+    /// Compute the money earned by the player.
     /// Each tile owned by the player will give him 1 money.
     /// Each entity owned by the player will cost some money.
+    /// If there is a bandit on the tile, it doesn't give money.
     /// </summary>
     [[nodiscard]] int compute_player_earn() const;
 
@@ -125,6 +126,16 @@ private:
     /// Get a player by his id.
     /// </summary>
     Player& get_player_by_id(int id);
+
+    /// <summary>
+    /// Check for all player if they can afford the salary of their units, if not units become bandits.
+    /// </summary>
+    void check_if_player_can_afford_units_salary();
+
+    /// <summary>
+    /// Reset the value has_moved_in_turn to false for all units of the current player.
+    /// </summary>
+    void reset_units_state_of_current_player() const;
 
     void start_game();
     void end_turn();
