@@ -13,6 +13,7 @@ Game::Game()
 
 Game::~Game()
 {
+    m_scene_manager.reset();
     m_cursor.reset();
     m_resource_manager.reset();
     sdl::quit();
