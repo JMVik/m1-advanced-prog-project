@@ -198,7 +198,13 @@ void GameManager::check_cut_territory(int previous_owner) {
         if (!has_path_to_castle)
         {
             if (hex_ref.get().has_entity() && !hex_ref.get().has_building())
+            {
                 hex_ref.get().set_entity(std::make_shared<Bandit>(0));
+            }
+            else
+            {
+                hex_ref.get().set_entity(nullptr);
+            }
             hex_ref.get().set_player(0);
             hexes_to_remove.push_back(hex_ref);
         }
@@ -209,6 +215,13 @@ void GameManager::check_cut_territory(int previous_owner) {
     }
 }
 
+void GameManager::check_player_dead(int player_id) {
+    HexContainer& hexes = m_map->get_map();
+    const std::vector<HexTile::REF> hexes_with_castle_of_player = hexes.get_hexes_if([player_id](const HexTile::REF& hex_ref){ return hex_ref.get().get_player() == player_id; });
+    if (hexes_with_castle_of_player.size() == 0)
+        get_player_by_id(player_id).dead = true;
+}
+
 void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const std::optional<HexTile::REF> from)
 {
     const Unit::SP unit = std::dynamic_pointer_cast<Unit>(entity);
@@ -216,7 +229,8 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
         unit->has_moved_in_turn = true;
 
     const Entity::SP final_entity = check_and_apply_merge(entity, to);
-    int previous_owner = to.get_player();
+    const int previous_owner = to.get_player();
+    const HexEntity previous_entity = to.get_decoration();
 
     to.set_player(get_current_player_id());
     to.set_entity(final_entity);
@@ -230,51 +244,8 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
     if (from.has_value())
         from.value().get().set_entity(nullptr);
 
-    //const bool castle_captured = to.has_building() &&
-    //                           to.get_entity() &&
-    //                           dynamic_cast<Castle*>(to.get_entity().get()) != nullptr &&
-    //                           to.get_player() != get_current_player_id();
-
-    //std::vector<HexTile::REF> territories_before_capture;
-    //int previous_owner = -1;
-    //if (castle_captured) {
-    //    HexContainer& hexes = m_map->get_map();
-    //    previous_owner = to.get_player();
-    //    territories_before_capture = hexes.get_player_hexes(previous_owner);
-    //}
-
-    //if (auto* unit = dynamic_cast<Unit*>(entity.get()); unit && to.get_player() != get_current_player_id())
-    //    unit->has_moved_in_turn = true;
-
-    //if (castle_captured) {
-    //    HexContainer& hexes = m_map->get_map();
-
-    //    std::vector<HexTile::REF> remaining_castles = hexes.get_hexes_if([&to, previous_owner](const HexTile& hex) {
-    //        return hex.has_building() &&
-    //               hex.get_entity() &&
-    //               dynamic_cast<Castle*>(hex.get_entity().get()) != nullptr &&
-    //               hex.get_player() == previous_owner &&
-    //               &hex != &to;
-    //    });
-
-    //    for (HexTile::REF& territory_ref : territories_before_capture) {
-    //        bool has_path_to_castle = false;
-
-    //        // Check if there is a path from the territory to another castle of the player
-    //        for (const HexTile::REF& castle_ref : remaining_castles) {
-    //            if (path_exist_between(territory_ref.get(), castle_ref.get(), previous_owner)) {
-    //                has_path_to_castle = true;
-    //                break;
-    //            }
-    //        }
-
-    // Tu feras attention mais un territoire qui n'est � personne n'a pas un player � -1 mais � 0 normalement
-    //        // If not, the territory is unowned
-    //        if (!has_path_to_castle) {
-    //            territory_ref.get().set_player(-1);
-    //        }
-    //    }
-    //}
+    if (previous_entity == HexEntity::Castle)
+        check_player_dead(previous_owner);
 
     check_cut_territory(previous_owner);
 
@@ -455,7 +426,12 @@ void GameManager::end_turn()
         if (const Unit::SP unit = std::dynamic_pointer_cast<Unit>(hex_ref.get().get_entity()))
             unit->has_moved_in_turn = false;
 
-    m_index_player_playing = (m_index_player_playing + 1) % static_cast<int>(m_players.size());
+    do
+    {
+        m_index_player_playing = (m_index_player_playing + 1) % static_cast<int>(m_players.size());
+    }
+    while (player_playing().dead);
+
     player_playing().money_per_turn = compute_player_earn();
     player_playing().money += player_playing().money_per_turn;
     update_player_ui();

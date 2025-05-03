@@ -112,6 +112,11 @@ private:
     void check_cut_territory(int previous_owner);
 
     /// <summary>
+    /// Check if the player has at least one castle left.
+    /// </summary>
+    void check_player_dead(int player_id);
+
+    /// <summary>
     /// Basic condition to check if a merge is possible.
     /// </summary>
     static bool is_merge_possible(const Entity::SP& moving_entity, const HexTile& hex);
