@@ -291,7 +291,7 @@ bool GameManager::path_exist_between(const HexTile& from, const HexTile& to, int
 void GameManager::compute_safe_level_and_fences() const
 {
     reset_hexes_safety();
-    compute_buildings_safety();
+    compute_entities_safety();
     compute_fences();
     //TODO: compute unit safety pour les unit�s qui peuvent prot�ger jusqu'� un certain niveau :
     // cf sujet :  une unit� de puissance X rend inaccessible les cases adjacentes que son joueur contr�le � une unit� adverse de puissance inf�rieure � X + 1
@@ -315,24 +315,24 @@ void GameManager::reset_hexes_safety() const
     }
 }
 
-void GameManager::compute_buildings_safety() const
+void GameManager::compute_entities_safety() const
 {
     HexContainer& hexes = m_map->get_map();
-    const std::vector<HexTile::REF> hexes_with_building = hexes.get_hexes_if([](const HexTile& hex) { return hex.has_building(); });
-    // For every hexes that has a building, check the neighbors of the building and set them as "safe" if they are owned by the same player.
-    for (const HexTile::REF& hex_with_building_ref : hexes_with_building)
+    const std::vector<HexTile::REF> hexes_with_entity = hexes.get_hexes_if([](const HexTile& hex) { return hex.has_entity(); });
+    // For every hexes that has an entity, check the neighbors of the entity and set them as "safe" (if the entity is a building) and set the safe level if they are owned by the same player.
+    for (const HexTile::REF& hex_with_entity_ref : hexes_with_entity)
     {
-        std::vector<HexTile::REF> neighbors = hexes.get_neighbors_if(hex_with_building_ref.get(), [&hex_with_building_ref](const HexTile& neighbor)
+        std::vector<HexTile::REF> neighbors_of_same_player = hexes.get_neighbors_if(hex_with_entity_ref.get(), [&hex_with_entity_ref](const HexTile& neighbor)
         {
-            if (neighbor.get_player() != hex_with_building_ref.get().get_player())
+            if (neighbor.get_player() != hex_with_entity_ref.get().get_player())
                 return false;
 
             return true;
         });
-        for (const HexTile::REF& neighbor_ref : neighbors)
+        for (const HexTile::REF& neighbor_ref : neighbors_of_same_player)
         {
-            neighbor_ref.get().safe = true;
-            neighbor_ref.get().safe_level = hex_with_building_ref.get().get_entity()->get_level();
+            if (hex_with_entity_ref.get().has_building()) neighbor_ref.get().safe = true;
+            neighbor_ref.get().safe_level = std::max(neighbor_ref.get().safe_level, hex_with_entity_ref.get().get_entity()->get_level());
         }
     }
 }

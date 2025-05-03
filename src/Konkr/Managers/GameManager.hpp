@@ -53,10 +53,10 @@ private:
     void reset_hexes_safety() const;
 
     /// <summary>
-    /// This method will compute the safety of the buildings i.e. set the tag "safe" of every hex that is a neighbor of a building to true
-    /// if the building is owned by the same player and set the appropriate safe level.
+    /// This method will compute the safety of the entities i.e. set the tag "safe" of every hex that is a neighbor of a building to true
+    /// if the entity is owned by the same player and set the appropriate safe level.
     /// </summary>
-    void compute_buildings_safety() const;
+    void compute_entities_safety() const;
 
     /// <summary>
     /// This method will compute the fences for every hex that is tagged "safe" i.e. check for every direction if the neighbor is safe or not.
@@ -90,8 +90,14 @@ private:
     /// </summary>
     [[nodiscard]] int compute_player_earn() const;
 
-    Entity::SP check_and_apply_merge(const Entity::SP& entity, const HexTile &to) const;
+    /// <summary>
+    /// Check if a merge between two units is possible and make it.
+    /// </summary>
+    [[nodiscard]] Entity::SP check_and_apply_merge(const Entity::SP& entity, const HexTile &to) const;
 
+    /// <summary>
+    /// Basic condition to check if a merge is possible.
+    /// </summary>
     static bool is_merge_possible(const Entity::SP& moving_entity, const HexTile& hex);
 
     void start_game();
