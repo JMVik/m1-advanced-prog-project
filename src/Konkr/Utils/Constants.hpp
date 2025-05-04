@@ -233,6 +233,21 @@ namespace constants
         { sprite_names::ui_money_outgoing,          { Recti {800, 416, 112, 112}, true } },
         { sprite_names::ui_green_cross,             { Recti {390, 134, 52 , 52 }, true } },
     };
+
+    // popup variables
+    inline constexpr Color info_text_color{200, 200, 255, 255};
+    inline constexpr Color error_text_color{255, 100, 100, 255};
+    inline constexpr Color success_text_color{100, 255, 100, 255};
+    inline constexpr Color warning_text_color{255, 255, 0, 255};
+
+    inline constexpr Color info_bg_color{ 0, 0, 60, 200 };
+    inline constexpr Color error_bg_color{60, 0, 0, 200};
+    inline constexpr Color success_bg_color{0, 60, 0, 200};
+    inline constexpr Color warning_bg_color{60, 60, 0, 200};
+
+    inline constexpr float default_total_duration{ 3.0f };
+    inline constexpr float default_fade_duration{ 0.5f };
+
 } // namespace constants
 
 #endif // KONKR_CONSTANTS_HPP

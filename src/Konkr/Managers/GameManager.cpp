@@ -15,6 +15,7 @@
 #include "Konkr/Models/Units/Soldier.hpp"
 #include "Konkr/Models/Units/Villager.hpp"
 #include "Konkr/Models/Units/Bandit.hpp"
+#include "Konkr/Factories/PopupFactory.hpp"
 
 GameManager::GameManager(Map::SP map)
     : m_map(std::move(map))
@@ -229,13 +230,7 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
         get_player_by_id(previous_owner).dead = true;
         if (m_popup_ui)
         {
-            PopupData data;
-            data.message = get_player_by_id(previous_owner).name + " has been eliminated !";
-            data.text_color = Color::White;
-            data.background_color = Color::Red;
-            data.fade_duration = 0.5f;
-            data.duration_seconds = 3.0f;
-            m_popup_ui->show_popup(data);
+            m_popup_ui->show_popup(PopupFactory::create_player_eliminated(get_player_by_id(previous_owner)));
         }
     }
 

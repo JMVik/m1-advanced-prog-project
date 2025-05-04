@@ -9,7 +9,7 @@
 struct PopupData
 {
     std::string message;
-    Color text_color{255, 255, 255, 255};
+    Color text_color{Color::White};
     Color background_color{0, 0, 0, 200};
     float duration_seconds{3.0f};
     float fade_duration{0.5f};
