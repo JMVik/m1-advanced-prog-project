@@ -15,14 +15,15 @@
 void Map::update()
 {
     const float delta_time = TimeManager::get_delta_time();
-    if (Keyboard::is_key_pressed(Keyboard::Key::Left))
-        m_map_offset.x -= constants::hex_map_move_velocity * delta_time;
-    if (Keyboard::is_key_pressed(Keyboard::Key::Right))
-        m_map_offset.x += constants::hex_map_move_velocity * delta_time;
-    if (Keyboard::is_key_pressed(Keyboard::Key::Up))
-        m_map_offset.y -= constants::hex_map_move_velocity * delta_time;
-    if (Keyboard::is_key_pressed(Keyboard::Key::Down))
-        m_map_offset.y += constants::hex_map_move_velocity * delta_time;
+    const float speed = Keyboard::is_key_pressed(Keyboard::Key::L_Shift) ? 2.0f : 1.0f;
+    if (Keyboard::is_key_pressed(Keyboard::Key::Left) || Keyboard::is_key_pressed(Keyboard::Key::A))
+        m_map_offset.x -= constants::hex_map_move_velocity * delta_time * speed;
+    if (Keyboard::is_key_pressed(Keyboard::Key::Right) || Keyboard::is_key_pressed(Keyboard::Key::D))
+        m_map_offset.x += constants::hex_map_move_velocity * delta_time * speed;
+    if (Keyboard::is_key_pressed(Keyboard::Key::Up) || Keyboard::is_key_pressed(Keyboard::Key::W))
+        m_map_offset.y -= constants::hex_map_move_velocity * delta_time * speed;
+    if (Keyboard::is_key_pressed(Keyboard::Key::Down) || Keyboard::is_key_pressed(Keyboard::Key::S))
+        m_map_offset.y += constants::hex_map_move_velocity * delta_time * speed;
 }
 
 void Map::draw()

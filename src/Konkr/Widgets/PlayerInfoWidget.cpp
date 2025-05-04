@@ -22,6 +22,7 @@ PlayerInfoWidget::PlayerInfoWidget()
     undo_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
     undo_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_blue_button_hovered));
     undo_button->set_text("Undo");
+    undo_button->set_key_binding(Keyboard::Key::U);
     undo_button->set_on_click_callback([this] { send_undo_callback(); });
     undo_layout->add_widget(undo_button, Horizontal::Center, Vertical::Center);
 
@@ -84,24 +85,28 @@ PlayerInfoWidget::PlayerInfoWidget()
     m_villager_button->set_stretch({ 0.075f, 0.8f });
     m_villager_button->set_background_texture(ResourceManager::get_sprite(sprite_names::villager));
     m_villager_button->set_on_click_callback([this] { select_unit_type(HexEntity::Villager); });
+    m_villager_button->set_key_binding(Keyboard::Key::Num1);
     unit_layout->add_widget(m_villager_button);
 
     m_soldier_button = std::make_shared<GuiButton>();
     m_soldier_button->set_stretch({ 0.075f, 0.8f });
     m_soldier_button->set_background_texture(ResourceManager::get_sprite(sprite_names::soldier));
     m_soldier_button->set_on_click_callback([this] { select_unit_type(HexEntity::Soldier); });
+    m_soldier_button->set_key_binding(Keyboard::Key::Num2);
     unit_layout->add_widget(m_soldier_button);
 
     m_knight_button = std::make_shared<GuiButton>();
     m_knight_button->set_stretch({ 0.075f, 0.8f });
     m_knight_button->set_background_texture(ResourceManager::get_sprite(sprite_names::knight));
     m_knight_button->set_on_click_callback([this] { select_unit_type(HexEntity::Knight); });
+    m_knight_button->set_key_binding(Keyboard::Key::Num3);
     unit_layout->add_widget(m_knight_button);
 
     m_tower_button = std::make_shared<GuiButton>();
     m_tower_button->set_stretch({ 0.05f, 0.8f });
     m_tower_button->set_background_texture(ResourceManager::get_sprite(sprite_names::tower1));
     m_tower_button->set_on_click_callback([this] { select_unit_type(HexEntity::Tower); });
+    m_tower_button->set_key_binding(Keyboard::Key::Num4);
     unit_layout->add_widget(m_tower_button);
 
     // 4th panel : End turn button
@@ -114,6 +119,7 @@ PlayerInfoWidget::PlayerInfoWidget()
     end_turn_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
     end_turn_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_blue_button_hovered));
     end_turn_button->set_text("End");
+    end_turn_button->set_key_binding(Keyboard::Key::E);
     end_turn_button->set_on_click_callback([this] { send_end_turn_callback(); });
     end_turn_layout->add_widget(end_turn_button, Horizontal::Center, Vertical::Center);
 }

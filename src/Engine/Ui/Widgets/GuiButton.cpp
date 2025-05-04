@@ -43,6 +43,19 @@ void GuiButton::on_mouse_button_up(const Event::MouseButton& event)
     }
 }
 
+void GuiButton::on_key_pressed(const Event::KeyboardButton& event)
+{
+    if (!m_visible || m_disable)
+        return;
+
+    if (event.key == m_key_binding)
+    {
+        if (m_on_click_callback)
+            m_on_click_callback();
+        m_hovered = false;
+    }
+}
+
 void GuiButton::draw()
 {
     if (!m_visible)

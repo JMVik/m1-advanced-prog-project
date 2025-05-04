@@ -56,6 +56,26 @@ std::string engine_utils::keyboard_key_to_string(const Keyboard::Key key)
         return "Y";
     case Keyboard::Key::Z:
         return "Z";
+    case Keyboard::Key::Num0:
+        return "0";
+    case Keyboard::Key::Num1:
+        return "1";
+    case Keyboard::Key::Num2:
+        return "2";
+    case Keyboard::Key::Num3:
+        return "3";
+    case Keyboard::Key::Num4:
+        return "4";
+    case Keyboard::Key::Num5:
+        return "5";
+    case Keyboard::Key::Num6:
+        return "6";
+    case Keyboard::Key::Num7:
+        return "7";
+    case Keyboard::Key::Num8:
+        return "8";
+    case Keyboard::Key::Num9:
+        return "9";
     case Keyboard::Key::Left:
         return "Left";
     case Keyboard::Key::Right:
@@ -76,6 +96,10 @@ std::string engine_utils::keyboard_key_to_string(const Keyboard::Key key)
         return "Backspace";
     case Keyboard::Key::Escape:
         return "Escape";
+    case Keyboard::Key::L_Shift:
+        return "Left Shift";
+    case Keyboard::Key::R_Shift:
+        return "Right Shift";
     case Keyboard::Key::NotRecognized:
         return "Not recognized";
     default:

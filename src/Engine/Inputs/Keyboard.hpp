@@ -37,6 +37,16 @@ public:
         X,
         Y,
         Z,
+        Num0,
+        Num1,
+        Num2,
+        Num3,
+        Num4,
+        Num5,
+        Num6,
+        Num7,
+        Num8,
+        Num9,
         Left,
         Right,
         Up,
@@ -47,6 +57,9 @@ public:
         R_Ctrl,
         Escape,
         Backspace,
+        L_Shift,
+        R_Shift,
+        None
     };
 
     static bool is_key_pressed(Key key);

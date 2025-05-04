@@ -136,6 +136,26 @@ Keyboard::Key sdl::from_sdl_to_keyboard_key(const SDL_Scancode key)
         return Keyboard::Key::Y;
     case SDL_SCANCODE_Z:
         return Keyboard::Key::Z;
+    case SDL_SCANCODE_0:
+        return Keyboard::Key::Num0;
+    case SDL_SCANCODE_1:
+        return Keyboard::Key::Num1;
+    case SDL_SCANCODE_2:
+        return Keyboard::Key::Num2;
+    case SDL_SCANCODE_3:
+        return Keyboard::Key::Num3;
+    case SDL_SCANCODE_4:
+        return Keyboard::Key::Num4;
+    case SDL_SCANCODE_5:
+        return Keyboard::Key::Num5;
+    case SDL_SCANCODE_6:
+        return Keyboard::Key::Num6;
+    case SDL_SCANCODE_7:
+        return Keyboard::Key::Num7;
+    case SDL_SCANCODE_8:
+        return Keyboard::Key::Num8;
+    case SDL_SCANCODE_9:
+        return Keyboard::Key::Num9;
     case SDL_SCANCODE_LEFT:
         return Keyboard::Key::Left;
     case SDL_SCANCODE_RIGHT:
@@ -156,6 +176,10 @@ Keyboard::Key sdl::from_sdl_to_keyboard_key(const SDL_Scancode key)
         return Keyboard::Key::Escape;
     case SDL_SCANCODE_BACKSPACE:
         return Keyboard::Key::Backspace;
+    case SDL_SCANCODE_LSHIFT:
+        return Keyboard::Key::L_Shift;
+    case SDL_SCANCODE_RSHIFT:
+        return Keyboard::Key::R_Shift;
     default:
         return Keyboard::Key::NotRecognized;
     }
@@ -232,6 +256,26 @@ SDL_Scancode sdl::from_keyboard_key_to_sdl(const Keyboard::Key key)
         return SDL_SCANCODE_Y;
     case Keyboard::Key::Z:
         return SDL_SCANCODE_Z;
+    case Keyboard::Key::Num0:
+        return SDL_SCANCODE_0;
+    case Keyboard::Key::Num1:
+        return SDL_SCANCODE_1;
+    case Keyboard::Key::Num2:
+        return SDL_SCANCODE_2;
+    case Keyboard::Key::Num3:
+        return SDL_SCANCODE_3;
+    case Keyboard::Key::Num4:
+        return SDL_SCANCODE_4;
+    case Keyboard::Key::Num5:
+        return SDL_SCANCODE_5;
+    case Keyboard::Key::Num6:
+        return SDL_SCANCODE_6;
+    case Keyboard::Key::Num7:
+        return SDL_SCANCODE_7;
+    case Keyboard::Key::Num8:
+        return SDL_SCANCODE_8;
+    case Keyboard::Key::Num9:
+        return SDL_SCANCODE_9;
     case Keyboard::Key::Left:
         return SDL_SCANCODE_LEFT;
     case Keyboard::Key::Right:
@@ -252,6 +296,10 @@ SDL_Scancode sdl::from_keyboard_key_to_sdl(const Keyboard::Key key)
         return SDL_SCANCODE_ESCAPE;
     case Keyboard::Key::Backspace:
         return SDL_SCANCODE_BACKSPACE;
+    case Keyboard::Key::L_Shift:
+        return SDL_SCANCODE_LSHIFT;
+    case Keyboard::Key::R_Shift:
+        return SDL_SCANCODE_RSHIFT;
     default:
         return SDL_SCANCODE_UNKNOWN;
     }
