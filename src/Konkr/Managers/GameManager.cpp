@@ -225,7 +225,19 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
         from.value().get().set_entity(nullptr);
 
     if (previous_entity == HexEntity::Castle && check_player_dead(previous_owner))
+    {
         get_player_by_id(previous_owner).dead = true;
+        if (m_popup_ui)
+        {
+            PopupData data;
+            data.message = get_player_by_id(previous_owner).name + " has been eliminated !";
+            data.text_color = Color::White;
+            data.background_color = Color::Red;
+            data.fade_duration = 0.5f;
+            data.duration_seconds = 3.0f;
+            m_popup_ui->show_popup(data);
+        }
+    }
 
     check_cut_territory(previous_owner);
 

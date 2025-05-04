@@ -6,7 +6,6 @@
 #include "Konkr/Managers/GameManager.hpp"
 #include "Konkr/Managers/GameInteractionManager.hpp"
 #include "Konkr/Widgets/PauseMenu.hpp"
-#include "Konkr/Widgets/PlayerInfoWidget.hpp"
 
 class GameScene final : public Scene
 {
@@ -22,7 +21,6 @@ private:
 
     GuiPanel::SP m_game_menu = nullptr;
     PauseMenu::SP m_pause_menu = nullptr;
-    PlayerInfoWidget::SP m_player_ui = nullptr;
     Map::SP m_map = nullptr;
     GameManager::SP m_game_manager = nullptr;
     GameInteractionManager::SP m_game_interaction_manager = nullptr;

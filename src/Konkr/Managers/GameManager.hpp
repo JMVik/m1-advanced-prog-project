@@ -5,6 +5,7 @@
 #include "Konkr/Hex/Map.hpp"
 #include "Konkr/Models/Player.hpp"
 #include "Konkr/Widgets/PlayerInfoWidget.hpp"
+#include "Konkr/Widgets/PopupWidget.hpp"
 
 class GameManager final : public SceneObject
 {
@@ -32,6 +33,7 @@ public:
 
     [[nodiscard]] int get_current_player_id() const { return player_playing().id; }
     void set_player_ui(PlayerInfoWidget::SP ui);
+    void set_popup_ui(PopupWidget::SP ui) { m_popup_ui = std::move(ui); }
     void set_end_turn_callback(std::function<void()> callback) { m_end_turn_callback = std::move(callback); }
 
     using SP = std::shared_ptr<GameManager>;
@@ -160,6 +162,7 @@ private:
 
     Map::SP m_map;
     PlayerInfoWidget::SP m_player_ui;
+    PopupWidget::SP m_popup_ui;
     std::vector<Player> m_players;
     int m_index_player_playing { -1 };
     int m_round_number{ 1 };

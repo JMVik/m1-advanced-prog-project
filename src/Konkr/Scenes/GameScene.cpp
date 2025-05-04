@@ -54,23 +54,40 @@ void GameScene::init_game_ui(const GuiVerticalLayout::SP& main_layout)
     top_panel->set_stretch({ 1.0f, 0.075f });
     game_menu_layout->add_widget(top_panel, Horizontal::Center, Vertical::Top);
 
-    const GuiHorizontalLayout::SP game_menu_top_layout = create_layout<GuiHorizontalLayout>();
-    game_menu_top_layout->set_stretch({ 1.0f, 1.0f });
-    game_menu_top_layout->set_horizontal_start(Horizontal::Left);
-    game_menu_top_layout->set_offset_start_items({ 20, 0 });
-    top_panel->set_layout(game_menu_top_layout);
+    const GuiHorizontalLayout::SP top_main_layout = create_layout<GuiHorizontalLayout>();
+    top_main_layout->set_stretch({ 1.0f, 1.0f });
+    top_panel->set_layout(top_main_layout);
+
+    const GuiHorizontalLayout::SP game_menu_top_left_layout = create_layout<GuiHorizontalLayout>();
+    game_menu_top_left_layout->set_stretch({ 0.2f, 1.0f });
+    top_main_layout->add_layout(game_menu_top_left_layout);
+
+    const GuiAnchorLayout::SP game_menu_top_middle_layout = create_layout<GuiAnchorLayout>();
+    game_menu_top_middle_layout->set_stretch({ 0.6f, 1.0f });
+    top_main_layout->add_layout(game_menu_top_middle_layout);
+
+    const PopupWidget::SP popup_widget = create_widget<PopupWidget>();
+    popup_widget->set_stretch({ 1.0f, 1.0f });
+    game_menu_top_middle_layout->add_widget(popup_widget, Horizontal::Center, Vertical::Center);
+
+    const GuiHorizontalLayout::SP game_menu_top_right_layout = create_layout<GuiHorizontalLayout>();
+    game_menu_top_right_layout->set_stretch({ 0.2f, 1.0f });
+    game_menu_top_right_layout->set_horizontal_start(Horizontal::Right);
+    game_menu_top_right_layout->set_offset_start_items({ 20, 0 });
+    top_main_layout->add_layout(game_menu_top_right_layout);
 
     const GuiButton::SP settings_button = create_widget<GuiButton>();
     settings_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_gearwheel));
     settings_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_gearwheel_hovered));
     settings_button->set_pref_size({ 32, 32 });
     settings_button->set_on_click_callback([this] { m_pause_menu->toggle_pause_menu(); });
-    game_menu_top_layout->add_widget(settings_button);
+    game_menu_top_right_layout->add_widget(settings_button);
 
     const PlayerInfoWidget::SP player_info_widget = create_widget<PlayerInfoWidget>();
     player_info_widget->set_stretch({ 1.0f, 0.1f });
     game_menu_layout->add_widget(player_info_widget, Horizontal::Center, Vertical::Bottom);
 
+    m_game_manager->set_popup_ui(popup_widget);
     m_game_manager->set_player_ui(player_info_widget);
     m_game_interaction_manager->set_player_ui(player_info_widget);
 
