@@ -11,12 +11,13 @@
 
 struct Action
 {
-    std::optional<HexTile::REF> from;
-    HexTile::REF to;
+    std::optional<HexTile> from;
+    HexTile to;
     Entity::SP moving_entity;
     std::optional<Entity::SP> previous_entity;
     int previous_player_to;
     int cost;
+    std::vector<HexTile> previous_hex_tiles_states;
 };
 
 class GameManager final : public SceneObject
@@ -145,7 +146,7 @@ private:
     /// </summary>
     Player& get_player_by_id(int id);
 
-    void save_action_to_stack(HexTile::REF to, const Entity::SP &moving_entity, std::optional<HexTile::REF> from = std::nullopt);
+    void save_action_to_stack(const HexTile& to, const Entity::SP &moving_entity, const std::optional<HexTile>& from = std::nullopt);
 
     /// <summary>
     /// Check for all player if they can afford the salary of their units, if not units become bandits.
@@ -187,6 +188,7 @@ private:
     int m_number_of_turn{ 0 };
     std::function<void()> m_end_turn_callback = nullptr;
     std::function<void()> m_undo_callback = nullptr;
+    std::vector<HexTile> m_modified_tiles;
 };
 
 #endif // KONKR_GAME_MANAGER_HPP

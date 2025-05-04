@@ -94,7 +94,7 @@ std::vector<HexTile::REF> GameManager::get_possible_hex_moves(const Entity::SP& 
     {
         const HexTile& hex = hex_ref.get();
         return
-            (from.has_value() && from == hex) ? false : // TODO: à voir si on veut highlight la case de départ de l'unité
+            (from.has_value() && from == hex) ? false :
             (hex.has_building() && hex.get_player() == get_current_player_id()) ||
             (hex.has_entity() && !hex.has_building() && hex.get_decoration() != HexEntity::Bandit && hex.get_player() == get_current_player_id() && !is_merge_possible(moving_entity, hex)) ||
             (moving_entity->is_building() && hex.get_player() != get_current_player_id());
@@ -117,14 +117,17 @@ Player& GameManager::get_player_by_id(int id)
     throw std::runtime_error("Error: No player with this id found");
 }
 
-void GameManager::save_action_to_stack(const HexTile::REF to, const Entity::SP& moving_entity, const std::optional<HexTile::REF> from) {
+void GameManager::save_action_to_stack(const HexTile& to, const Entity::SP& moving_entity, const std::optional<HexTile>& from) {
+    const int previous_owner = to.get_player();
+
     const Action action{
         from,
         to,
         moving_entity,
-        to.get().get_entity(),
-        to.get().get_player(),
-        from.has_value() ? 0 : moving_entity->get_price()
+        to.get_entity(),
+        previous_owner,
+        from.has_value() ? 0 : moving_entity->get_price(),
+        m_modified_tiles
     };
     m_actions.push(action);
 }
@@ -134,15 +137,14 @@ void GameManager::undo_last_action()
     if (m_actions.empty())
         return;
 
-    const Action& action = m_actions.top();
+    HexContainer& hexes = m_map->get_map();
+    Action& action = m_actions.top();
 
     if (action.from.has_value())
     {
         // It is a unit movement
-        action.from.value().get().set_entity(action.moving_entity);
-
-        action.to.get().set_entity(action.previous_entity.value());
-        action.to.get().set_player(action.previous_player_to);
+        hexes.at(action.from.value().get_position()) = action.from.value();
+        hexes.at(action.to.get_position()) = action.to;
 
         std::dynamic_pointer_cast<Unit>(action.moving_entity)->has_moved_in_turn = false;
         std::dynamic_pointer_cast<Unit>(action.moving_entity)->bouncing = true;
@@ -150,19 +152,21 @@ void GameManager::undo_last_action()
     else
     {
         // It is an entity placement
-        action.to.get().set_entity(action.previous_entity.value());
-        action.to.get().set_player(action.previous_player_to);
+        hexes.at(action.to.get_position()) = action.to;
 
         player_playing().money += action.cost;
     }
 
-    if (get_current_player_id() != action.to.get().get_player())
-        player_playing().territories.erase(action.to);
-    if (action.previous_player_to != 0)
-        get_player_by_id(action.previous_player_to).territories.insert(action.to);
+    for (const HexTile& hex : action.previous_hex_tiles_states)
+    {
+        hexes.at(hex.get_position()) = hex;
+    }
 
     m_actions.pop();
 
+    insert_territories_linked_to_castle(player_playing());
+    if (action.previous_player_to != 0 && get_current_player_id() != action.previous_player_to)
+        insert_territories_linked_to_castle(get_player_by_id(action.previous_player_to));
     compute_safe_level_and_fences();
     player_playing().money_per_turn = compute_player_earn();
     update_player_ui();
@@ -172,7 +176,6 @@ void GameManager::move_decoration(HexTile& from, HexTile& to)
 {
     if (from == to) 
         return;
-    save_action_to_stack(std::ref(to), from.get_entity(), std::ref(from));
     apply_move_logic(from.get_entity(), to, from);
     update_player_ui();
 }
@@ -196,7 +199,6 @@ void GameManager::place_unit(HexTile& to, const HexEntity& entity_type)
             break;
     }
 
-    save_action_to_stack(std::ref(to), entity);
     apply_move_logic(entity, to);
     player_playing().money -= entity->get_price();
     update_player_ui();
@@ -240,6 +242,7 @@ void GameManager::check_cut_territory(int previous_owner)
         }
         if (!has_path_to_castle)
         {
+            m_modified_tiles.push_back(hex_ref.get());
             if (hex_ref.get().has_entity() && !hex_ref.get().has_building())
                 hex_ref.get().set_entity(std::make_shared<Bandit>(0));
             else
@@ -260,6 +263,9 @@ bool GameManager::check_player_dead(int player_id) const
 
 void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const std::optional<HexTile::REF> from)
 {
+    const HexTile previous_to = to;
+    const std::optional<HexTile> previous_from = from;
+
     const Unit::SP unit = std::dynamic_pointer_cast<Unit>(entity);
     if (unit && to.get_player() != get_current_player_id())
         unit->has_moved_in_turn = true;
@@ -288,6 +294,8 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
     check_cut_territory(previous_owner);
 
     insert_territories_linked_to_castle(player_playing());
+
+    save_action_to_stack(previous_to, entity, previous_from);
 
     compute_safe_level_and_fences();
     player_playing().money_per_turn = compute_player_earn();
@@ -399,6 +407,7 @@ void GameManager::compute_fences() const
 
 void GameManager::insert_territories_linked_to_castle(Player &player) const
 {
+    player.territories.clear();
     HexContainer& hexes = m_map->get_map();
     const std::vector<HexTile::REF> castles_of_player = hexes.get_player_castles(player.id);
     for (const HexTile::REF& hex_ref : hexes.get_player_hexes(player.id))
@@ -517,6 +526,8 @@ void GameManager::end_turn()
 
     while (!m_actions.empty())
         m_actions.pop();
+
+    m_modified_tiles.clear();
 
     player_playing().money_per_turn = compute_player_earn();
     player_playing().money = std::max(0, player_playing().money + player_playing().money_per_turn);
