@@ -1,5 +1,7 @@
 # Projet programmation avancée
 
+Équipe : Toussaint Jean-Matthieu (N°22101568) & Schoefolt Guillaume (N°21803103)
+
 ## Conventions utilisées
 On utilise le style de nommage "snake_case" de manière général.
 
