@@ -45,7 +45,7 @@ std::vector<Entity::SP> HexContainer::get_player_units_entities(const int player
 {
     std::vector<Entity::SP> units;
     for (const HexTile& hex : m_hex_map | std::views::values)
-        if (hex.get_player() == player && hex.has_unit())
+        if (hex.get_player() == player && hex.has_unit() && hex.get_decoration() != HexEntity::Bandit)
             units.push_back(hex.get_entity());
     return units;
 }

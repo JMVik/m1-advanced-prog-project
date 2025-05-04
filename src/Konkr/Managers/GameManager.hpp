@@ -6,6 +6,7 @@
 #include "Engine/Scenes/SceneObject.hpp"
 #include "Konkr/Hex/Map.hpp"
 #include "Konkr/Models/Player.hpp"
+#include "Konkr/Widgets/EndGameWidget.hpp"
 #include "Konkr/Widgets/PlayerInfoWidget.hpp"
 #include "Konkr/Widgets/PopupWidget.hpp"
 
@@ -49,6 +50,7 @@ public:
     [[nodiscard]] int get_current_player_id() const { return player_playing().id; }
     void set_player_ui(PlayerInfoWidget::SP ui);
     void set_popup_ui(PopupWidget::SP ui) { m_popup_ui = std::move(ui); }
+    void set_endgame_ui(EndGameWidget::SP ui) { m_endgame_ui = std::move(ui); }
     void set_end_turn_callback(std::function<void()> callback) { m_end_turn_callback = std::move(callback); }
     void set_undo_callback(std::function<void()> callback) { m_undo_callback = std::move(callback); }
 
@@ -181,6 +183,7 @@ private:
     Map::SP m_map;
     PlayerInfoWidget::SP m_player_ui;
     PopupWidget::SP m_popup_ui;
+    EndGameWidget::SP m_endgame_ui;
     std::vector<Player> m_players;
     int m_index_player_playing { -1 };
     std::stack<Action> m_actions;
@@ -189,6 +192,7 @@ private:
     std::function<void()> m_end_turn_callback = nullptr;
     std::function<void()> m_undo_callback = nullptr;
     std::vector<HexTile> m_modified_tiles;
+    std::vector<Player::REF> m_ranking;
 };
 
 #endif // KONKR_GAME_MANAGER_HPP

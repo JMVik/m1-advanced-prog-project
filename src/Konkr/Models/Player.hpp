@@ -19,6 +19,7 @@ public:
     Player(const int id, std::string name, const Color& color) : id(id), name(std::move(name)), color(color) {  }
 
     using SP = std::shared_ptr<Player>;
+    using REF = std::reference_wrapper<Player>;
 
     struct Hash
     {

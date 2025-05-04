@@ -165,6 +165,12 @@ void GameManager::undo_last_action()
 
     m_actions.pop();
 
+    if (get_current_player_id() != action.previous_player_to && !check_player_dead(action.previous_player_to))
+    {
+        get_player_by_id(action.previous_player_to).dead = false;
+        m_ranking.pop_back();
+    }
+
     insert_territories_linked_to_castle(player_playing());
     if (action.previous_player_to != 0 && get_current_player_id() != action.previous_player_to)
         insert_territories_linked_to_castle(get_player_by_id(action.previous_player_to));
@@ -288,6 +294,7 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
     if (previous_entity == HexEntity::Castle && check_player_dead(previous_owner))
     {
         get_player_by_id(previous_owner).dead = true;
+        m_ranking.push_back(get_player_by_id(previous_owner));
         if (m_popup_ui)
             m_popup_ui->show_popup(PopupFactory::create_player_eliminated(get_player_by_id(previous_owner)));
     }
@@ -300,6 +307,14 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
 
     compute_safe_level_and_fences();
     player_playing().money_per_turn = compute_player_earn();
+
+    const int players_alive = std::ranges::count_if(m_players, [](const Player& player){ return !player.dead; });
+    if (players_alive <= 1)
+    {
+        m_ranking.push_back(player_playing());
+        if (m_endgame_ui)
+            m_endgame_ui->set_ranking(m_ranking);
+    }
 }
 
 bool GameManager::can_move_decoration(const HexTile& hex) const

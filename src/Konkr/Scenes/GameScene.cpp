@@ -6,6 +6,7 @@
 #include "Engine/Utils/Logs.hpp"
 #include "Konkr/IO/MapFile.hpp"
 #include "Konkr/Utils/Constants.hpp"
+#include "Konkr/Widgets/EndGameWidget.hpp"
 #include "Konkr/Widgets/PauseMenu.hpp"
 
 void GameScene::init()
@@ -21,6 +22,7 @@ void GameScene::on_enter()
 {
     m_map->set_map(map_file::read_map(SceneManager::get_scene_data<std::string>(constants::menu_map_selected)));
     m_pause_menu->hide();
+    m_endgame->hide();
     m_game_menu->show();
     Scene::on_enter();
 }
@@ -36,6 +38,7 @@ void GameScene::setup_ui()
 {
     const GuiVerticalLayout::SP main_layout = create_layout<GuiVerticalLayout>();
     init_pause_menu(main_layout);
+    init_endgame_menu(main_layout);
     init_game_ui(main_layout);
     set_layout(main_layout);
 }
@@ -89,13 +92,21 @@ void GameScene::init_game_ui(const GuiVerticalLayout::SP& main_layout)
 
     m_game_manager->set_popup_ui(popup_widget);
     m_game_manager->set_player_ui(player_info_widget);
+    m_game_manager->set_endgame_ui(m_endgame);
     m_game_interaction_manager->set_player_ui(player_info_widget);
 
     m_pause_menu->set_associated_widget(m_game_menu);
+    m_endgame->set_associated_widget(m_game_menu);
 }
 
 void GameScene::init_pause_menu(const GuiVerticalLayout::SP& main_layout)
 {
     m_pause_menu = create_widget<PauseMenu>();
     main_layout->add_widget(m_pause_menu);
+}
+
+void GameScene::init_endgame_menu(const GuiVerticalLayout::SP& main_layout)
+{
+    m_endgame = create_widget<EndGameWidget>();
+    main_layout->add_widget(m_endgame);
 }

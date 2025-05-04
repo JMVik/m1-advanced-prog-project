@@ -9,6 +9,7 @@ class Bandit final : public Unit
 public:
     [[nodiscard]] HexEntity get_decoration() const override { return HexEntity::Bandit; }
     [[nodiscard]] int get_level() const override { return constants::bandit_level; }
+    [[nodiscard]] bool is_movable() const override { return false; }
 
     using SP = std::shared_ptr<Bandit>;
 };
