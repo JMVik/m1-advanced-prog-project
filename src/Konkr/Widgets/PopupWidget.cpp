@@ -21,11 +21,21 @@ void PopupWidget::show_popup(const PopupData& data)
         start_next_popup();
 }
 
+void PopupWidget::clear()
+{
+    m_popup_queue = {};
+    hide_current_popup();
+}
+
+
 void PopupWidget::update()
 {
     GuiPanel::update();
 
     if (!m_is_showing)
+        return;
+
+    if (m_current_popup.duration_seconds == 0.0f)
         return;
 
     const auto current_time = std::chrono::steady_clock::now();

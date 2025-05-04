@@ -551,17 +551,21 @@ int GameManager::compute_player_earn() const
 void GameManager::setup_players()
 {
     m_players.clear();
+    m_popup_ui->clear();
+    m_player_ui->show();
 
     const int number_of_players = compute_number_of_player();
     if (number_of_players > 4)
     {
         logs::error("Too many players, maximum is 4");
-        throw std::runtime_error("Too many players, maximum is 4");
+        m_popup_ui->show_popup(PopupFactory::create_load_map_error("Too many players, maximum is 4"));
+        m_player_ui->hide();
     }
     if (number_of_players < 2)
     {
         logs::error("Not enough players, minimum is 2");
-        throw std::runtime_error("Not enough players, minimum is 2");
+        m_popup_ui->show_popup(PopupFactory::create_load_map_error("Not enough players, minimum is 2"));
+        m_player_ui->hide();
     }
     m_players.reserve(number_of_players);
     for (int i = 0; i < number_of_players; i++)

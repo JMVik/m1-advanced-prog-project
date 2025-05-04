@@ -6,13 +6,15 @@
 #include <chrono>
 #include <queue>
 
+#include "Konkr/Utils/Constants.hpp"
+
 struct PopupData
 {
     std::string message;
     Color text_color{Color::White};
     Color background_color{0, 0, 0, 200};
-    float duration_seconds{3.0f};
-    float fade_duration{0.5f};
+    float duration_seconds{constants::default_total_duration};
+    float fade_duration{constants::default_fade_duration};
 };
 
 class PopupWidget final : public GuiPanel
@@ -21,6 +23,7 @@ public:
     PopupWidget();
 
     void show_popup(const PopupData& data);
+    void clear();
 
     void update() override;
 

@@ -247,6 +247,7 @@ namespace constants
 
     inline constexpr float default_total_duration{ 3.0f };
     inline constexpr float default_fade_duration{ 0.5f };
+    inline constexpr float infinite_total_duration{ 0.0f };
 
 } // namespace constants
 
