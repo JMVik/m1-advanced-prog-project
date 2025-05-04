@@ -460,7 +460,7 @@ void GameManager::set_player_ui(PlayerInfoWidget::SP ui)
 {
     m_player_ui = std::move(ui);
     m_player_ui->set_end_turn_callback([this] { end_turn(); });
-    m_player_ui->set_undo_callback([this] { undo_last_action(); });
+    m_player_ui->add_undo_callback([this] { undo_last_action(); });
 }
 
 void GameManager::check_if_player_can_afford_units_salary()

@@ -27,7 +27,7 @@ public:
     /// </summary>
     void set_end_turn_callback(std::function<void()> callback) { m_end_turn_callback = std::move(callback); }
 
-    void set_undo_callback(std::function<void()> callback) { m_undo_callback = std::move(callback); }
+    void add_undo_callback(std::function<void()> callback) { m_undo_callbacks.push_back(std::move(callback)); }
 
     using SP = std::shared_ptr<PlayerInfoWidget>;
 
@@ -53,7 +53,7 @@ private:
 
     std::function<void(HexEntity)> m_on_unit_selected_callback = nullptr;
     std::function<void()> m_end_turn_callback = nullptr;
-    std::function<void()> m_undo_callback = nullptr;
+    std::vector<std::function<void()>> m_undo_callbacks;
 
     GuiButton::SP m_villager_button;
     GuiButton::SP m_soldier_button;

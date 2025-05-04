@@ -161,8 +161,8 @@ void PlayerInfoWidget::send_end_turn_callback() const
 
 void PlayerInfoWidget::send_undo_callback() const
 {
-    if (m_undo_callback)
-        m_undo_callback();
+    for (const std::function<void()>& callback : m_undo_callbacks)
+        callback();
 }
 
 void PlayerInfoWidget::reset_unit_buttons(const Player& player) const

@@ -34,6 +34,8 @@ private:
     /// </summary>
     void handle_unit_selection(HexEntity entity_type);
 
+    void handle_undo();
+
     static SpriteType get_tower_sprite_type_for_player(int player_id);
 
     Map::SP m_map;

@@ -20,6 +20,7 @@ void GameInteractionManager::set_player_ui(PlayerInfoWidget::SP player_ui)
 {
     m_player_ui = std::move(player_ui);
     m_player_ui->set_on_unit_selected_callback([this](const HexEntity unit_type) { handle_unit_selection(unit_type); });
+    m_player_ui->add_undo_callback([this] { handle_undo(); });
 }
 
 void GameInteractionManager::on_mouse_button_down(const Event::MouseButton& event)
@@ -204,6 +205,14 @@ void GameInteractionManager::handle_unit_selection(const HexEntity entity_type)
     m_possible_hex_moves = m_game_manager->get_possible_hex_moves(temp_entity, std::nullopt);
     for (HexTile::REF& hex_ref : m_possible_hex_moves)
         hex_ref.get().highlighted = true;
+}
+
+void GameInteractionManager::handle_undo()
+{
+    if (m_from_hex.has_value())
+        m_from_hex.value().get().disable_decoration = false;
+    for (HexTile::REF& hex_ref : m_possible_hex_moves)
+        hex_ref.get().highlighted = false;
 }
 
 SpriteType GameInteractionManager::get_tower_sprite_type_for_player(int player_id)
