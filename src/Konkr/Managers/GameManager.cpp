@@ -4,7 +4,6 @@
 
 #include <queue>
 #include <utility>
-#include <unordered_set>
 
 #include "Engine/Utils/Random.hpp"
 #include "Engine/Utils/Utils.hpp"
@@ -450,7 +449,7 @@ void GameManager::start_game()
 {
     setup_players();
     m_round_number = 1;
-    if (!m_players.empty() && m_end_turn_callback)
+    if (std::ranges::count_if(m_players, [](const Player& player){ return !player.dead; }) > 0 && m_end_turn_callback)
         m_end_turn_callback();
 }
 
@@ -563,46 +562,54 @@ int GameManager::compute_player_earn() const
 
 void GameManager::setup_players()
 {
-    m_players.clear();
+    m_players = {
+           Player{1, "Player 1", constants::player_colors[0]},
+           Player{2, "Player 2", constants::player_colors[1]},
+           Player{3, "Player 3", constants::player_colors[2]},
+           Player{4, "Player 4", constants::player_colors[3]},
+    };
+
     m_popup_ui->clear();
     m_player_ui->show();
 
-    const int number_of_players = compute_number_of_player();
-    if (number_of_players > 4)
+    const std::set<int> players_id = compute_number_of_player();
+
+    for (Player& player : m_players)
+        if (!players_id.contains(player.id))
+            player.dead = true;
+
+    if (players_id.size() > 4)
     {
         logs::error("Too many players, maximum is 4");
         m_popup_ui->show_popup(PopupFactory::create_load_map_error("Too many players, maximum is 4"));
         m_player_ui->hide();
         return;
     }
-    if (number_of_players < 2)
+    if (players_id.size() < 2)
     {
         logs::error("Not enough players, minimum is 2");
         m_popup_ui->show_popup(PopupFactory::create_load_map_error("Not enough players, minimum is 2"));
         m_player_ui->hide();
         return;
     }
-    m_players.reserve(number_of_players);
-    for (int i = 0; i < number_of_players; i++)
-        m_players.emplace_back(i + 1, "Player " + std::to_string(i + 1), constants::player_colors[i]);
 
     init_players_active_territories();
-    m_index_player_playing = 0;
+    m_index_player_playing = *players_id.begin() - 1;
     player_playing().money_per_turn = compute_player_earn();
     player_playing().money = std::max(0, player_playing().money + player_playing().money_per_turn);
     update_player_ui();
 }
 
-int GameManager::compute_number_of_player() const
+std::set<int> GameManager::compute_number_of_player() const
 {
     HexContainer& hexes = m_map->get_map();
 
-    std::unordered_set<int> players;
+    std::set<int> players_id;
     for (const HexTile::REF& city_hall_ref : hexes.get_castles())
     {
         const int player_id = city_hall_ref.get().get_player();
         if (player_id > 0)
-            players.insert(player_id);
+            players_id.insert(player_id);
     }
-    return static_cast<int>(players.size());
+    return players_id;
 }

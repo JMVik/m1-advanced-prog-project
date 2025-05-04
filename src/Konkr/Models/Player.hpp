@@ -16,6 +16,7 @@ inline bool operator==(const HexTile::REF& ref1, const HexTile::REF& ref2)
 class Player
 {
 public:
+    Player() = default;
     Player(const int id, std::string name, const Color& color) : id(id), name(std::move(name)), color(color) {  }
 
     using SP = std::shared_ptr<Player>;

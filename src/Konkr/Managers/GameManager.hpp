@@ -2,6 +2,7 @@
 #define KONKR_GAME_MANAGER_HPP
 
 #include <stack>
+#include <set>
 
 #include "Engine/Scenes/SceneObject.hpp"
 #include "Konkr/Hex/Map.hpp"
@@ -102,7 +103,7 @@ private:
     /// <summary>
     /// Search inside the map and count how many different players are present.
     /// </summary>
-    [[nodiscard]] int compute_number_of_player() const;
+    [[nodiscard]] std::set<int> compute_number_of_player() const;
 
     /// <summary>
     /// Create the player list and set the first player to play.
@@ -184,7 +185,7 @@ private:
     PlayerInfoWidget::SP m_player_ui;
     PopupWidget::SP m_popup_ui;
     EndGameWidget::SP m_endgame_ui;
-    std::vector<Player> m_players;
+    std::array<Player, 4> m_players{};
     int m_index_player_playing { -1 };
     std::stack<Action> m_actions;
     int m_round_number{ 1 };
