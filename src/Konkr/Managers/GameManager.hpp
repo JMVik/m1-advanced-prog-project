@@ -1,11 +1,23 @@
 #ifndef KONKR_GAME_MANAGER_HPP
 #define KONKR_GAME_MANAGER_HPP
 
+#include <stack>
+
 #include "Engine/Scenes/SceneObject.hpp"
 #include "Konkr/Hex/Map.hpp"
 #include "Konkr/Models/Player.hpp"
 #include "Konkr/Widgets/PlayerInfoWidget.hpp"
 #include "Konkr/Widgets/PopupWidget.hpp"
+
+struct Action
+{
+    std::optional<HexTile::REF> from;
+    HexTile::REF to;
+    Entity::SP moving_entity;
+    std::optional<Entity::SP> previous_entity;
+    int previous_player_to;
+    int cost;
+};
 
 class GameManager final : public SceneObject
 {
@@ -31,10 +43,13 @@ public:
 
     [[nodiscard]] bool can_move_decoration(const HexTile& hex) const;
 
+    void undo_last_action();
+
     [[nodiscard]] int get_current_player_id() const { return player_playing().id; }
     void set_player_ui(PlayerInfoWidget::SP ui);
     void set_popup_ui(PopupWidget::SP ui) { m_popup_ui = std::move(ui); }
     void set_end_turn_callback(std::function<void()> callback) { m_end_turn_callback = std::move(callback); }
+    void set_undo_callback(std::function<void()> callback) { m_undo_callback = std::move(callback); }
 
     using SP = std::shared_ptr<GameManager>;
 
@@ -130,6 +145,8 @@ private:
     /// </summary>
     Player& get_player_by_id(int id);
 
+    void save_action_to_stack(HexTile::REF to, const Entity::SP &moving_entity, std::optional<HexTile::REF> from = std::nullopt);
+
     /// <summary>
     /// Check for all player if they can afford the salary of their units, if not units become bandits.
     /// </summary>
@@ -165,9 +182,11 @@ private:
     PopupWidget::SP m_popup_ui;
     std::vector<Player> m_players;
     int m_index_player_playing { -1 };
+    std::stack<Action> m_actions;
     int m_round_number{ 1 };
     int m_number_of_turn{ 0 };
     std::function<void()> m_end_turn_callback = nullptr;
+    std::function<void()> m_undo_callback = nullptr;
 };
 
 #endif // KONKR_GAME_MANAGER_HPP

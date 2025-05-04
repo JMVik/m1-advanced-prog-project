@@ -27,6 +27,8 @@ public:
     /// </summary>
     void set_end_turn_callback(std::function<void()> callback) { m_end_turn_callback = std::move(callback); }
 
+    void set_undo_callback(std::function<void()> callback) { m_undo_callback = std::move(callback); }
+
     using SP = std::shared_ptr<PlayerInfoWidget>;
 
 private:
@@ -42,6 +44,7 @@ private:
 
     void select_unit_type(HexEntity type) const;
     void send_end_turn_callback() const;
+    void send_undo_callback() const;
 
     GuiText::SP m_name_label;
     GuiText::SP m_total_money_label;
@@ -50,6 +53,7 @@ private:
 
     std::function<void(HexEntity)> m_on_unit_selected_callback = nullptr;
     std::function<void()> m_end_turn_callback = nullptr;
+    std::function<void()> m_undo_callback = nullptr;
 
     GuiButton::SP m_villager_button;
     GuiButton::SP m_soldier_button;

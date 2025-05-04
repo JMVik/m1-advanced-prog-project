@@ -117,10 +117,62 @@ Player& GameManager::get_player_by_id(int id)
     throw std::runtime_error("Error: No player with this id found");
 }
 
+void GameManager::save_action_to_stack(const HexTile::REF to, const Entity::SP& moving_entity, const std::optional<HexTile::REF> from) {
+    const Action action{
+        from,
+        to,
+        moving_entity,
+        to.get().get_entity(),
+        to.get().get_player(),
+        from.has_value() ? 0 : moving_entity->get_price()
+    };
+    m_actions.push(action);
+}
+
+void GameManager::undo_last_action()
+{
+    if (m_actions.empty())
+        return;
+
+    const Action& action = m_actions.top();
+
+    if (action.from.has_value())
+    {
+        // It is a unit movement
+        action.from.value().get().set_entity(action.moving_entity);
+
+        action.to.get().set_entity(action.previous_entity.value());
+        action.to.get().set_player(action.previous_player_to);
+
+        std::dynamic_pointer_cast<Unit>(action.moving_entity)->has_moved_in_turn = false;
+        std::dynamic_pointer_cast<Unit>(action.moving_entity)->bouncing = true;
+    }
+    else
+    {
+        // It is an entity placement
+        action.to.get().set_entity(action.previous_entity.value());
+        action.to.get().set_player(action.previous_player_to);
+
+        player_playing().money += action.cost;
+    }
+
+    if (get_current_player_id() != action.to.get().get_player())
+        player_playing().territories.erase(action.to);
+    if (action.previous_player_to != 0)
+        get_player_by_id(action.previous_player_to).territories.insert(action.to);
+
+    m_actions.pop();
+
+    compute_safe_level_and_fences();
+    player_playing().money_per_turn = compute_player_earn();
+    update_player_ui();
+}
+
 void GameManager::move_decoration(HexTile& from, HexTile& to)
 {
     if (from == to) 
         return;
+    save_action_to_stack(std::ref(to), from.get_entity(), std::ref(from));
     apply_move_logic(from.get_entity(), to, from);
     update_player_ui();
 }
@@ -144,6 +196,7 @@ void GameManager::place_unit(HexTile& to, const HexEntity& entity_type)
             break;
     }
 
+    save_action_to_stack(std::ref(to), entity);
     apply_move_logic(entity, to);
     player_playing().money -= entity->get_price();
     update_player_ui();
@@ -229,9 +282,7 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
     {
         get_player_by_id(previous_owner).dead = true;
         if (m_popup_ui)
-        {
             m_popup_ui->show_popup(PopupFactory::create_player_eliminated(get_player_by_id(previous_owner)));
-        }
     }
 
     check_cut_territory(previous_owner);
@@ -400,6 +451,7 @@ void GameManager::set_player_ui(PlayerInfoWidget::SP ui)
 {
     m_player_ui = std::move(ui);
     m_player_ui->set_end_turn_callback([this] { end_turn(); });
+    m_player_ui->set_undo_callback([this] { undo_last_action(); });
 }
 
 void GameManager::check_if_player_can_afford_units_salary()
@@ -462,6 +514,9 @@ void GameManager::end_turn()
     do
         m_index_player_playing = (m_index_player_playing + 1) % static_cast<int>(m_players.size());
     while (player_playing().dead);
+
+    while (!m_actions.empty())
+        m_actions.pop();
 
     player_playing().money_per_turn = compute_player_earn();
     player_playing().money = std::max(0, player_playing().money + player_playing().money_per_turn);

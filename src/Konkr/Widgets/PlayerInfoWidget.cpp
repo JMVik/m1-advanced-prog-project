@@ -22,6 +22,7 @@ PlayerInfoWidget::PlayerInfoWidget()
     undo_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
     undo_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_blue_button_hovered));
     undo_button->set_text("Undo");
+    undo_button->set_on_click_callback([this] { send_undo_callback(); });
     undo_layout->add_widget(undo_button, Horizontal::Center, Vertical::Center);
 
     // 2nd panel : Player information
@@ -150,6 +151,12 @@ void PlayerInfoWidget::send_end_turn_callback() const
 {
     if (m_end_turn_callback)
         m_end_turn_callback();
+}
+
+void PlayerInfoWidget::send_undo_callback() const
+{
+    if (m_undo_callback)
+        m_undo_callback();
 }
 
 void PlayerInfoWidget::reset_unit_buttons(const Player& player) const
