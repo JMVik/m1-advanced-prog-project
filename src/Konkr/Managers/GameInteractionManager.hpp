@@ -1,5 +1,5 @@
-#ifndef KONKR_GAME_UI_HPP
-#define KONKR_GAME_UI_HPP
+#ifndef KONKR_GAME_INTERACTION_MANAGER_HPP
+#define KONKR_GAME_INTERACTION_MANAGER_HPP
 
 #include "Engine/Scenes/SceneObject.hpp"
 #include "Engine/Graphics/Sprite.hpp"
@@ -50,4 +50,4 @@ private:
     std::vector<Entity::SP> m_player_units;
 };
 
-#endif // KONKR_GAME_UI_HPP
+#endif // KONKR_GAME_INTERACTION_MANAGER_HPP

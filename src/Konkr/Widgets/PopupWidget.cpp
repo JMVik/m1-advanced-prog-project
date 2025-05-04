@@ -1,7 +1,8 @@
 #include "Konkr/Widgets/PopupWidget.hpp"
 
-PopupWidget::PopupWidget() {
-    GuiPanel::set_background_color({ 0, 0, 0, 200 });
+PopupWidget::PopupWidget()
+{
+    m_background_color = { 0, 0, 0, 200 };
 
     const GuiAnchorLayout::SP main_layout = std::make_shared<GuiAnchorLayout>();
     main_layout->set_stretch({ 0.6f, 1.0f });
@@ -79,7 +80,7 @@ void PopupWidget::hide_current_popup()
     m_is_showing = false;
 }
 
-void PopupWidget::apply_fade_effect(float fade_progress)
+void PopupWidget::apply_fade_effect(const float fade_progress)
 {
     if (!m_is_showing)
       return;

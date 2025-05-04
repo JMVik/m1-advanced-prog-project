@@ -150,9 +150,7 @@ void EndGameWidget::set_ranking(const std::vector<Player::REF>& ranking)
     }
 
     for (int j = i; j < static_cast<int>(m_players_name.size()); j++)
-    {
         m_players_name[j]->set_text("");
-    }
 
     m_associated_widget->hide();
     GuiPanel::show();

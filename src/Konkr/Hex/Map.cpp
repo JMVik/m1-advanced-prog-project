@@ -47,6 +47,12 @@ void Map::on_mouse_wheel(const Event::MouseWheel& event)
     }
 }
 
+void Map::on_enter()
+{
+    m_map_offset.x = m_map_offset.y = 0.0f;
+    m_hex_size = constants::initial_hex_size;
+}
+
 void Map::on_key_pressed(const Event::KeyboardButton& event)
 {
     if (event.key == Keyboard::Key::R)

@@ -14,9 +14,9 @@ public:
     void set_ranking(const std::vector<Player::REF>& ranking);
 
     using SP = std::shared_ptr<EndGameWidget>;
+
 private:
     GuiWidget::SP m_associated_widget = nullptr;
-
     std::vector<GuiText::SP> m_players_name;
 };
 

@@ -120,14 +120,14 @@ Player& GameManager::get_player_by_id(int id)
 void GameManager::save_action_to_stack(const HexTile& to, const Entity::SP& moving_entity, const std::optional<HexTile>& from) {
     const int previous_owner = to.get_player();
 
-    const Action action{
-        from,
-        to,
-        moving_entity,
-        to.get_entity(),
-        previous_owner,
-        from.has_value() ? 0 : moving_entity->get_price(),
-        m_modified_tiles
+    const Action action {
+        .from = from,
+        .to = to,
+        .moving_entity = moving_entity,
+        .previous_entity = to.get_entity(),
+        .previous_player_to = previous_owner,
+        .cost = from.has_value() ? 0 : moving_entity->get_price(),
+        .previous_hex_tiles_states = m_modified_tiles
     };
     m_actions.push(action);
     m_modified_tiles.clear();
@@ -139,7 +139,7 @@ void GameManager::undo_last_action()
         return;
 
     HexContainer& hexes = m_map->get_map();
-    Action& action = m_actions.top();
+    const Action& action = m_actions.top();
 
     if (action.from.has_value())
     {
@@ -159,9 +159,7 @@ void GameManager::undo_last_action()
     }
 
     for (const HexTile& hex : action.previous_hex_tiles_states)
-    {
         hexes.at(hex.get_position()) = hex;
-    }
 
     m_actions.pop();
 
@@ -228,7 +226,7 @@ Entity::SP GameManager::check_and_apply_merge(const Entity::SP& entity, const He
     return merged_entity ? merged_entity : entity;
 }
 
-void GameManager::check_cut_territory(int previous_owner)
+void GameManager::check_cut_territory(const int previous_owner)
 {
     if (previous_owner == 0)
         return;
@@ -294,7 +292,7 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
     if (previous_entity == HexEntity::Castle && check_player_dead(previous_owner))
     {
         get_player_by_id(previous_owner).dead = true;
-        m_ranking.push_back(get_player_by_id(previous_owner));
+        m_ranking.emplace_back(get_player_by_id(previous_owner));
         if (m_popup_ui)
             m_popup_ui->show_popup(PopupFactory::create_player_eliminated(get_player_by_id(previous_owner)));
     }
@@ -308,10 +306,10 @@ void GameManager::apply_move_logic(const Entity::SP& entity, HexTile& to, const 
     compute_safe_level_and_fences();
     player_playing().money_per_turn = compute_player_earn();
 
-    const int players_alive = std::ranges::count_if(m_players, [](const Player& player){ return !player.dead; });
+    const int players_alive = static_cast<int>(std::ranges::count_if(m_players, [](const Player& player){ return !player.dead; }));
     if (players_alive <= 1)
     {
-        m_ranking.push_back(player_playing());
+        m_ranking.emplace_back(player_playing());
         if (m_endgame_ui)
             m_endgame_ui->set_ranking(m_ranking);
     }
@@ -452,7 +450,7 @@ void GameManager::start_game()
 {
     setup_players();
     m_round_number = 1;
-    if (m_end_turn_callback)
+    if (!m_players.empty() && m_end_turn_callback)
         m_end_turn_callback();
 }
 
@@ -575,12 +573,14 @@ void GameManager::setup_players()
         logs::error("Too many players, maximum is 4");
         m_popup_ui->show_popup(PopupFactory::create_load_map_error("Too many players, maximum is 4"));
         m_player_ui->hide();
+        return;
     }
     if (number_of_players < 2)
     {
         logs::error("Not enough players, minimum is 2");
         m_popup_ui->show_popup(PopupFactory::create_load_map_error("Not enough players, minimum is 2"));
         m_player_ui->hide();
+        return;
     }
     m_players.reserve(number_of_players);
     for (int i = 0; i < number_of_players; i++)

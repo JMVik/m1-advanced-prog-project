@@ -16,6 +16,7 @@ public:
     void draw() override;
     void draw_hex(const HexTile& hex) const;
 
+    void on_enter() override;
     void on_key_pressed(const Event::KeyboardButton& event) override;
     void on_mouse_wheel(const Event::MouseWheel& event) override;
     void on_mouse_button_down(const Event::MouseButton& event) override;
