@@ -7,8 +7,6 @@
 class Soldier final : public Unit
 {
 public:
-    explicit Soldier(const int player_id) : Unit(player_id) {  }
-
     [[nodiscard]] HexEntity get_decoration() const override { return HexEntity::Soldier; }
     [[nodiscard]] int get_level() const override { return constants::soldier_level; }
     [[nodiscard]] int get_price() const override { return constants::soldier_price; }

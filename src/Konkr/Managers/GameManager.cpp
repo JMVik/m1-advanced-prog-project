@@ -187,16 +187,16 @@ void GameManager::place_unit(HexTile& to, const HexEntity& entity_type)
     switch (entity_type)
     {
         case HexEntity::Villager:
-            entity = std::make_shared<Villager>(get_current_player_id());
+            entity = std::make_shared<Villager>();
             break;
         case HexEntity::Soldier:
-            entity = std::make_shared<Soldier>(get_current_player_id());
+            entity = std::make_shared<Soldier>();
             break;
         case HexEntity::Knight:
-            entity = std::make_shared<Knight>(get_current_player_id());
+            entity = std::make_shared<Knight>();
             break;
         case HexEntity::Tower:
-            entity = std::make_shared<Tower>(get_current_player_id());
+            entity = std::make_shared<Tower>();
             break;
     }
 
@@ -212,11 +212,11 @@ Entity::SP GameManager::check_and_apply_merge(const Entity::SP& entity, const He
         && to.get_player() == get_current_player_id() && to.get_entity()->get_level() == entity->get_level())
     {
         if (entity->get_level() == constants::villager_level)
-            merged_entity = std::make_shared<Soldier>(get_current_player_id());
+            merged_entity = std::make_shared<Soldier>();
         if (entity->get_level() == constants::soldier_level)
-            merged_entity = std::make_shared<Knight>(get_current_player_id());
+            merged_entity = std::make_shared<Knight>();
         if (entity->get_level() == constants::knight_level)
-            merged_entity = std::make_shared<Hero>(get_current_player_id());
+            merged_entity = std::make_shared<Hero>();
     }
 
     return merged_entity ? merged_entity : entity;
@@ -245,7 +245,7 @@ void GameManager::check_cut_territory(int previous_owner)
         {
             m_modified_tiles.push_back(hex_ref.get());
             if (hex_ref.get().has_entity() && !hex_ref.get().has_building())
-                hex_ref.get().set_entity(std::make_shared<Bandit>(0));
+                hex_ref.get().set_entity(std::make_shared<Bandit>());
             else
                 hex_ref.get().set_entity(nullptr);
             hex_ref.get().set_player(0);
@@ -477,7 +477,7 @@ void GameManager::check_if_player_can_afford_units_salary()
         {
             player.money = 0;
             for (HexTile::REF& hex_ref : hexes.get_hexes_if([player](const HexTile::REF hex){ return hex.get().get_player() == player.id && hex.get().has_entity() && !hex.get().has_building(); }))
-                hex_ref.get().set_entity(std::make_shared<Bandit>(0));
+                hex_ref.get().set_entity(std::make_shared<Bandit>());
         }
     }
     compute_safe_level_and_fences();

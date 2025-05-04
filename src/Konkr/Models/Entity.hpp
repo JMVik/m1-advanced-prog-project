@@ -6,7 +6,7 @@
 class Entity
 {
 public:
-    explicit Entity(const int player_id) : player_id(player_id) { }
+    Entity() = default;
     virtual ~Entity() = default;
     Entity(const Entity&) = delete;
     Entity& operator=(const Entity&) = delete;
@@ -21,8 +21,6 @@ public:
     [[nodiscard]] virtual int get_level() const = 0;
     [[nodiscard]] virtual int get_price() const { return 0; }
     [[nodiscard]] virtual int get_cost_per_turn() const = 0;
-
-    int player_id;
 
     bool bouncing = false;
     float bounce_offset = 0.0f;

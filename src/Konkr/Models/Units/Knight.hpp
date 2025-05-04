@@ -7,8 +7,6 @@
 class Knight final : public Unit
 {
 public:
-    explicit Knight(const int player_id) : Unit(player_id) { }
-
     [[nodiscard]] HexEntity get_decoration() const override { return HexEntity::Knight; }
     [[nodiscard]] int get_level() const override { return constants::knight_level; }
     [[nodiscard]] int get_price() const override { return constants::knight_price; }

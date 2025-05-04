@@ -7,8 +7,6 @@
 class Tower final : public Building
 {
 public:
-    explicit Tower(const int player_id) : Building(player_id) { }
-
     [[nodiscard]] HexEntity get_decoration() const override { return HexEntity::Tower; }
     [[nodiscard]] int get_level() const override { return constants::tower_level; }
     [[nodiscard]] int get_price() const override { return constants::tower_price; }

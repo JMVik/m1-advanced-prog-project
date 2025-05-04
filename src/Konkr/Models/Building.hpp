@@ -6,8 +6,6 @@
 class Building : public Entity
 {
 public:
-    explicit Building(const int player_id) : Entity(player_id) { }
-
     using SP = std::shared_ptr<Building>;
 
     [[nodiscard]] bool is_movable() const override { return false; }

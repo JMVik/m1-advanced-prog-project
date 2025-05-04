@@ -43,18 +43,18 @@ namespace
         return HexType::Unknown;
     }
 
-    Entity::SP string_to_entity(const std::string& decoration_str, const int player)
+    Entity::SP string_to_entity(const std::string& decoration_str)
     {
         if (decoration_str == "V")
-            return std::make_shared<Villager>(player);
+            return std::make_shared<Villager>();
         if (decoration_str == "C")
-            return std::make_shared<Castle>(player);
+            return std::make_shared<Castle>();
         if (decoration_str == "T")
-            return std::make_shared<Tower>(player);
+            return std::make_shared<Tower>();
         if (decoration_str == "S")
-            return std::make_shared<Soldier>(player);
+            return std::make_shared<Soldier>();
         if (decoration_str == "K")
-            return std::make_shared<Knight>(player);
+            return std::make_shared<Knight>();
         return nullptr;
     }
 
@@ -118,7 +118,7 @@ HexContainer map_file::read_map(const std::string& map_name)
         const int s = std::stoi(tokens[2]);
         const int player = std::stoi(tokens[3]);
         const HexType type = string_to_hex_type(tokens[4]);
-        const Entity::SP state = string_to_entity(tokens[5], player);
+        const Entity::SP state = string_to_entity(tokens[5]);
         if (q + r + s != 0)
         {
             logs::error("Invalid hex coordinates: {}, {}, {}", q, r, s);

@@ -7,8 +7,6 @@
 class Hero final : public Unit
 {
 public:
-    explicit Hero(const int player_id) : Unit(player_id) { }
-
     [[nodiscard]] HexEntity get_decoration() const override { return HexEntity::Hero; }
     [[nodiscard]] int get_level() const override { return constants::hero_level; }
     [[nodiscard]] int get_cost_per_turn() const override { return constants::hero_cost_per_turn; }

@@ -179,19 +179,19 @@ void GameInteractionManager::handle_unit_selection(const HexEntity entity_type)
     {
     case HexEntity::Villager:
         sprite_type = SpriteType::Villager;
-        temp_entity = std::make_shared<Villager>(m_game_manager->get_current_player_id());
+        temp_entity = std::make_shared<Villager>();
         break;
     case HexEntity::Soldier:
         sprite_type = SpriteType::Soldier;
-        temp_entity = std::make_shared<Soldier>(m_game_manager->get_current_player_id());
+        temp_entity = std::make_shared<Soldier>();
         break;
     case HexEntity::Knight:
         sprite_type = SpriteType::Knight;
-        temp_entity = std::make_shared<Knight>(m_game_manager->get_current_player_id());
+        temp_entity = std::make_shared<Knight>();
         break;
     case HexEntity::Tower:
         sprite_type = get_tower_sprite_type_for_player(m_game_manager->get_current_player_id());
-        temp_entity = std::make_shared<Tower>(m_game_manager->get_current_player_id());
+        temp_entity = std::make_shared<Tower>();
         break;
     }
 

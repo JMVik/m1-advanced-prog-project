@@ -178,13 +178,13 @@ void EditorWidget::on_unit_option_selected(const int index)
         m_hex_option.entity = nullptr;
         break;
     case 1:
-        m_hex_option.entity = std::make_shared<Villager>(m_hex_option.player);
+        m_hex_option.entity = std::make_shared<Villager>();
         break;
     case 2:
-        m_hex_option.entity = std::make_shared<Soldier>(m_hex_option.player);
+        m_hex_option.entity = std::make_shared<Soldier>();
         break;
     case 3:
-        m_hex_option.entity = std::make_shared<Knight>(m_hex_option.player);
+        m_hex_option.entity = std::make_shared<Knight>();
         break;
     }
 
@@ -209,10 +209,10 @@ void EditorWidget::on_building_option_selected(const int index)
         m_hex_option.entity = nullptr;
         break;
     case 1:
-        m_hex_option.entity = std::make_shared<Castle>(m_hex_option.player);;
+        m_hex_option.entity = std::make_shared<Castle>();;
         break;
     case 2:
-        m_hex_option.entity = std::make_shared<Tower>(m_hex_option.player);;
+        m_hex_option.entity = std::make_shared<Tower>();;
         break;
     }
 
