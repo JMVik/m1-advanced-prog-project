@@ -130,6 +130,7 @@ void GameManager::save_action_to_stack(const HexTile& to, const Entity::SP& movi
         m_modified_tiles
     };
     m_actions.push(action);
+    m_modified_tiles.clear();
 }
 
 void GameManager::undo_last_action()
@@ -453,7 +454,7 @@ void GameManager::update_player_ui()
     if (player_playing().money < constants::villager_price)
         not_buyable_entities.push_back(HexEntity::Villager);
 
-    m_player_ui->set_player_info(player_playing(), not_buyable_entities);
+    m_player_ui->set_player_info(player_playing(), not_buyable_entities, !m_actions.empty());
 }
 
 void GameManager::set_player_ui(PlayerInfoWidget::SP ui)
@@ -524,10 +525,7 @@ void GameManager::end_turn()
         m_index_player_playing = (m_index_player_playing + 1) % static_cast<int>(m_players.size());
     while (player_playing().dead);
 
-    while (!m_actions.empty())
-        m_actions.pop();
-
-    m_modified_tiles.clear();
+    m_actions = {};
 
     player_playing().money_per_turn = compute_player_earn();
     player_playing().money = std::max(0, player_playing().money + player_playing().money_per_turn);

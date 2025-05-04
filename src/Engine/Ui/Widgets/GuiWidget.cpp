@@ -131,8 +131,8 @@ void GuiWidget::on_mouse_move(const Event::MouseMove& event)
 
     if (m_layout)
         m_layout->on_mouse_move(event);
-    else 
-        m_hovered = contains(event.position.cast<float>());
+    else
+        m_hovered = contains(event.position.cast<float>()) && !m_disable;
 }
 
 void GuiWidget::on_mouse_button_down(const Event::MouseButton& event)

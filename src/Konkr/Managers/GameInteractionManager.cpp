@@ -207,12 +207,12 @@ void GameInteractionManager::handle_unit_selection(const HexEntity entity_type)
         hex_ref.get().highlighted = true;
 }
 
-void GameInteractionManager::handle_undo()
+void GameInteractionManager::handle_undo() const
 {
     if (m_from_hex.has_value())
         m_from_hex.value().get().disable_decoration = false;
-    for (HexTile::REF& hex_ref : m_possible_hex_moves)
-        hex_ref.get().highlighted = false;
+    for (HexTile& hex : m_map->get_map() | std::views::values)
+        hex.highlighted = false;
 }
 
 SpriteType GameInteractionManager::get_tower_sprite_type_for_player(int player_id)

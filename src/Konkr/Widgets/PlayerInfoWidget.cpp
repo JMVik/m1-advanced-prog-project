@@ -17,14 +17,14 @@ PlayerInfoWidget::PlayerInfoWidget()
     undo_layout->set_stretch({ 0.1f, 1.0f });
     main_layout->add_layout(undo_layout);
 
-    const GuiButton::SP undo_button = std::make_shared<GuiButton>();
-    undo_button->set_stretch({ 0.9f, 0.75f });
-    undo_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
-    undo_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_blue_button_hovered));
-    undo_button->set_text("Undo");
-    undo_button->set_key_binding(Keyboard::Key::U);
-    undo_button->set_on_click_callback([this] { send_undo_callback(); });
-    undo_layout->add_widget(undo_button, Horizontal::Center, Vertical::Center);
+    m_undo_button = std::make_shared<GuiButton>();
+    m_undo_button->set_stretch({ 0.9f, 0.75f });
+    m_undo_button->set_background_texture(ResourceManager::get_sprite(sprite_names::ui_blue_button));
+    m_undo_button->set_background_texture_hovered(ResourceManager::get_sprite(sprite_names::ui_blue_button_hovered));
+    m_undo_button->set_text("Undo");
+    m_undo_button->set_key_binding(Keyboard::Key::U);
+    m_undo_button->set_on_click_callback([this] { send_undo_callback(); });
+    undo_layout->add_widget(m_undo_button, Horizontal::Center, Vertical::Center);
 
     // 2nd panel : Player information
     const GuiVerticalLayout::SP player_info_layout = std::make_shared<GuiVerticalLayout>();
@@ -124,7 +124,7 @@ PlayerInfoWidget::PlayerInfoWidget()
     end_turn_layout->add_widget(end_turn_button, Horizontal::Center, Vertical::Center);
 }
 
-void PlayerInfoWidget::set_player_info(const Player& player, const std::vector<HexEntity>& not_buyable_entities)
+void PlayerInfoWidget::set_player_info(const Player& player, const std::vector<HexEntity>& not_buyable_entities, bool undo_active)
 {
     m_background_color = player.color;
     m_background_color.a = 128;
@@ -142,6 +142,8 @@ void PlayerInfoWidget::set_player_info(const Player& player, const std::vector<H
         m_earned_money_img->set_image(ResourceManager::get_sprite(sprite_names::ui_money_incoming));
         m_earned_money_label->set_text_color(Color::Green);
     }
+
+    m_undo_button->set_disable(!undo_active);
 
     reset_unit_buttons(player);
     update_buyable_entities_button(player, not_buyable_entities);

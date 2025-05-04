@@ -34,7 +34,7 @@ private:
     /// </summary>
     void handle_unit_selection(HexEntity entity_type);
 
-    void handle_undo();
+    void handle_undo() const;
 
     static SpriteType get_tower_sprite_type_for_player(int player_id);
 

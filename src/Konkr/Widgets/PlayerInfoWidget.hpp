@@ -15,7 +15,7 @@ public:
     /// <summary>
     /// Set the player information on the ui widget. 
     /// </summary>
-    void set_player_info(const Player& player, const std::vector<HexEntity>& not_buyable_entities);
+    void set_player_info(const Player& player, const std::vector<HexEntity>& not_buyable_entities, bool undo_active);
 
     /// <summary>
     /// Set the callback for when a unit is selected i.e. when the user left-click on a unit button.
@@ -45,6 +45,8 @@ private:
     void select_unit_type(HexEntity type) const;
     void send_end_turn_callback() const;
     void send_undo_callback() const;
+
+    GuiButton::SP m_undo_button;
 
     GuiText::SP m_name_label;
     GuiText::SP m_total_money_label;
