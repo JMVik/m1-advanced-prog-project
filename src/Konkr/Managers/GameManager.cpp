@@ -485,7 +485,7 @@ void GameManager::check_if_player_can_afford_units_salary()
             continue;
 
         player.money_per_turn = compute_player_earn();
-        if (std::abs(player.money_per_turn) > player.money)
+        if (player.money_per_turn < 0 && std::abs(player.money_per_turn) > player.money)
         {
             player.money = 0;
             for (HexTile::REF& hex_ref : hexes.get_hexes_if([player](const HexTile::REF hex){ return hex.get().get_player() == player.id && hex.get().has_entity() && !hex.get().has_building(); }))
