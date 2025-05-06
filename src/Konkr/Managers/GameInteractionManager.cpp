@@ -212,7 +212,10 @@ void GameInteractionManager::handle_undo() const
     if (m_from_hex.has_value())
         m_from_hex.value().get().disable_decoration = false;
     for (HexTile& hex : m_map->get_map() | std::views::values)
+    {
         hex.highlighted = false;
+        hex.disable_decoration = false;
+    }
 }
 
 SpriteType GameInteractionManager::get_tower_sprite_type_for_player(int player_id)
